@@ -159,6 +159,30 @@ select.inp:focus,.inp:focus{border-color:var(--accent)}
 @keyframes hvIn{from{opacity:0}to{opacity:1}}
 .vthumb.hv-loading::after{content:'▶ 재생 준비 중…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.78);border:1px solid rgba(255,59,59,.55);color:#fff;font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;animation:hvPulse 1s ease-in-out infinite}
 @keyframes hvPulse{0%,100%{opacity:.62}50%{opacity:1}}
+/* 호버 재생 고정(핀) 버튼 — 카드 호버·재생 중에만 보임 */
+.vpin{position:absolute;right:8px;top:8px;z-index:4;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10.5px;font-weight:750;letter-spacing:-.01em;line-height:1.5;cursor:pointer;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,background .15s,border-color .15s}
+.vcard:hover .vpin,.vcard:focus-within .vpin,.vthumb.hv-loading .vpin,.vthumb.hv-pinned .vpin{opacity:1;pointer-events:auto}
+.vpin:hover{border-color:rgba(255,59,59,.85);background:rgba(0,0,0,.88)}
+.vthumb.hv-pinned .vpin{border-color:rgba(255,59,59,.9);background:rgba(160,20,20,.92);color:#fff}
+/* ---------- 썸네일 클릭 앰비언트 모드 ---------- */
+.vcell{position:relative;display:flex;min-width:0}
+.vcell > .vcard{flex:1;width:100%;z-index:1}
+.vcard-ambient{position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:22px;opacity:0;transform:scale(.97);transition:opacity .45s ease,transform .45s ease}
+.vcard-ambient img{position:absolute;inset:-6%;width:112%;height:112%;object-fit:cover;border-radius:24px;filter:blur(42px) saturate(1.8);transform:scale(1.18);opacity:.9}
+.vcard.hv-playing + .vcard-ambient,.vcard.is-pinned + .vcard-ambient{opacity:.42;transform:scale(1)}
+.vcard.is-ambient + .vcard-ambient{opacity:1;transform:scale(1.06)}
+.vamb-close{position:absolute;right:8px;top:8px;z-index:5;display:none;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border-radius:999px;background:rgba(0,0,0,.8);border:1px solid rgba(255,255,255,.32);color:#fff;font-size:12px;font-weight:800;line-height:1;cursor:pointer}
+.vamb-close:hover{border-color:var(--accent);background:rgba(160,20,20,.92)}
+.vcard.is-ambient .vamb-close{display:inline-flex}
+.vamb-mask{position:absolute;left:0;right:0;top:0;bottom:52px;z-index:3;display:none;cursor:zoom-out}
+.vcard.is-ambient .vamb-mask{display:block}
+.vcard.is-ambient .vpin{display:none}
+.vcard.is-ambient{transform:translateY(-2px) scale(1.02);border-color:rgba(255,59,59,.7);box-shadow:0 30px 90px -20px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.1);transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.vcard.is-ambient .vthumb{cursor:zoom-out}
+/* 시어터 배경 — 어두워진 배경을 누르거나 ESC를 누르면 앰비언트 종료 */
+.ambient-backdrop{position:fixed;inset:0;z-index:15;background:radial-gradient(circle at 50% 42%, rgba(0,0,0,.2), rgba(0,0,0,.74) 78%);-webkit-backdrop-filter:blur(2px) saturate(.85);backdrop-filter:blur(2px) saturate(.85);opacity:0;pointer-events:none;transition:opacity .4s ease}
+body.has-ambient .ambient-backdrop{opacity:1;pointer-events:auto}
+body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .vdur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:7px;background:rgba(0,0,0,.82);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700}
 .vdone{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;background:rgba(20,83,45,.92);color:#bbf7d0;font-size:10px;font-weight:800;border:1px solid rgba(74,222,128,.5)}
 .vmemo{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(30,41,59,.92);color:#cfe0ff;font-size:10px;font-weight:700;border:1px solid rgba(110,168,255,.4)}
@@ -368,6 +392,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 <!-- /HWANI_OWNER_GUARD_CSS -->
 </head>
 <body>
+<div class="ambient-backdrop" id="ambientBackdrop" aria-hidden="true"></div>
 <div class="wrap">
   <div class="famwrap">
     <nav class="famrow" aria-label="패밀리 사이트">
@@ -442,6 +467,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <button class="fl-chip" id="fDone" type="button" aria-pressed="false">✅ 완료한 영상만</button>
       <button class="fl-chip" id="fNotDone" type="button" aria-pressed="false">⬜ 안 본 영상만</button>
       <button class="fl-chip" id="fMemo" type="button" aria-pressed="false">📝 메모 있는 영상만</button>
+      <button class="fl-chip on" id="fHover" type="button" aria-pressed="true" title="썸네일 위에 마우스를 올리면 미리 재생합니다">▶️ 호버 재생</button>
     </div>
     <div class="chips" id="chips" aria-label="수집된 재생목록 빠른 필터"></div>
     <div class="result-line"><span id="resCount"></span><span id="resHint"></span></div>
@@ -578,7 +604,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 /* =========================================================
    📺 유튜브 아틀리에 — 앱 로직
    - 데이터: data/playlists.js (window.YT_ATELIER_DATA)
-   - 내 상태: localStorage yt.* (yt.memo.<id> · yt.done.<id> · yt.custom.v1 · yt.pref.v1)
+   - 내 상태: localStorage yt.* (yt.memo.<id> · yt.done.<id> · yt.custom.v1 · yt.pref.v1 · yt.hoverPlay.v1)
    ========================================================= */
 (function(){
   "use strict";
@@ -600,7 +626,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   /* ---------- 내 상태 ---------- */
-  var MEMO_P = 'yt.memo.', DONE_P = 'yt.done.', CUSTOM_K = 'yt.custom.v1', PREF_K = 'yt.pref.v1';
+  var MEMO_P = 'yt.memo.', DONE_P = 'yt.done.', CUSTOM_K = 'yt.custom.v1', PREF_K = 'yt.pref.v1', HOVER_K = 'yt.hoverPlay.v1';
   var memoCache = {}, doneCache = {}, custom = null, pref = null;
 
   function loadCustom(){
@@ -718,8 +744,11 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var done = isDone(v.id), memo = getMemo(v.id);
     var pls = (v.pl || []).map(function(id){ return '<span class="vplbadge">' + esc(plTitle(id)) + '</span>'; }).join('');
     var kws = (v.kw || []).slice(0, 3).map(function(k){ return '<span class="vtag">#' + esc(k) + '</span>'; }).join('');
-    return '<article class="vcard" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="' + esc(v.title) + '">'
+    return '<div class="vcell"><article class="vcard" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="' + esc(v.title) + '">'
       + '<div class="vthumb"><img src="' + thumb(v) + '" alt="" loading="lazy" onerror="this.style.opacity=0">'
+      + '<button class="vpin" type="button" aria-pressed="false" aria-label="계속 재생 고정" title="마우스를 떼어도 이 영상을 계속 재생">📌 고정</button>'
+      + '<button class="vamb-close" type="button" aria-label="앰비언트 재생 닫기" title="닫기 (ESC)">✕</button>'
+      + '<div class="vamb-mask" aria-hidden="true" title="누르면 앰비언트 닫기"></div>'
       + (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '')
       + (done ? '<span class="vdone">✅ 완료</span>' : '')
       + (memo ? '<span class="vmemo">📝 메모</span>' : '')
@@ -728,11 +757,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       + '<div class="vmeta">' + (v.ch ? '<span class="vch">' + esc(v.ch) + '</span>' : '') + (v.views ? '<span>' + esc(v.views) + '</span>' : '') + (v.age ? '<span>' + esc(v.age) + '</span>' : '') + '</div>'
       + '<div>' + pls + '</div>'
       + (kws ? '<div class="vtagrow">' + kws + '</div>' : '')
-      + '</div></article>';
+      + '</div></article>'
+      + '<div class="vcard-ambient" aria-hidden="true"><img src="' + thumbBig(v) + '" alt="" loading="lazy"></div></div>';
   }
 
   function renderGrid(append){
-    hvStop();
+    hvStop(); hvUnpin(); ambStop();
     var grid = $('grid');
     if(!append) grid.innerHTML = '';
     var slice = append ? filtered.slice(state.limit, state.limit + 60) : filtered.slice(0, 60);
@@ -880,7 +910,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function openVideo(id){
     var v = VBYID[id];
     if(!v) return;
-    hvStop();
+    hvStop(); hvUnpin(); ambStop();
     cur = v;
     $('mThumb').src = thumbBig(v);
     $('mDur').textContent = v.dur || '';
@@ -931,34 +961,142 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   /* ---------- 썸네일 호버 미리보기 재생 ---------- */
   var HV_DELAY = 300, hvTimer = null, hvThumb = null, hvFrame = null;
+  var hvPinThumb = null, hvPinFrame = null, hvPinId = '';
+  var hvEnabled = true; // 상단 ▶️ 호버 재생 체크 상태 (yt.hoverPlay.v1)
   var HV_CAN = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
+  function hvLoadPref(){
+    var raw = lsGet(HOVER_K, '');
+    hvEnabled = !(raw === '0' || raw === 'false');
+  }
+  function hvApplyBtn(){
+    var b = $('fHover');
+    if(!b) return;
+    b.classList.toggle('on', hvEnabled);
+    b.setAttribute('aria-pressed', String(hvEnabled));
+    b.title = hvEnabled ? '썸네일 위에 마우스를 올리면 미리 재생합니다 (누르면 끔)' : '호버 재생이 꺼져 있어요 (누르면 켬)';
+  }
+  function hvSetEnabled(on){
+    hvEnabled = !!on;
+    lsSet(HOVER_K, hvEnabled ? '1' : '0');
+    hvApplyBtn();
+    if(!hvEnabled){ hvStop(); hvUnpin(); ambStop(); }
+  }
+  function hvMakeFrame(th, vid){
+    var fr = document.createElement('iframe');
+    fr.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1';
+    fr.title = '유튜브 미리보기 재생';
+    fr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+    fr.setAttribute('allowfullscreen', '');
+    fr.setAttribute('tabindex', '-1');
+    fr.addEventListener('load', function(){ th.classList.remove('hv-loading'); });
+    th.classList.add('hv-loading');
+    th.appendChild(fr);
+    return fr;
+  }
   function hvStop(){
     if(hvTimer){ clearTimeout(hvTimer); hvTimer = null; }
     if(hvFrame){ if(hvFrame.parentNode) hvFrame.parentNode.removeChild(hvFrame); hvFrame = null; }
-    if(hvThumb){ hvThumb.classList.remove('hv-loading'); hvThumb = null; }
+    if(hvThumb){
+      hvThumb.classList.remove('hv-loading');
+      var hc = hvThumb.closest ? hvThumb.closest('.vcard') : null;
+      if(hc) hc.classList.remove('hv-playing');
+      hvThumb = null;
+    }
+  }
+  function hvPinBtn(th, on){
+    var btn = th ? th.querySelector('.vpin') : null;
+    if(!btn) return;
+    btn.textContent = on ? '📌 고정 중' : '📌 고정';
+    btn.setAttribute('aria-pressed', String(!!on));
+    btn.title = on ? '누르면 고정 해제 (마우스를 떼면 꺼짐)' : '마우스를 떼어도 이 영상을 계속 재생';
+  }
+  function hvUnpin(){
+    if(hvPinFrame){ if(hvPinFrame.parentNode) hvPinFrame.parentNode.removeChild(hvPinFrame); hvPinFrame = null; }
+    if(hvPinThumb){
+      hvPinThumb.classList.remove('hv-pinned', 'hv-loading');
+      var upc = hvPinThumb.closest ? hvPinThumb.closest('.vcard') : null;
+      if(upc){ upc.classList.remove('is-pinned'); }
+      hvPinBtn(hvPinThumb, false);
+      hvPinThumb = null;
+    }
+    hvPinId = '';
+  }
+  function hvPin(card){
+    if(!card || ambCard === card) return;
+    var th = card.querySelector('.vthumb');
+    var vid = card.getAttribute('data-id');
+    if(!th || !vid) return;
+    if(!hvEnabled){ toast('▶️ 호버 재생을 켜면 고정할 수 있어요'); return; }
+    if(!HV_CAN) return;
+    if(hvPinThumb === th){ hvUnpin(); return; }
+    hvUnpin();
+    // 지금 이 썸네일에서 호버 프리뷰가 돌고 있으면 그 프레임을 그대로 고정으로 승계
+    var fr = null;
+    if(hvThumb === th){
+      if(hvTimer){ clearTimeout(hvTimer); hvTimer = null; }
+      if(hvFrame){ fr = hvFrame; hvFrame = null; }
+      th.classList.remove('hv-loading');
+      card.classList.remove('hv-playing');
+      hvThumb = null;
+    } else {
+      hvStop();
+    }
+    if(!fr) fr = hvMakeFrame(th, vid);
+    hvPinThumb = th; hvPinFrame = fr; hvPinId = vid;
+    th.classList.add('hv-pinned');
+    card.classList.add('is-pinned');
+    hvPinBtn(th, true);
   }
   function hvStart(card){
-    if(!HV_CAN || !card) return;
+    if(!HV_CAN || !card || !hvEnabled || ambCard === card) return;
     hvStop();
     var vid = card.getAttribute('data-id');
     var th = card.querySelector('.vthumb');
     if(!vid || !th) return;
+    if(hvPinThumb === th) return; // 고정 재생 중인 카드는 그대로 유지
     hvThumb = th;
     th.classList.add('hv-loading');
+    card.classList.add('hv-playing');
     hvTimer = setTimeout(function(){
       hvTimer = null;
       // 그 사이 다시 렌더되거나 마우스가 떠났으면 중단
-      if(hvThumb !== th || !th.isConnected) return;
-      var fr = document.createElement('iframe');
-      fr.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1';
-      fr.title = '유튜브 미리보기 재생';
-      fr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-      fr.setAttribute('allowfullscreen', '');
-      fr.setAttribute('tabindex', '-1');
-      fr.addEventListener('load', function(){ th.classList.remove('hv-loading'); });
-      th.appendChild(fr);
-      hvFrame = fr;
+      if(hvThumb !== th || !th.isConnected || !hvEnabled) return;
+      hvFrame = hvMakeFrame(th, vid);
     }, HV_DELAY);
+  }
+
+  /* ---------- 썸네일 클릭 — 앰비언트(Ambient) 재생 ---------- */
+  var ambCard = null, ambThumb = null, ambFrame = null, ambId = '';
+  function ambStop(){
+    if(ambFrame){ if(ambFrame.parentNode) ambFrame.parentNode.removeChild(ambFrame); ambFrame = null; }
+    if(ambCard){
+      ambCard.classList.remove('is-ambient');
+      var cell = ambCard.parentNode;
+      if(cell && cell.classList && cell.classList.contains('vcell')) cell.classList.remove('is-ambient-cell');
+    }
+    if(ambThumb) ambThumb.classList.remove('hv-loading');
+    ambCard = null; ambThumb = null; ambFrame = null; ambId = '';
+    document.body.classList.remove('has-ambient');
+  }
+  function ambStart(card){
+    if(!card) return;
+    var th = card.querySelector('.vthumb');
+    var vid = card.getAttribute('data-id');
+    if(!th || !vid) return;
+    ambStop(); hvStop(); hvUnpin();
+    var fr = document.createElement('iframe');
+    fr.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1';
+    fr.title = '유튜브 재생 · 앰비언트 모드';
+    fr.className = 'amb-frame';
+    fr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    fr.setAttribute('allowfullscreen', '');
+    fr.addEventListener('load', function(){ th.classList.remove('hv-loading'); });
+    th.classList.add('hv-loading');
+    th.appendChild(fr);
+    ambCard = card; ambThumb = th; ambFrame = fr; ambId = vid;
+    card.classList.add('is-ambient');
+    if(card.parentNode && card.parentNode.classList && card.parentNode.classList.contains('vcell')) card.parentNode.classList.add('is-ambient-cell');
+    document.body.classList.add('has-ambient');
   }
 
   /* ---------- 직접 추가 ---------- */
@@ -1004,6 +1142,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
         tb.setAttribute('aria-selected', 'true');
         $('panel-' + tb.getAttribute('data-tab')).classList.add('on');
+        hvStop(); hvUnpin(); ambStop();
         if(tb.getAttribute('data-tab') === 'stats') renderStats();
         if(tb.getAttribute('data-tab') === 'mine') renderMine();
         if(tb.getAttribute('data-tab') === 'add') renderCustomLists();
@@ -1028,9 +1167,20 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       });
     }
     toggleChip('fDone', 'fDone'); toggleChip('fNotDone', 'fNotDone'); toggleChip('fMemo', 'fMemo');
+    // ▶️ 호버 재생 켜기/끄기
+    $('fHover').addEventListener('click', function(){ hvSetEnabled(!hvEnabled); });
     $('moreWrap').addEventListener('click', function(e){ if(e.target && e.target.id === 'moreBtn') renderGrid(true); });
-    // 카드 클릭
-    $('grid').addEventListener('click', function(e){ var c = e.target.closest ? e.target.closest('.vcard') : null; if(c) openVideo(c.getAttribute('data-id')); });
+    // 카드 클릭 — 📌 고정 버튼 / ✕ 닫기 / 썸네일(앰비언트 재생) / 텍스트(.vbody → 상세 모달)
+    $('grid').addEventListener('click', function(e){
+      var pin = e.target.closest ? e.target.closest('.vpin') : null;
+      if(pin){ e.stopPropagation(); var pc = pin.closest('.vcard'); if(pc) hvPin(pc); return; }
+      var xb = e.target.closest ? e.target.closest('.vamb-close') : null;
+      if(xb){ e.stopPropagation(); ambStop(); return; }
+      var th = e.target.closest ? e.target.closest('.vthumb') : null;
+      if(th){ e.stopPropagation(); var tc = th.closest('.vcard'); if(tc){ if(ambCard === tc) ambStop(); else ambStart(tc); } return; }
+      var vb = e.target.closest ? e.target.closest('.vbody') : null;
+      if(vb){ var c = vb.closest('.vcard'); if(c) openVideo(c.getAttribute('data-id')); }
+    });
     $('grid').addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('vcard')) openVideo(e.target.getAttribute('data-id')); });
     // 썸네일 호버 미리보기 (데스크톱 호버 기기에서만)
     $('grid').addEventListener('mouseover', function(e){
@@ -1058,7 +1208,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     // 모달
     $('mClose').addEventListener('click', closeModal);
     $('vModal').addEventListener('click', function(e){ if(e.target === $('vModal')) closeModal(); });
-    document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && $('vModal').classList.contains('open')) closeModal(); });
+    document.addEventListener('keydown', function(e){
+      if(e.key !== 'Escape') return;
+      if($('vModal').classList.contains('open')) closeModal();
+      if(ambCard) ambStop();
+    });
+    $('ambientBackdrop').addEventListener('click', function(){ ambStop(); });
     $('mPls').addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('.pl-badge') : null; if(b){ state.pl = b.getAttribute('data-pl'); state.q = ''; $('q').value = ''; state.limit = 60; closeModal(); buildPlaylistSelectors(); refresh(); document.querySelector('.tab[data-tab="lib"]').click(); } });
     $('mTags').addEventListener('click', function(e){ var b = e.target.closest ? e.target.closest('.tagbtn') : null; if(b){ state.q = b.getAttribute('data-tag'); $('q').value = state.q; state.pl = '__all__'; state.limit = 60; closeModal(); buildPlaylistSelectors(); refresh(); document.querySelector('.tab[data-tab="lib"]').click(); } });
     var memoCur = null;
@@ -1158,6 +1313,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     if(booted || !isOwnerOn()) return;
     booted = true;
     loadPref(); loadCustom();
+    hvLoadPref(); hvApplyBtn();
     if(pref.sort) state.sort = pref.sort; if(pref.pl) state.pl = pref.pl;
     $('sortSel').value = state.sort;
     buildPlaylistSelectors();
