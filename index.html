@@ -154,6 +154,11 @@ select.inp:focus,.inp:focus{border-color:var(--accent)}
 .vcard:hover{transform:translateY(-2px);border-color:rgba(255,59,59,.55);box-shadow:0 18px 36px -22px rgba(0,0,0,.95)}
 .vthumb{position:relative;aspect-ratio:16/9;background:#0a0a0c;overflow:hidden}
 .vthumb img{width:100%;height:100%;object-fit:cover;display:block}
+/* 호버 썸네일 미리보기 재생 */
+.vthumb iframe{position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2;background:#000;animation:hvIn .18s ease both}
+@keyframes hvIn{from{opacity:0}to{opacity:1}}
+.vthumb.hv-loading::after{content:'▶ 재생 준비 중…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.78);border:1px solid rgba(255,59,59,.55);color:#fff;font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;animation:hvPulse 1s ease-in-out infinite}
+@keyframes hvPulse{0%,100%{opacity:.62}50%{opacity:1}}
 .vdur{position:absolute;right:8px;bottom:8px;padding:2px 7px;border-radius:7px;background:rgba(0,0,0,.82);color:#fff;font-family:var(--mono);font-size:10.5px;font-weight:700}
 .vdone{position:absolute;left:8px;top:8px;padding:2px 8px;border-radius:999px;background:rgba(20,83,45,.92);color:#bbf7d0;font-size:10px;font-weight:800;border:1px solid rgba(74,222,128,.5)}
 .vmemo{position:absolute;left:8px;bottom:8px;padding:2px 8px;border-radius:999px;background:rgba(30,41,59,.92);color:#cfe0ff;font-size:10px;font-weight:700;border:1px solid rgba(110,168,255,.4)}
@@ -727,6 +732,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   function renderGrid(append){
+    hvStop();
     var grid = $('grid');
     if(!append) grid.innerHTML = '';
     var slice = append ? filtered.slice(state.limit, state.limit + 60) : filtered.slice(0, 60);
@@ -874,6 +880,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function openVideo(id){
     var v = VBYID[id];
     if(!v) return;
+    hvStop();
     cur = v;
     $('mThumb').src = thumbBig(v);
     $('mDur').textContent = v.dur || '';
@@ -921,6 +928,38 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     document.body.style.overflow = 'hidden';
   }
   function closeModal(){ $('vModal').classList.remove('open'); document.body.style.overflow = ''; cur = null; }
+
+  /* ---------- 썸네일 호버 미리보기 재생 ---------- */
+  var HV_DELAY = 300, hvTimer = null, hvThumb = null, hvFrame = null;
+  var HV_CAN = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
+  function hvStop(){
+    if(hvTimer){ clearTimeout(hvTimer); hvTimer = null; }
+    if(hvFrame){ if(hvFrame.parentNode) hvFrame.parentNode.removeChild(hvFrame); hvFrame = null; }
+    if(hvThumb){ hvThumb.classList.remove('hv-loading'); hvThumb = null; }
+  }
+  function hvStart(card){
+    if(!HV_CAN || !card) return;
+    hvStop();
+    var vid = card.getAttribute('data-id');
+    var th = card.querySelector('.vthumb');
+    if(!vid || !th) return;
+    hvThumb = th;
+    th.classList.add('hv-loading');
+    hvTimer = setTimeout(function(){
+      hvTimer = null;
+      // 그 사이 다시 렌더되거나 마우스가 떠났으면 중단
+      if(hvThumb !== th || !th.isConnected) return;
+      var fr = document.createElement('iframe');
+      fr.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&mute=1&controls=1&rel=0&modestbranding=1&playsinline=1';
+      fr.title = '유튜브 미리보기 재생';
+      fr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
+      fr.setAttribute('allowfullscreen', '');
+      fr.setAttribute('tabindex', '-1');
+      fr.addEventListener('load', function(){ th.classList.remove('hv-loading'); });
+      th.appendChild(fr);
+      hvFrame = fr;
+    }, HV_DELAY);
+  }
 
   /* ---------- 직접 추가 ---------- */
   function parseListId(url){ var m = String(url || '').match(/[?&]list=([A-Za-z0-9_-]+)/); return m ? m[1] : ( /^[A-Za-z0-9_-]{10,}$/.test(String(url || '').trim()) ? String(url).trim() : '' ); }
@@ -993,6 +1032,27 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     // 카드 클릭
     $('grid').addEventListener('click', function(e){ var c = e.target.closest ? e.target.closest('.vcard') : null; if(c) openVideo(c.getAttribute('data-id')); });
     $('grid').addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('vcard')) openVideo(e.target.getAttribute('data-id')); });
+    // 썸네일 호버 미리보기 (데스크톱 호버 기기에서만)
+    $('grid').addEventListener('mouseover', function(e){
+      if(!HV_CAN) return;
+      var th = e.target.closest ? e.target.closest('.vthumb') : null;
+      if(!th || (e.relatedTarget && th.contains(e.relatedTarget))) return;
+      hvStart(th.closest('.vcard'));
+    });
+    $('grid').addEventListener('mouseout', function(e){
+      var th = e.target.closest ? e.target.closest('.vthumb') : null;
+      if(!th) return;
+      if(e.relatedTarget && th.contains(e.relatedTarget)) return;
+      hvStop();
+    });
+    // iframe 위에 있다가 썸네일 밖으로 빠져나온 경우도 정리 (iframe 내부 이벤트는 부모로 올라오지 않음)
+    document.addEventListener('mouseover', function(e){
+      if(!hvThumb && !hvTimer) return;
+      var th = e.target && e.target.closest ? e.target.closest('.vthumb') : null;
+      if(th === hvThumb) return;
+      if(th && th.closest && th.closest('#grid')) return;
+      hvStop();
+    });
     // 내 메모·완료 리스트 클릭
     ['memoList', 'doneList'].forEach(function(id){ $(id).addEventListener('click', function(e){ var r = e.target.closest ? e.target.closest('.mrow') : null; if(r) openVideo(r.getAttribute('data-id')); }); });
     // 모달
