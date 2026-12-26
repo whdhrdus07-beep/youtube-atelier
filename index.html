@@ -1381,9 +1381,14 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     host.appendChild(f);
   }
   function buildRbPlayer(id){
-    if(rb.player){ try{ rb.player.destroy(); }catch(e){} rb.player = null; }
     var wrap = $('rbVideo');
     if(!wrap) return;
+    // 이미 떠 있는 플레이어가 있으면 그대로 재사용(loadVideoById) — 모바일 브라우저의 자동 재생 제한을 피하려고 iframe을 새로 만들지 않아요
+    if(rb.player && rb.player.loadVideoById){
+      try{ rb.player.loadVideoById(id); return; }
+      catch(e){ try{ rb.player.destroy(); }catch(e2){} rb.player = null; }
+    }
+    if(rb.player){ try{ rb.player.destroy(); }catch(e){} rb.player = null; }
     wrap.innerHTML = '<div id="rbHost"></div>';
     var host = $('rbHost');
     whenYT(function(ok){
@@ -1395,8 +1400,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
           playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1 },
           events: {
             onReady: function(ev){ try{ ev.target.playVideo(); }catch(e){} },
-            onStateChange: function(ev){ onPlayerState('bar', id, ev); },
-            onError: function(ev){ onPlayerError('bar', id, ev.data); }
+            onStateChange: function(ev){ onPlayerState('bar', rb.id, ev); },
+            onError: function(ev){ onPlayerError('bar', rb.id, ev.data); }
           }
         });
       }catch(e){ rbFallback(host, id); }
