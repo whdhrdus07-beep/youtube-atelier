@@ -30,19 +30,21 @@
 ## 탭
 
 1. **📺 재생목록** — 히어로 요약(재생목록·영상·총 재생시간), 수집된 재생목록 칩(119개)·전체 재생목록 선택, 검색(제목·채널·키워드·설명·메모), 정렬(재생목록순·최신순·재생시간·조회수), 완료/안 본/메모 필터, 영상 카드 그리드(60개씩 더 보기), 상세 모달(썸네일·채널·길이·조회수·재생목록 배지·핵심 요약·키워드 태그·타임라인 링크(`?t=...s`)·내 메모·완료 체크·유튜브 바로 열기·링크 복사)
+   - **📌 고정 목록(릴레이 재생)** — 카드의 빈칸을 누르면 고정 토글(빨간 테두리 + 빨간 `📌 고정 중` 배지, 다시 누르면 해제), 제목·배지는 상세 모달, 썸네일은 앰비언트 재생. 고정한 순서는 `yt.pinned.v1`에 저장되고, 그리드 위 `📌 고정 목록` 패널에서 ▲▼·드래그로 순서를 바꿔요(재생 중에도 즉시 반영).
+   - **릴레이 재생** — 고정 곡이 끝나면(`YouTube IFrame Player API` `onStateChange === 0(ENDED)`) 다음 고정 곡으로 이어서 재생(마지막 곡 다음은 처음 곡으로 한 바퀴). `▶ 릴레이 재생`을 누르면 하단 고정 미니 플레이어(⏮ ⏯ ⏭ ✕)로 재생하고, 앰비언트(썸네일 클릭)로 고정 곡을 틀면 끝났을 때 다음 고정 곡의 카드로 넘어가요(카드가 그리드에 없으면 하단 플레이어가 이어받음). 고정하지 않은 곡은 끝나면 그냥 멈춰요.
 2. **📊 통계** — 총 재생목록·수집 영상·전체 영상 수·총 재생시간·평균 길이, 채널 TOP 12, 키워드 TOP 18, 영상 많은 재생목록, 긴 영상 TOP 8, 내 활동(완료·메모·추가)
 3. **📝 내 메모·완료** — 메모가 있는 영상 / 완료 체크한 영상 모아보기
 4. **➕ 추가·백업** — 재생목록 URL 추가, 영상 URL 추가, JSON 내보내기·불러오기, 초벌 수집 현황
 
 ## 저장과 동기화
 
-- 브라우저 `localStorage` 키는 `yt.*` 계열을 씁니다: `yt.memo.<videoId>` · `yt.done.<videoId>` · `yt.custom.v1` · `yt.pref.v1`
+- 브라우저 `localStorage` 키는 `yt.*` 계열을 씁니다: `yt.memo.<videoId>` · `yt.done.<videoId>` · `yt.custom.v1` · `yt.pref.v1` · `yt.hoverPlay.v1` · `yt.pinned.v1`(고정 목록·순서)
 - **🔄 동기화** — 아틀리에 공용 구글 시트(`site_key: youtube-atelier`, prefix `yt.`), 방문자 랜덤 코드 동기화 + 운영자 PIN 동기화 + 패밀리 전체 마스터 동기화(`G_PREFIXES`·`MASTER_PREFIXES`에 `yt.` 포함), JSON 파일 백업·불러오기
 - **💬 피드백** — 의견·버그·업데이트 제안
 - **운영자 모드** — `?owner=1` 등으로 켜지며 `🔓 운영자 모드` 배지로 꺼집니다. 일러스트 아틀리에·포트폴리오 링크는 `data-owner-only`로 기본 숨김
 
 ## 재수집 메모 (다음 단계)
 
-- 원본 수집 스크립트: `_scratch/scrape_public.py`(공개 재생목록) · `_scratch/scrape_details.py`(설명·챕터) · `_scratch/build_data.py`(데이터 조립) · `_scratch/build_app.py`(공용 블록 주입 빌드) · `_scratch/verify.py`(Playwright 검증)
+- 원본 수집 스크립트: `_scratch/scrape_public.py`(공개 재생목록) · `_scratch/scrape_details.py`(설명·챕터) · `_scratch/build_data.py`(데이터 조립) · `_scratch/build_app.py`(공용 블록 주입 빌드) · `_scratch/verify.py`(Playwright 검증) · `_scratch/verify_pin_relay.py`(고정·빨간 테두리·릴레이·순서 변경 검증 70개)
 - 비공개 재생목록은 로그인된 브라우저 세션에서만 읽을 수 있어, 이번 초벌에서는 핵심 5개만 담았습니다. 남은 비공개 재생목록도 같은 방식(재생목록 페이지 → `ytd-playlist-video-renderer` → gzip+base64 전달)으로 이어서 채울 수 있습니다.
 - 설명란·챕터는 429 차단이 풀린 뒤 `scrape_details.py`를 다시 돌리면 `details_cache.json`에 쌓이고, `build_data.py`가 영상에 `desc`·`chapters`·`tags`를 붙입니다.

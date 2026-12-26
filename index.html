@@ -146,7 +146,7 @@ select.inp:focus,.inp:focus{border-color:var(--accent)}
 .result-line b{color:var(--text);font-family:var(--mono);font-weight:800}
 
 /* ---------- 영상 카드 ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:14px;overflow-x:clip}
 .vcard{
   display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:16px;
   overflow:hidden;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;position:relative;min-width:0;
@@ -159,11 +159,15 @@ select.inp:focus,.inp:focus{border-color:var(--accent)}
 @keyframes hvIn{from{opacity:0}to{opacity:1}}
 .vthumb.hv-loading::after{content:'▶ 재생 준비 중…';position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:3;padding:5px 11px;border-radius:999px;background:rgba(0,0,0,.78);border:1px solid rgba(255,59,59,.55);color:#fff;font-size:11px;font-weight:700;letter-spacing:-.01em;white-space:nowrap;pointer-events:none;animation:hvPulse 1s ease-in-out infinite}
 @keyframes hvPulse{0%,100%{opacity:.62}50%{opacity:1}}
-/* 호버 재생 고정(핀) 버튼 — 카드 호버·재생 중에만 보임 */
-.vpin{position:absolute;right:8px;top:8px;z-index:4;display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:10.5px;font-weight:750;letter-spacing:-.01em;line-height:1.5;cursor:pointer;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,background .15s,border-color .15s}
-.vcard:hover .vpin,.vcard:focus-within .vpin,.vthumb.hv-loading .vpin,.vthumb.hv-pinned .vpin{opacity:1;pointer-events:auto}
+/* 📌 고정(핀) 버튼 — 카드 호버·포커스·고정된 카드에서 보임 */
+.vpin{position:absolute;right:8px;top:8px;z-index:4;display:inline-flex;align-items:center;gap:3px;padding:4px 9px;border-radius:999px;background:rgba(0,0,0,.72);border:1px solid rgba(255,255,255,.24);color:#fff;font-size:11px;font-weight:750;letter-spacing:-.01em;line-height:1.4;cursor:pointer;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s,background .15s,border-color .15s}
+.vcard:hover .vpin,.vcard:focus-within .vpin,.vcard.is-pinned .vpin{opacity:1;pointer-events:auto}
 .vpin:hover{border-color:rgba(255,59,59,.85);background:rgba(0,0,0,.88)}
-.vthumb.hv-pinned .vpin{border-color:rgba(255,59,59,.9);background:rgba(160,20,20,.92);color:#fff}
+/* 📌 고정된 카드 — 빨간 테두리 + 빨간 '고정 중' 배지 */
+.vcard.is-pinned{border-color:#ff3b3b;box-shadow:0 0 0 1.5px rgba(255,59,59,.8),0 14px 30px -18px rgba(255,59,59,.6)}
+.vcard.is-pinned:hover{border-color:#ff5252;box-shadow:0 0 0 1.5px rgba(255,59,59,.9),0 18px 36px -20px rgba(255,59,59,.65)}
+.vcard.is-pinned .vpin{background:linear-gradient(160deg,#e23a41,#c11d1d);border-color:rgba(255,120,120,.8);color:#fff;box-shadow:0 6px 16px -6px rgba(200,30,30,.85)}
+.vcard.is-pinned .vpin:hover{background:linear-gradient(160deg,#ef4a51,#d02424);border-color:#ff9a9a}
 /* ---------- 썸네일 클릭 앰비언트 모드 ---------- */
 .vcell{position:relative;display:flex;min-width:0}
 .vcell > .vcard{flex:1;width:100%;z-index:1}
@@ -292,6 +296,71 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 
 .toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);z-index:2147483000;max-width:calc(100vw - 32px);padding:9px 15px;border-radius:999px;background:rgba(20,20,26,.96);color:#fff;border:1px solid rgba(255,255,255,.16);font-size:12.5px;font-weight:600;box-shadow:0 14px 34px -14px rgba(0,0,0,.8);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s}
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- 💡 사용 힌트 · 📌 고정 목록(릴레이 큐) ---------- */
+.use-hint{margin:-4px 0 10px;font-size:11.5px;color:var(--muted);line-height:1.5}
+.use-hint b{color:var(--text-2);font-weight:700}
+.pinbar{margin:0 0 12px;padding:10px 11px;border-radius:16px;background:linear-gradient(160deg,rgba(255,59,59,.11),rgba(255,59,59,.03) 55%,var(--card));border:1px solid rgba(255,59,59,.38)}
+.pinbar[hidden]{display:none}
+.pb-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:0}
+.pb-head.has-list{margin-bottom:8px}
+.pb-title{font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#ffd9d6}
+.pb-title b{font-family:var(--mono);color:#fff}
+.pb-sub{flex:1 1 100%;font-size:11px;color:var(--muted);line-height:1.45}
+.pb-actions{display:flex;gap:6px;margin-left:auto}
+.pb-actions .btn.sm{height:30px;padding:0 10px;font-size:11.5px}
+.pb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pb-row{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:11px;background:rgba(0,0,0,.28);border:1px solid var(--line-soft);cursor:pointer;min-width:0;user-select:none;-webkit-user-select:none}
+.pb-row.is-cur{border-color:#ff3b3b;background:rgba(255,59,59,.16);box-shadow:0 0 0 1px rgba(255,59,59,.45)}
+.pb-row.dragging{opacity:.45}
+.pb-row.drop-before{box-shadow:0 -2px 0 0 #ff6b6b}
+.pb-row.drop-after{box-shadow:0 2px 0 0 #ff6b6b}
+.pb-n{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10px;font-weight:800;background:rgba(255,59,59,.22);color:#ffd9d6;border:1px solid rgba(255,59,59,.5)}
+.pb-row img{flex:none;width:52px;height:30px;border-radius:6px;object-fit:cover;background:#0a0a0c}
+.pb-name{flex:1;min-width:0;font-size:12px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.pb-name small{display:block;font-size:10.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pb-cur{flex:none;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:#e0353c;color:#fff;letter-spacing:.02em}
+.pb-btns{flex:none;display:flex;gap:3px}
+.pb-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:11px;font-weight:800;cursor:pointer;line-height:1}
+.pb-btn:hover{border-color:var(--accent);color:#fff}
+.pb-btn:disabled{opacity:.32;cursor:default}
+.pb-btn.pb-x:hover{border-color:#ff6b6b;color:#ffb3ab}
+/* ---------- 릴레이 플레이어 (하단 고정) ---------- */
+.relaybar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 16px));display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(18,18,24,.97);border:1px solid rgba(255,59,59,.55);box-shadow:0 18px 50px -16px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04);color:var(--text);box-sizing:border-box}
+.relaybar[hidden]{display:none}
+.rb-video{flex:none;width:168px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;position:relative}
+.rb-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.rb-video #rbHost{position:relative;width:100%;height:100%}
+.rb-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rb-now{font-size:10.5px;font-weight:750;color:#ffb3ab;display:flex;align-items:center;gap:5px;letter-spacing:.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-dot{flex:none;display:inline-block;width:7px;height:7px;border-radius:50%;background:#ff3b3b;animation:hvPulse 1s ease-in-out infinite}
+.rb-title{font-size:13px;font-weight:750;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#fff}
+.rb-next{font-size:11px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rb-ctrl{flex:none;display:flex;gap:4px}
+.rb-btn{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;padding:0;border-radius:10px;border:1px solid var(--line);background:var(--card);color:#fff;font-size:15px;font-weight:800;cursor:pointer;line-height:1}
+.rb-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
+.rb-btn.rb-main{background:linear-gradient(160deg,var(--accent),#c81e1e);border-color:transparent}
+#rbClose{font-size:12px;color:var(--text-2)}
+body.has-relay .wrap{padding-bottom:112px}
+body.has-relay .toast{bottom:96px}
+/* 좁은 화면에서는 릴레이 바가 떠 있으면 오른쪽 아래 버튼들을 바 위로 올려요 */
+@media (max-width:900px){
+  body.has-relay #atelierSyncBtn{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
+  body.has-relay #hwaniFeedbackBtn{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
+  body.has-relay #hwaniOwnerBadge{bottom:calc(186px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:520px){
+  .pb-row img{display:none}
+  .pb-btn{width:32px;height:32px}
+  .pb-sub{display:none}
+  .relaybar{gap:7px;padding:6px 7px;border-radius:14px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .rb-video{width:112px}
+  .rb-title{font-size:11.5px}
+  .rb-btn{width:32px;height:32px;font-size:13px}
+  .rb-ctrl{gap:3px}
+  body.has-relay .wrap{padding-bottom:96px}
+  body.has-relay .toast{bottom:84px}
+}
 
 @media (max-width:820px){
   .two-col{grid-template-columns:1fr}
@@ -470,7 +539,19 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <button class="fl-chip on" id="fHover" type="button" aria-pressed="true" title="썸네일 위에 마우스를 올리면 미리 재생합니다">▶️ 호버 재생</button>
     </div>
     <div class="chips" id="chips" aria-label="수집된 재생목록 빠른 필터"></div>
+    <div class="pinbar" id="pinBar" hidden aria-label="고정 목록 · 릴레이 재생">
+      <div class="pb-head" id="pbHead">
+        <span class="pb-title">📌 고정 목록 <b id="pbCount">0</b>곡</span>
+        <span class="pb-actions">
+          <button class="btn sm primary" id="pbPlay" type="button" title="고정한 순서대로 이어서 재생">▶ 릴레이 재생</button>
+          <button class="btn sm" id="pbClear" type="button" title="고정 목록을 모두 비웁니다">전체 해제</button>
+        </span>
+        <span class="pb-sub">한 곡이 끝나면 다음 고정 곡으로 이어서 재생돼요 · 순서는 ▲▼ 또는 끌어서 바꿔요 (재생 중에도 바로 반영) · 행을 누르면 그 곡부터 재생</span>
+      </div>
+      <ol class="pb-list" id="pbList"></ol>
+    </div>
     <div class="result-line"><span id="resCount"></span><span id="resHint"></span></div>
+    <div class="use-hint">💡 카드 <b>빈칸</b>을 누르면 📌 고정(빨간 테두리) · 다시 누르면 해제 · <b>제목</b>을 누르면 상세 · <b>썸네일</b>을 누르면 재생</div>
     <div class="grid" id="grid"></div>
     <div class="more-wrap" id="moreWrap"></div>
   </section>
@@ -597,6 +678,22 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   </div>
 </div>
 
+<!-- 릴레이 플레이어 (하단 고정) — 고정 목록 순서대로 한 곡이 끝나면 다음 곡으로 이어서 재생 -->
+<div class="relaybar" id="relayBar" role="region" aria-label="릴레이 플레이어" hidden>
+  <div class="rb-video" id="rbVideo"></div>
+  <div class="rb-info">
+    <div class="rb-now"><span class="rb-dot" aria-hidden="true"></span><span id="rbNow">릴레이 재생 중</span> · <span id="rbPos"></span></div>
+    <div class="rb-title" id="rbTitle"></div>
+    <div class="rb-next" id="rbNext"></div>
+  </div>
+  <div class="rb-ctrl">
+    <button class="rb-btn" id="rbPrev" type="button" title="이전 곡" aria-label="이전 곡">⏮</button>
+    <button class="rb-btn rb-main" id="rbPlay" type="button" title="일시정지" aria-label="일시정지">⏸</button>
+    <button class="rb-btn" id="rbNextBtn" type="button" title="다음 곡" aria-label="다음 곡">⏭</button>
+    <button class="rb-btn" id="rbClose" type="button" title="릴레이 종료" aria-label="릴레이 종료">✕</button>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="data/playlists.js"></script>
@@ -626,7 +723,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   /* ---------- 내 상태 ---------- */
-  var MEMO_P = 'yt.memo.', DONE_P = 'yt.done.', CUSTOM_K = 'yt.custom.v1', PREF_K = 'yt.pref.v1', HOVER_K = 'yt.hoverPlay.v1';
+  var MEMO_P = 'yt.memo.', DONE_P = 'yt.done.', CUSTOM_K = 'yt.custom.v1', PREF_K = 'yt.pref.v1', HOVER_K = 'yt.hoverPlay.v1', PINNED_K = 'yt.pinned.v1';
   var memoCache = {}, doneCache = {}, custom = null, pref = null;
 
   function loadCustom(){
@@ -641,6 +738,119 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     return pref;
   }
   function savePref(){ lsSet(PREF_K, JSON.stringify(pref)); }
+
+  /* ---------- 📌 고정 목록 (릴레이 재생 큐) — yt.pinned.v1 에 순서까지 저장 ---------- */
+  var pinned = [];
+  function loadPinned(){
+    try{
+      var arr = JSON.parse(lsGet(PINNED_K, '[]'));
+      if(!Array.isArray(arr)) arr = [];
+      pinned = arr.map(function(x){
+        if(typeof x === 'string') return { id: x, t: '', c: '' };
+        return { id: String((x && x.id) || ''), t: String((x && x.t) || ''), c: String((x && x.c) || '') };
+      }).filter(function(x){ return !!x.id; });
+    }catch(e){ pinned = []; }
+    return pinned;
+  }
+  function savePinned(){ lsSet(PINNED_K, JSON.stringify(pinned)); }
+  function pinIds(){ return pinned.map(function(p){ return p.id; }); }
+  function isPinned(id){ for(var i = 0; i < pinned.length; i++){ if(pinned[i].id === id) return true; } return false; }
+  function pinInfo(id){
+    var v = VBYID[id];
+    var p = null;
+    for(var i = 0; i < pinned.length; i++){ if(pinned[i].id === id){ p = pinned[i]; break; } }
+    return { id: id, t: (v && v.title) || (p && p.t) || id, c: (v && v.ch) || (p && p.c) || '' };
+  }
+  function pinAdd(id){
+    if(!id || isPinned(id)) return false;
+    var v = VBYID[id] || {};
+    pinned.push({ id: id, t: v.title || id, c: v.ch || '' });
+    savePinned();
+    return true;
+  }
+  function pinRemove(id){
+    var before = pinned.length;
+    pinned = pinned.filter(function(x){ return x.id !== id; });
+    if(pinned.length === before) return false;
+    savePinned();
+    return true;
+  }
+  function pinUnpin(id){
+    if(!pinRemove(id)) return;
+    paintPins(); renderPinbar(); paintRelay();
+    toast('고정을 풀었어요');
+  }
+  function pinToggle(id){
+    var on = !isPinned(id);
+    if(on) pinAdd(id); else pinRemove(id);
+    paintPins(); renderPinbar(); paintRelay();
+    if(on) toast('📌 고정했어요 (' + pinned.length + '번째) — 한 곡이 끝나면 다음 고정 곡으로 이어서 재생돼요');
+    else toast('고정을 풀었어요');
+    return on;
+  }
+  function pinMove(id, delta){
+    var i = pinIds().indexOf(id);
+    if(i < 0) return;
+    var j = i + delta;
+    if(j < 0 || j >= pinned.length) return;
+    var tmp = pinned[i]; pinned[i] = pinned[j]; pinned[j] = tmp;
+    savePinned(); renderPinbar(); paintRelay();
+    toast('순서를 바꿨어요 — ' + (j + 1) + '번째');
+  }
+  function pinMoveTo(dragId, targetId, after){
+    if(!dragId || !targetId || dragId === targetId) return;
+    var moving = null, rest = [];
+    pinned.forEach(function(x){ if(x.id === dragId) moving = x; else rest.push(x); });
+    if(!moving) return;
+    var ti = -1;
+    for(var i = 0; i < rest.length; i++){ if(rest[i].id === targetId){ ti = i; break; } }
+    if(ti < 0) return;
+    rest.splice(after ? ti + 1 : ti, 0, moving);
+    pinned = rest;
+    savePinned(); renderPinbar(); paintRelay();
+    toast('순서를 바꿨어요');
+  }
+  function paintPins(){
+    var cards = document.querySelectorAll('#grid .vcard');
+    for(var i = 0; i < cards.length; i++){
+      var c = cards[i], id = c.getAttribute('data-id'), on = isPinned(id);
+      c.classList.toggle('is-pinned', on);
+      var b = c.querySelector('.vpin');
+      if(b){
+        b.textContent = on ? '📌 고정 중' : '📌 고정';
+        b.setAttribute('aria-pressed', String(on));
+        b.title = on ? '누르면 고정 해제 (릴레이 목록에서 빠짐)' : '고정하면 한 곡이 끝날 때 다음 고정 곡으로 이어서 재생';
+      }
+    }
+  }
+  function renderPinbar(){
+    var bar = $('pinBar');
+    if(!bar) return;
+    $('pbCount').textContent = String(pinned.length);
+    if(!pinned.length){
+      bar.hidden = true;
+      $('pbList').innerHTML = '';
+      $('pbHead').classList.remove('has-list');
+      return;
+    }
+    bar.hidden = false;
+    $('pbHead').classList.add('has-list');
+    var cur = rb.id || ambId || '';
+    $('pbList').innerHTML = pinned.map(function(p, i){
+      var inf = pinInfo(p.id);
+      var on = (p.id === cur);
+      return '<li class="pb-row' + (on ? ' is-cur' : '') + '" data-id="' + esc(p.id) + '" data-i="' + i + '" draggable="true" title="누르면 이 곡부터 릴레이 재생">'
+        + '<span class="pb-n">' + (i + 1) + '</span>'
+        + '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(p.id) + '/mqdefault.jpg" alt="" loading="lazy">'
+        + '<span class="pb-name">' + esc(inf.t) + '<small>' + esc(inf.c || '') + '</small></span>'
+        + (on ? '<span class="pb-cur">▶ 재생 중</span>' : '')
+        + '<span class="pb-btns">'
+        + '<button class="pb-btn" data-act="up" type="button" aria-label="위로" title="위로"' + (i === 0 ? ' disabled' : '') + '>▲</button>'
+        + '<button class="pb-btn" data-act="down" type="button" aria-label="아래로" title="아래로"' + (i === pinned.length - 1 ? ' disabled' : '') + '>▼</button>'
+        + '<button class="pb-btn pb-x" data-act="remove" type="button" aria-label="고정 해제" title="고정 해제">✕</button>'
+        + '</span></li>';
+    }).join('');
+  }
 
   function getMemo(id){ if(id in memoCache) return memoCache[id]; var v = lsGet(MEMO_P + id, ''); memoCache[id] = v; return v; }
   function setMemo(id, txt){ if(txt && txt.trim()){ memoCache[id] = txt; lsSet(MEMO_P + id, txt); } else { memoCache[id] = ''; lsDel(MEMO_P + id); } }
@@ -741,12 +951,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   function cardHtml(v){
-    var done = isDone(v.id), memo = getMemo(v.id);
+    var done = isDone(v.id), memo = getMemo(v.id), pinOn = isPinned(v.id);
     var pls = (v.pl || []).map(function(id){ return '<span class="vplbadge">' + esc(plTitle(id)) + '</span>'; }).join('');
     var kws = (v.kw || []).slice(0, 3).map(function(k){ return '<span class="vtag">#' + esc(k) + '</span>'; }).join('');
-    return '<div class="vcell"><article class="vcard" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="' + esc(v.title) + '">'
+    return '<div class="vcell"><article class="vcard' + (pinOn ? ' is-pinned' : '') + '" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="' + esc(v.title) + '">'
       + '<div class="vthumb"><img src="' + thumb(v) + '" alt="" loading="lazy" onerror="this.style.opacity=0">'
-      + '<button class="vpin" type="button" aria-pressed="false" aria-label="계속 재생 고정" title="마우스를 떼어도 이 영상을 계속 재생">📌 고정</button>'
+      + '<button class="vpin" type="button" aria-pressed="' + (pinOn ? 'true' : 'false') + '" aria-label="고정" title="' + (pinOn ? '누르면 고정 해제 (릴레이 목록에서 빠짐)' : '고정하면 한 곡이 끝날 때 다음 고정 곡으로 이어서 재생') + '">' + (pinOn ? '📌 고정 중' : '📌 고정') + '</button>'
       + '<button class="vamb-close" type="button" aria-label="앰비언트 재생 닫기" title="닫기 (ESC)">✕</button>'
       + '<div class="vamb-mask" aria-hidden="true" title="누르면 앰비언트 닫기"></div>'
       + (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '')
@@ -762,7 +972,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   function renderGrid(append){
-    hvStop(); hvUnpin(); ambStop();
+    hvStop(); ambStop();
     var grid = $('grid');
     if(!append) grid.innerHTML = '';
     var slice = append ? filtered.slice(state.limit, state.limit + 60) : filtered.slice(0, 60);
@@ -910,7 +1120,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function openVideo(id){
     var v = VBYID[id];
     if(!v) return;
-    hvStop(); hvUnpin(); ambStop();
+    hvStop(); ambStop();
     cur = v;
     $('mThumb').src = thumbBig(v);
     $('mDur').textContent = v.dur || '';
@@ -961,7 +1171,6 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   /* ---------- 썸네일 호버 미리보기 재생 ---------- */
   var HV_DELAY = 300, hvTimer = null, hvThumb = null, hvFrame = null;
-  var hvPinThumb = null, hvPinFrame = null, hvPinId = '';
   var hvEnabled = true; // 상단 ▶️ 호버 재생 체크 상태 (yt.hoverPlay.v1)
   var HV_CAN = !!(window.matchMedia && window.matchMedia('(hover: hover)').matches);
   function hvLoadPref(){
@@ -979,7 +1188,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     hvEnabled = !!on;
     lsSet(HOVER_K, hvEnabled ? '1' : '0');
     hvApplyBtn();
-    if(!hvEnabled){ hvStop(); hvUnpin(); ambStop(); }
+    if(!hvEnabled){ hvStop(); ambStop(); }
   }
   function hvMakeFrame(th, vid){
     var fr = document.createElement('iframe');
@@ -1003,57 +1212,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       hvThumb = null;
     }
   }
-  function hvPinBtn(th, on){
-    var btn = th ? th.querySelector('.vpin') : null;
-    if(!btn) return;
-    btn.textContent = on ? '📌 고정 중' : '📌 고정';
-    btn.setAttribute('aria-pressed', String(!!on));
-    btn.title = on ? '누르면 고정 해제 (마우스를 떼면 꺼짐)' : '마우스를 떼어도 이 영상을 계속 재생';
-  }
-  function hvUnpin(){
-    if(hvPinFrame){ if(hvPinFrame.parentNode) hvPinFrame.parentNode.removeChild(hvPinFrame); hvPinFrame = null; }
-    if(hvPinThumb){
-      hvPinThumb.classList.remove('hv-pinned', 'hv-loading');
-      var upc = hvPinThumb.closest ? hvPinThumb.closest('.vcard') : null;
-      if(upc){ upc.classList.remove('is-pinned'); }
-      hvPinBtn(hvPinThumb, false);
-      hvPinThumb = null;
-    }
-    hvPinId = '';
-  }
-  function hvPin(card){
-    if(!card || ambCard === card) return;
-    var th = card.querySelector('.vthumb');
-    var vid = card.getAttribute('data-id');
-    if(!th || !vid) return;
-    if(!hvEnabled){ toast('▶️ 호버 재생을 켜면 고정할 수 있어요'); return; }
-    if(!HV_CAN) return;
-    if(hvPinThumb === th){ hvUnpin(); return; }
-    hvUnpin();
-    // 지금 이 썸네일에서 호버 프리뷰가 돌고 있으면 그 프레임을 그대로 고정으로 승계
-    var fr = null;
-    if(hvThumb === th){
-      if(hvTimer){ clearTimeout(hvTimer); hvTimer = null; }
-      if(hvFrame){ fr = hvFrame; hvFrame = null; }
-      th.classList.remove('hv-loading');
-      card.classList.remove('hv-playing');
-      hvThumb = null;
-    } else {
-      hvStop();
-    }
-    if(!fr) fr = hvMakeFrame(th, vid);
-    hvPinThumb = th; hvPinFrame = fr; hvPinId = vid;
-    th.classList.add('hv-pinned');
-    card.classList.add('is-pinned');
-    hvPinBtn(th, true);
-  }
   function hvStart(card){
     if(!HV_CAN || !card || !hvEnabled || ambCard === card) return;
     hvStop();
     var vid = card.getAttribute('data-id');
     var th = card.querySelector('.vthumb');
     if(!vid || !th) return;
-    if(hvPinThumb === th) return; // 고정 재생 중인 카드는 그대로 유지
     hvThumb = th;
     th.classList.add('hv-loading');
     card.classList.add('hv-playing');
@@ -1065,38 +1229,288 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     }, HV_DELAY);
   }
 
+  /* ---------- YouTube IFrame Player API 로더 (영상 종료 이벤트 감지용) ---------- */
+  var ytApiState = 0, ytApiCbs = []; // 0 없음 · 1 불러오는 중 · 2 준비됨 · 3 실패
+  function ytApiFail(){
+    if(ytApiState === 3) return;
+    ytApiState = 3;
+    ytApiCbs.splice(0).forEach(function(f){ try{ f(false); }catch(e){} });
+  }
+  function whenYT(cb){
+    if(window.YT && window.YT.Player){ try{ cb(true); }catch(e){} return; }
+    if(ytApiState === 3){ try{ cb(false); }catch(e){} return; }
+    ytApiCbs.push(cb);
+    if(ytApiState !== 0) return;
+    ytApiState = 1;
+    var prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = function(){
+      ytApiState = 2;
+      try{ if(typeof prevReady === 'function') prevReady(); }catch(e){}
+      ytApiCbs.splice(0).forEach(function(f){ try{ f(true); }catch(e){} });
+    };
+    var sc = document.createElement('script');
+    sc.src = 'https://www.youtube.com/iframe_api';
+    sc.async = true;
+    sc.onerror = function(){ ytApiFail(); };
+    document.head.appendChild(sc);
+    setTimeout(function(){ if(ytApiState === 1) ytApiFail(); }, 7000);
+  }
+
+  /* ---------- 플레이어 공통 이벤트 ---------- */
+  var errStreak = 0;
+  function onPlayerState(source, vid, ev){
+    var st = ev && typeof ev.data === 'number' ? ev.data : -9;
+    if(st === 1){ // PLAYING
+      errStreak = 0;
+      if(source === 'bar' && rb.id === vid){ rb.state = 'playing'; paintRelay(); }
+    } else if(st === 2){ // PAUSED
+      if(source === 'bar' && rb.id === vid){ rb.state = 'paused'; paintRelay(); }
+    } else if(st === 0){ // ENDED — 끝나면 다음 고정 곡으로 릴레이
+      if(source === 'bar' && rb.id === vid) fireEnded('bar', vid);
+      else if(source === 'amb' && ambId === vid) fireEnded('amb', vid);
+    }
+  }
+  function onPlayerError(source, vid, code){
+    errStreak++;
+    var ids = pinIds();
+    toast('이 영상은 여기서 재생할 수 없어요 (오류 ' + code + ')');
+    if(errStreak > Math.max(ids.length, 1)){ // 고정 곡이 모두 실패하면 멈춤
+      errStreak = 0;
+      if(source === 'bar') relayStop();
+      return;
+    }
+    if(ids.indexOf(vid) < 0 || ids.length <= 1) return; // 고정 목록 밖이거나 한 곡뿐이면 넘기지 않아요
+    var next = relayNextId(vid);
+    if(!next || next === vid) return;
+    if(source === 'bar') relayStart(next);
+    else if(source === 'amb') ambGo(next, vid);
+  }
+  function fireEnded(source, id){
+    // 실제 재생에서는 onPlayerState(ENDED)가 부르고, 검증에서는 이 이벤트를 직접 보내 relay 전환을 확인해요
+    try{ window.dispatchEvent(new CustomEvent('yt-player-ended', { detail: { source: source, id: id } })); }
+    catch(e){ relayAdvance(source, id); }
+  }
+  window.addEventListener('yt-player-ended', function(e){
+    var d = (e && e.detail) || {};
+    relayAdvance(d.source, d.id);
+  });
+
+  /* ---------- 📌 고정 목록 릴레이 계산 — 저장된 순서를 매번 새로 읽어서 '재생 중 순서 변경'도 바로 반영 ---------- */
+  function relayNextId(id){
+    var ids = pinIds();
+    if(!ids.length) return '';
+    var i = ids.indexOf(id);
+    if(i < 0) return ids[0];
+    if(ids.length === 1) return ids[0];
+    return ids[(i + 1) % ids.length];
+  }
+  function relayPrevId(id){
+    var ids = pinIds();
+    if(!ids.length) return '';
+    var i = ids.indexOf(id);
+    if(i <= 0) return ids[ids.length - 1];
+    return ids[i - 1];
+  }
+  function cardFor(id){
+    var cards = document.querySelectorAll('#grid .vcard');
+    for(var i = 0; i < cards.length; i++){ if(cards[i].getAttribute('data-id') === id) return cards[i]; }
+    return null;
+  }
+  function revealCard(c){
+    try{ if(c && c.scrollIntoView) c.scrollIntoView({ block: 'center', behavior: 'smooth' }); }catch(e){}
+  }
+  // 앰비언트(카드 위) 다음 곡으로 — 카드가 지금 화면에 있으면 앰비언트로 이어가고, 없으면 하단 릴레이 플레이어로 넘어가요
+  function ambGo(next, from){
+    var c = cardFor(next);
+    if(c){ ambStart(c); if(next !== from) revealCard(c); return; }
+    relayStart(next);
+  }
+  function relayAdvance(source, id){
+    var ids = pinIds();
+    if(!ids.length) return;
+    if(ids.indexOf(id) < 0) return; // 고정하지 않은 곡이 끝나면 그냥 멈춰요
+    var next = relayNextId(id);
+    if(!next) return;
+    if(source === 'amb'){ ambGo(next, id); return; }
+    if(source === 'bar'){
+      if(next === id){ // 한 곡만 고정 → 처음부터 반복
+        try{ if(rb.player && rb.player.seekTo){ rb.player.seekTo(0, true); rb.player.playVideo(); return; } }catch(e){}
+        relayStart(next); return;
+      }
+      relayStart(next);
+    }
+  }
+
+  /* ---------- 하단 고정 릴레이 플레이어 ---------- */
+  var rb = { id: '', state: '', player: null }; // state: '' 없음 · 'loading' 준비 중 · 'playing' 재생 중 · 'paused' 일시정지
+  function paintRelay(){
+    var bar = $('relayBar');
+    if(!bar) return;
+    if(!rb.id){
+      bar.hidden = true;
+      bar.removeAttribute('data-id');
+      document.body.classList.remove('has-relay');
+    } else {
+      bar.hidden = false;
+      bar.setAttribute('data-id', rb.id);
+      document.body.classList.add('has-relay');
+      var ids = pinIds();
+      var i = ids.indexOf(rb.id);
+      var inf = pinInfo(rb.id);
+      $('rbPos').textContent = ids.length ? ((i < 0 ? '–' : String(i + 1)) + ' / ' + ids.length) : '고정 목록에 없음';
+      $('rbTitle').textContent = inf.t;
+      var nx = ids.length > 1 ? relayNextId(rb.id) : '';
+      $('rbNext').textContent = nx ? ('다음 곡 ▸ ' + pinInfo(nx).t) : (ids.length === 1 ? '한 곡 반복 재생' : '다음 곡 없음');
+      $('rbPlay').textContent = rb.state === 'paused' ? '▶' : '⏸';
+      $('rbPlay').title = rb.state === 'paused' ? '재생' : '일시정지';
+      $('rbNow').textContent = rb.state === 'playing' ? '릴레이 재생 중' : (rb.state === 'paused' ? '릴레이 일시정지' : '릴레이 준비 중…');
+    }
+    var cur = rb.id || ambId || '';
+    var rows = document.querySelectorAll('#pbList .pb-row');
+    for(var k = 0; k < rows.length; k++){ rows[k].classList.toggle('is-cur', rows[k].getAttribute('data-id') === cur); }
+  }
+  function rbFallback(host, id){
+    // IFrame API를 못 불러온 환경에서는 일반 임베드로라도 재생 (이 경우 종료 자동 감지는 안 돼요)
+    if(!host) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(id) + '?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = '릴레이 재생';
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    host.innerHTML = '';
+    host.appendChild(f);
+  }
+  function buildRbPlayer(id){
+    if(rb.player){ try{ rb.player.destroy(); }catch(e){} rb.player = null; }
+    var wrap = $('rbVideo');
+    if(!wrap) return;
+    wrap.innerHTML = '<div id="rbHost"></div>';
+    var host = $('rbHost');
+    whenYT(function(ok){
+      if(rb.id !== id || !host || !host.parentNode) return;
+      if(!ok){ rbFallback(host, id); return; }
+      try{
+        rb.player = new YT.Player(host, {
+          videoId: id,
+          playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1 },
+          events: {
+            onReady: function(ev){ try{ ev.target.playVideo(); }catch(e){} },
+            onStateChange: function(ev){ onPlayerState('bar', id, ev); },
+            onError: function(ev){ onPlayerError('bar', id, ev.data); }
+          }
+        });
+      }catch(e){ rbFallback(host, id); }
+    });
+  }
+  function relayStart(id){
+    var ids = pinIds();
+    if(!ids.length){ toast('📌 고정한 영상이 없어요 — 카드 빈칸을 눌러 먼저 고정해 주세요'); return; }
+    if(!id || ids.indexOf(id) < 0) id = ids[0];
+    if(ambCard) ambStop();
+    hvStop();
+    rb.id = id; rb.state = 'loading';
+    document.body.classList.add('has-relay');
+    paintRelay(); renderPinbar();
+    buildRbPlayer(id);
+  }
+  function relayStop(){
+    if(rb.player){ try{ rb.player.destroy(); }catch(e){} rb.player = null; }
+    var wrap = $('rbVideo');
+    if(wrap) wrap.innerHTML = '';
+    rb.id = ''; rb.state = '';
+    paintRelay(); renderPinbar();
+  }
+  function relayGo(delta){
+    var ids = pinIds();
+    if(!ids.length || !rb.id) return;
+    var nx = delta > 0 ? relayNextId(rb.id) : relayPrevId(rb.id);
+    if(nx) relayStart(nx);
+  }
+
   /* ---------- 썸네일 클릭 — 앰비언트(Ambient) 재생 ---------- */
-  var ambCard = null, ambThumb = null, ambFrame = null, ambId = '';
+  var ambCard = null, ambThumb = null, ambId = '', ambPlayer = null, ambHost = null, ambFrame = null;
   function ambStop(){
-    if(ambFrame){ if(ambFrame.parentNode) ambFrame.parentNode.removeChild(ambFrame); ambFrame = null; }
+    if(ambPlayer){ try{ ambPlayer.destroy(); }catch(e){} ambPlayer = null; }
+    if(ambFrame){ if(ambFrame.parentNode) ambFrame.parentNode.removeChild(ambFrame); }
+    if(ambHost && ambHost.parentNode) ambHost.parentNode.removeChild(ambHost);
+    ambFrame = null; ambHost = null;
     if(ambCard){
       ambCard.classList.remove('is-ambient');
       var cell = ambCard.parentNode;
       if(cell && cell.classList && cell.classList.contains('vcell')) cell.classList.remove('is-ambient-cell');
     }
     if(ambThumb) ambThumb.classList.remove('hv-loading');
-    ambCard = null; ambThumb = null; ambFrame = null; ambId = '';
+    var had = !!ambId;
+    ambCard = null; ambThumb = null; ambId = '';
     document.body.classList.remove('has-ambient');
+    if(had){ renderPinbar(); paintRelay(); }
+  }
+  function ambFallback(host, th, vid){
+    if(!host || !host.parentNode) return;
+    var f = document.createElement('iframe');
+    f.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1';
+    f.title = '유튜브 재생 · 앰비언트 모드';
+    f.className = 'amb-frame';
+    f.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
+    f.setAttribute('allowfullscreen', '');
+    f.addEventListener('load', function(){ th.classList.remove('hv-loading'); });
+    host.appendChild(f);
+    ambFrame = f; ambHost = null;
   }
   function ambStart(card){
     if(!card) return;
     var th = card.querySelector('.vthumb');
     var vid = card.getAttribute('data-id');
     if(!th || !vid) return;
-    ambStop(); hvStop(); hvUnpin();
-    var fr = document.createElement('iframe');
-    fr.src = 'https://www.youtube.com/embed/' + encodeURIComponent(vid) + '?autoplay=1&controls=1&rel=0&modestbranding=1&playsinline=1';
-    fr.title = '유튜브 재생 · 앰비언트 모드';
-    fr.className = 'amb-frame';
-    fr.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture; fullscreen');
-    fr.setAttribute('allowfullscreen', '');
-    fr.addEventListener('load', function(){ th.classList.remove('hv-loading'); });
+    ambStop(); hvStop(); relayStop();
+    ambCard = card; ambThumb = th; ambId = vid;
+    var host = document.createElement('div');
+    host.className = 'amb-host';
+    th.appendChild(host);
+    ambHost = host;
     th.classList.add('hv-loading');
-    th.appendChild(fr);
-    ambCard = card; ambThumb = th; ambFrame = fr; ambId = vid;
     card.classList.add('is-ambient');
     if(card.parentNode && card.parentNode.classList && card.parentNode.classList.contains('vcell')) card.parentNode.classList.add('is-ambient-cell');
     document.body.classList.add('has-ambient');
+    renderPinbar(); paintRelay();
+    setTimeout(function(){ if(ambThumb === th) th.classList.remove('hv-loading'); }, 5000);
+    whenYT(function(ok){
+      if(ambHost !== host || !th.contains(host)) return;
+      if(!ok){ ambFallback(host, th, vid); return; }
+      try{
+        ambPlayer = new YT.Player(host, {
+          videoId: vid,
+          playerVars: { autoplay: 1, controls: 1, rel: 0, modestbranding: 1, playsinline: 1, fs: 1 },
+          events: {
+            onReady: function(ev){ th.classList.remove('hv-loading'); try{ ev.target.playVideo(); }catch(e){} },
+            onStateChange: function(ev){ onPlayerState('amb', vid, ev); },
+            onError: function(ev){ onPlayerError('amb', vid, ev.data); }
+          }
+        });
+        ambHost = null; // YT.Player가 host 자리를 iframe으로 바꿔요
+      }catch(e){ host.innerHTML = ''; ambFallback(host, th, vid); }
+    });
+  }
+
+  /* ---------- 카드 빈칸 클릭 판별 — 글자·배지 위면 상세 모달, 빈칸이면 📌 고정 토글 ---------- */
+  function pointOnText(vb, x, y){
+    var el = document.elementFromPoint(x, y);
+    if(el && el.closest && (el.closest('.vplbadge') || el.closest('.vtag'))) return true;
+    try{
+      var w = document.createTreeWalker(vb, NodeFilter.SHOW_TEXT);
+      var range = document.createRange();
+      var n;
+      while((n = w.nextNode())){
+        if(!n.nodeValue || !n.nodeValue.replace(/\s+/g, '')) continue;
+        range.selectNodeContents(n);
+        var rects = range.getClientRects();
+        for(var i = 0; i < rects.length; i++){
+          var r = rects[i];
+          if(x >= r.left - 1 && x <= r.right + 1 && y >= r.top - 1 && y <= r.bottom + 1) return true;
+        }
+      }
+    }catch(e){}
+    return false;
   }
 
   /* ---------- 직접 추가 ---------- */
@@ -1122,7 +1536,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       + c.playlists.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.title || p.id) + ' (추가)</option>'; }).join('');
     sel.innerHTML = h;
   }
-  function refreshAll(){ rebuildIndex(); buildPlaylistSelectors(); renderHero(); computeFiltered(); renderGrid(false); renderStats(); renderMine(); renderCustomLists(); renderCollectNote(); }
+  function refreshAll(){ rebuildIndex(); buildPlaylistSelectors(); renderHero(); computeFiltered(); renderGrid(false); renderPinbar(); paintRelay(); renderStats(); renderMine(); renderCustomLists(); renderCollectNote(); }
 
   function renderCollectNote(){
     var missing = PLAYLISTS.filter(function(p){ return !p.custom && p.kind === 'own' && !(p.fetched > 0); }).length;
@@ -1142,7 +1556,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('on'); });
         tb.setAttribute('aria-selected', 'true');
         $('panel-' + tb.getAttribute('data-tab')).classList.add('on');
-        hvStop(); hvUnpin(); ambStop();
+        hvStop(); ambStop();
         if(tb.getAttribute('data-tab') === 'stats') renderStats();
         if(tb.getAttribute('data-tab') === 'mine') renderMine();
         if(tb.getAttribute('data-tab') === 'add') renderCustomLists();
@@ -1170,16 +1584,95 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     // ▶️ 호버 재생 켜기/끄기
     $('fHover').addEventListener('click', function(){ hvSetEnabled(!hvEnabled); });
     $('moreWrap').addEventListener('click', function(e){ if(e.target && e.target.id === 'moreBtn') renderGrid(true); });
-    // 카드 클릭 — 📌 고정 버튼 / ✕ 닫기 / 썸네일(앰비언트 재생) / 텍스트(.vbody → 상세 모달)
+    // 📌 고정 목록 — ▶ 릴레이 재생 / 전체 해제 / 행 클릭(그 곡부터 재생) / ▲▼ 순서 변경 / ✕ 해제 / 끌어서 순서 변경
+    $('pbPlay').addEventListener('click', function(){
+      var ids = pinIds(); if(!ids.length) return;
+      if(rb.id && ids.indexOf(rb.id) >= 0 && rb.player){
+        try{ if(rb.state === 'playing') rb.player.pauseVideo(); else rb.player.playVideo(); }catch(e){}
+        return;
+      }
+      relayStart(ids[0]);
+    });
+    $('pbClear').addEventListener('click', function(){
+      if(!pinned.length) return;
+      pinned = []; savePinned(); paintPins(); renderPinbar(); paintRelay();
+      toast('고정 목록을 모두 비웠어요');
+    });
+    $('pbList').addEventListener('click', function(e){
+      var row = e.target.closest ? e.target.closest('.pb-row') : null;
+      if(!row) return;
+      var id = row.getAttribute('data-id');
+      var btn = e.target.closest ? e.target.closest('.pb-btn') : null;
+      if(btn){
+        e.stopPropagation();
+        var act = btn.getAttribute('data-act');
+        if(act === 'up') pinMove(id, -1);
+        else if(act === 'down') pinMove(id, 1);
+        else if(act === 'remove') pinUnpin(id);
+        return;
+      }
+      relayStart(id); // 행을 누르면 그 곡부터 릴레이 재생
+    });
+    // 고정 목록 끌어서 순서 바꾸기 (데스크톱)
+    var pbDragId = '', pbDrop = null;
+    $('pbList').addEventListener('dragstart', function(e){
+      var row = e.target.closest ? e.target.closest('.pb-row') : null;
+      if(!row) return;
+      pbDragId = row.getAttribute('data-id');
+      row.classList.add('dragging');
+      try{ e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', pbDragId); }catch(err){}
+    });
+    $('pbList').addEventListener('dragover', function(e){
+      if(!pbDragId) return;
+      var row = e.target.closest ? e.target.closest('.pb-row') : null;
+      if(!row || row.getAttribute('data-id') === pbDragId){ pbDrop = null; return; }
+      e.preventDefault();
+      var rc = row.getBoundingClientRect();
+      var after = e.clientY > rc.top + rc.height / 2;
+      pbDrop = { id: row.getAttribute('data-id'), after: after };
+      var rows = $('pbList').querySelectorAll('.pb-row');
+      for(var i = 0; i < rows.length; i++){ rows[i].classList.remove('drop-before', 'drop-after'); }
+      row.classList.add(after ? 'drop-after' : 'drop-before');
+    });
+    $('pbList').addEventListener('drop', function(e){
+      if(!pbDragId) return;
+      e.preventDefault();
+      var row = e.target.closest ? e.target.closest('.pb-row') : null;
+      var d = pbDrop;
+      if(!d && row && row.getAttribute('data-id') !== pbDragId){
+        var rc = row.getBoundingClientRect();
+        d = { id: row.getAttribute('data-id'), after: e.clientY > rc.top + rc.height / 2 };
+      }
+      var dragId = pbDragId; pbDragId = ''; pbDrop = null;
+      if(d) pinMoveTo(dragId, d.id, d.after);
+      else renderPinbar();
+    });
+    $('pbList').addEventListener('dragend', function(){
+      pbDragId = ''; pbDrop = null;
+      var rows = $('pbList').querySelectorAll('.pb-row');
+      for(var i = 0; i < rows.length; i++){ rows[i].classList.remove('dragging', 'drop-before', 'drop-after'); }
+    });
+    // 하단 릴레이 플레이어 버튼
+    $('rbPrev').addEventListener('click', function(){ relayGo(-1); });
+    $('rbNextBtn').addEventListener('click', function(){ relayGo(1); });
+    $('rbPlay').addEventListener('click', function(){
+      if(!rb.player) return;
+      try{ if(rb.state === 'playing') rb.player.pauseVideo(); else rb.player.playVideo(); }catch(e){}
+    });
+    $('rbClose').addEventListener('click', function(){ relayStop(); toast('릴레이 재생을 멈췄어요'); });
+    // 카드 클릭 — 📌 고정 배지 / ✕ 닫기 / 썸네일(앰비언트 재생) / 제목·배지(상세 모달) / 빈칸(📌 고정 토글)
     $('grid').addEventListener('click', function(e){
       var pin = e.target.closest ? e.target.closest('.vpin') : null;
-      if(pin){ e.stopPropagation(); var pc = pin.closest('.vcard'); if(pc) hvPin(pc); return; }
+      if(pin){ e.stopPropagation(); var pc = pin.closest('.vcard'); if(pc) pinToggle(pc.getAttribute('data-id')); return; }
       var xb = e.target.closest ? e.target.closest('.vamb-close') : null;
       if(xb){ e.stopPropagation(); ambStop(); return; }
       var th = e.target.closest ? e.target.closest('.vthumb') : null;
       if(th){ e.stopPropagation(); var tc = th.closest('.vcard'); if(tc){ if(ambCard === tc) ambStop(); else ambStart(tc); } return; }
+      var c = e.target.closest ? e.target.closest('.vcard') : null;
+      if(!c) return;
       var vb = e.target.closest ? e.target.closest('.vbody') : null;
-      if(vb){ var c = vb.closest('.vcard'); if(c) openVideo(c.getAttribute('data-id')); }
+      if(vb && pointOnText(vb, e.clientX, e.clientY)) openVideo(c.getAttribute('data-id'));
+      else pinToggle(c.getAttribute('data-id'));
     });
     $('grid').addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('vcard')) openVideo(e.target.getAttribute('data-id')); });
     // 썸네일 호버 미리보기 (데스크톱 호버 기기에서만)
@@ -1312,7 +1805,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function init(){
     if(booted || !isOwnerOn()) return;
     booted = true;
-    loadPref(); loadCustom();
+    loadPref(); loadCustom(); loadPinned();
     hvLoadPref(); hvApplyBtn();
     if(pref.sort) state.sort = pref.sort; if(pref.pl) state.pl = pref.pl;
     $('sortSel').value = state.sort;
@@ -1320,6 +1813,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     renderHero();
     bind();
     computeFiltered(); renderGrid(false);
+    renderPinbar(); paintRelay();
     renderStats(); renderMine(); renderCustomLists(); renderCollectNote();
   }
   /* 운영자 모드로 바뀌면 새로고침 없이 바로 렌더 (hwaniowner 이벤트 · html.hwani-owner 변화 감지) */
