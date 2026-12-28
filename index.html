@@ -462,6 +462,15 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .rb-panel-list .pb-cur{font-size:10px;padding:3px 8px}
 .rb-panel-list .pb-unavail,.rb-panel-list .pb-age{font-size:10.5px;padding:3px 8px}
 .rb-panel-list .pb-btn{width:34px;height:34px;font-size:13px;border-radius:10px}
+/* 🎛️ v1.7 접힌 리모콘 — 아담한 가로 폭 + 제목 길이 반응형 (펼친 큰 창은 그대로) */
+.relaybar:not(.is-expanded){width:fit-content;min-width:min(280px,calc(100vw - 24px));max-width:min(440px,calc(100vw - 24px));gap:8px 10px;padding:8px 10px}
+.relaybar:not(.is-expanded) .rb-grip{order:1;align-self:center;width:18px;height:44px}
+.relaybar:not(.is-expanded) .rb-video{order:2;width:96px;border-radius:9px}
+.relaybar:not(.is-expanded) .rb-info{order:3;flex:1 1 calc(100% - 136px);min-width:0}
+.relaybar:not(.is-expanded) .rb-ctrl{order:10;flex:0 0 auto;margin-left:0;gap:4px}
+.relaybar:not(.is-expanded) .rb-btn{width:34px;height:34px;font-size:14px;border-radius:9px}
+.relaybar:not(.is-expanded) .rb-modes{order:11;flex:1 1 200px;flex-wrap:wrap;overflow-x:visible;margin-top:0;gap:4px}
+.relaybar:not(.is-expanded) .mode-chip{height:23px;padding:0 7px;font-size:10px}
 @media (max-width:600px){
   .relaybar.is-expanded .rb-video{width:112px}
   .relaybar.is-expanded .rb-ctrl{flex:1 1 100%;justify-content:flex-end}
@@ -470,8 +479,8 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
   .rb-panel-list .pb-btn{width:32px;height:32px}
   .rb-panel-hint{flex:1 1 100%;order:3}
 }
-body.has-relay .wrap{padding-bottom:156px}
-body.has-relay .toast{bottom:140px}
+body.has-relay .wrap{padding-bottom:190px}
+body.has-relay .toast{bottom:180px}
 /* 좁은 화면에서는 릴레이 바가 떠 있으면 오른쪽 아래 버튼들을 바 위로 올려요 */
 @media (max-width:900px){
   body.has-relay #atelierSyncBtn{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
@@ -497,6 +506,15 @@ body.has-relay .toast{bottom:140px}
   .rb-ctrl{gap:3px}
   .rb-grip{width:16px;align-self:center;min-height:36px}
   .rb-modes{margin-top:0}
+  /* 접힌 리모콘 모바일 — 더 아담하게, 컨트롤과 모드 칩은 한 줄 스와이프 */
+  .relaybar:not(.is-expanded){gap:6px 8px;padding:7px 8px}
+  .relaybar:not(.is-expanded) .rb-grip{width:16px;height:36px}
+  .relaybar:not(.is-expanded) .rb-video{width:88px}
+  .relaybar:not(.is-expanded) .rb-info{flex:1 1 calc(100% - 122px)}
+  .relaybar:not(.is-expanded) .rb-btn{width:32px;height:32px;font-size:13px}
+  .relaybar:not(.is-expanded) .rb-ctrl{gap:3px}
+  .relaybar:not(.is-expanded) .rb-modes{flex:1 1 0;flex-wrap:nowrap;overflow-x:auto}
+  .relaybar:not(.is-expanded) .mode-chip{height:22px;padding:0 7px;font-size:10px}
   body.has-relay .wrap{padding-bottom:130px}
   body.has-relay .toast{bottom:116px}
 }
@@ -830,7 +848,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   <footer class="foot">
     <div>내 메모와 완료 체크는 이 브라우저(localStorage)에만 저장돼요. 🔄 동기화로 다른 기기와 이어 쓰거나 JSON으로 백업할 수 있어요.</div>
-    <div class="stamp">YOUTUBE ATELIER · v1.6 · 2026-12-28 검열 표시 모드(반투명·숨김·맨 밑으로) · 모아보기 · 리모콘 펼치기 · 재생목록 282 · 수집 영상 9,849</div>
+    <div class="stamp">YOUTUBE ATELIER · v1.7 · 2026-12-28 접힌 리모콘 컴팩트 폭·제목 길이 반응형 · 검열 표시 모드 · 모아보기 · 리모콘 펼치기 · 재생목록 282 · 수집 영상 9,849</div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
@@ -2135,6 +2153,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var pc = $('rbPanelClose'); if(pc) pc.addEventListener('click', function(){ rbSetExpanded(false); });
     document.addEventListener('pointermove', rbPointerMove);
     window.addEventListener('resize', function(){
+      if(!bar.hidden && !rbExpanded) rbFitRemoteWidth();
       if(!bar.hidden && bar.classList.contains('is-floating')){
         var r = bar.getBoundingClientRect();
         rbPlace(r.left, r.top, false);
@@ -2155,6 +2174,45 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var f = lsGet(RELAY_FOLLOW_K, '');
     rbFollowOn = HV_CAN ? !(f === '0') : false;
   }
+  /* ---------- 🎛️ v1.7 접힌 리모콘 컴팩트 폭 — 제목 길이에 맞춰 늘고 max-width에서 말줄임 ---------- */
+  function rbInfoTextWidth(){
+    var t = $('rbTitle'), n = $('rbNow');
+    var probe = document.createElement('div');
+    probe.className = 'rb-info';
+    probe.style.cssText = 'position:absolute;left:-9999px;top:-9999px;visibility:hidden;pointer-events:none;width:max-content;min-width:0;max-width:none;flex:none';
+    var nowEl = document.createElement('div'); nowEl.className = 'rb-now';
+    var dot = document.createElement('span'); dot.className = 'rb-dot'; nowEl.appendChild(dot);
+    var nowTxt = document.createElement('span'); nowTxt.textContent = n ? n.textContent : ''; nowEl.appendChild(nowTxt);
+    var titleEl = document.createElement('div'); titleEl.className = 'rb-title'; titleEl.textContent = t ? t.textContent : '';
+    probe.appendChild(nowEl); probe.appendChild(titleEl);
+    document.body.appendChild(probe);
+    var w = probe.getBoundingClientRect().width;
+    document.body.removeChild(probe);
+    return w;
+  }
+  function rbFitRemoteWidth(){
+    var bar = $('relayBar'); if(!bar || bar.hidden || rbExpanded) return;
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    var maxW = Math.min(440, vw - 24);
+    var minW = Math.min(280, maxW);
+    var cs = getComputedStyle(bar);
+    var px = function(v){ return parseFloat(v) || 0; };
+    var gap = px(cs.columnGap) || px(cs.gap) || 0;
+    var chromeW = px(cs.paddingLeft) + px(cs.paddingRight) + px(cs.borderLeftWidth) + px(cs.borderRightWidth);
+    var grip = $('rbGrip'), vid = $('rbVideo');
+    if(grip) chromeW += grip.getBoundingClientRect().width + gap;
+    if(vid) chromeW += vid.getBoundingClientRect().width + gap;
+    var natural = chromeW + rbInfoTextWidth() + 2;
+    var w = Math.max(minW, Math.min(maxW, Math.ceil(natural)));
+    bar.style.width = w + 'px';
+    // 떠 있는 리모콘이면 넒어진 폭만큼 화면 안으로 다시 맞춤
+    if(bar.classList.contains('is-floating')){
+      var r = bar.getBoundingClientRect();
+      var nx = Math.max(0, Math.min(vw - r.width, r.left));
+      var ny = Math.max(0, Math.min(window.innerHeight - r.height, r.top));
+      if(Math.abs(nx - r.left) > 0.5 || Math.abs(ny - r.top) > 0.5) rbPlace(nx, ny, false);
+    }
+  }
   /* ---------- 🎛️ 리모콘 펼치기 — 고정 목록과 같은 카드(큰 창)를 리모콘 안에 펼쳐요 ---------- */
   function rbSyncExpandBtn(){
     var ex = $('rbExpand'); if(!ex) return;
@@ -2168,6 +2226,10 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var bar = $('relayBar'), pn = $('rbPanel');
     if(bar) bar.classList.toggle('is-expanded', rbExpanded);
     if(pn) pn.hidden = !rbExpanded;
+    if(bar){
+      if(rbExpanded) bar.style.removeProperty('width'); // 펼친 큰 창은 CSS 고정 폭 그대로
+      else rbFitRemoteWidth();
+    }
     rbSyncExpandBtn();
     var showBig = rbExpanded && !!bar && !bar.hidden;
     document.body.classList.toggle('rb-expanded', showBig);
@@ -2198,6 +2260,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     if(!rb.id){
       bar.hidden = true;
       bar.removeAttribute('data-id');
+      bar.style.removeProperty('width');
       document.body.classList.remove('has-relay');
       bar.classList.remove('is-following');
       rb.wasShown = false;
@@ -2216,6 +2279,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       $('rbPlay').title = rb.state === 'paused' ? '재생' : '일시정지';
       $('rbNow').textContent = rb.state === 'playing' ? '릴레이 재생 중' : (rb.state === 'paused' ? '릴레이 일시정지' : '릴레이 준비 중…');
       bar.classList.toggle('is-following', rbFollowOn && HV_CAN);
+      if(!rbExpanded) rbFitRemoteWidth();
       if(!rb.wasShown){ rb.wasShown = true; rbOnShow(); }
     }
     var cur = rb.id || ambId || '';
