@@ -232,6 +232,14 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .notice{padding:12px 14px;border-radius:14px;background:rgba(255,201,77,.08);border:1px solid rgba(255,201,77,.3);color:#ffe6a8;font-size:12px;line-height:1.6}
 .notice b{color:#fff}
 
+/* ---------- 도구 탭 (dima.tools) ---------- */
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.tool-card{display:flex;flex-direction:column;gap:6px;padding:14px 15px;border-radius:16px;background:var(--card);border:1px solid var(--line);color:inherit;text-decoration:none;transition:all .15s;min-width:0}
+.tool-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.tool-card b{font-size:13px;color:var(--text);letter-spacing:-.01em}
+.tool-card span{font-size:12px;color:var(--text-2);line-height:1.6}
+.tool-card i{margin-top:auto;padding-top:4px;font-style:normal;font-size:11.5px;font-weight:700;color:var(--accent-2)}
+
 /* ---------- 목록(내 메모·완료) ---------- */
 .mlist{display:flex;flex-direction:column;gap:8px}
 .mrow{display:flex;gap:10px;align-items:center;padding:9px 10px;border-radius:14px;background:var(--card);border:1px solid var(--line);cursor:pointer}
@@ -519,6 +527,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     <button class="tab" role="tab" id="tab-stats" aria-selected="false" aria-controls="panel-stats" data-tab="stats"><span class="n">02</span>📊 통계</button>
     <button class="tab" role="tab" id="tab-mine" aria-selected="false" aria-controls="panel-mine" data-tab="mine"><span class="n">03</span>📝 내 메모·완료</button>
     <button class="tab" role="tab" id="tab-add" aria-selected="false" aria-controls="panel-add" data-tab="add"><span class="n">04</span>➕ 추가·백업</button>
+    <button class="tab" role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" data-tab="tools"><span class="n">05</span>🧰 도구</button>
   </div>
 
   <!-- 01 재생목록 -->
@@ -624,6 +633,34 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
     <h2 style="margin-top:20px">📦 초벌 수집 현황</h2>
     <div class="notice" id="collectNote"></div>
+  </section>
+
+  <!-- 05 도구 -->
+  <section class="panel" id="panel-tools" role="tabpanel" aria-label="유튜브 도구">
+    <h2>🧰 유튜브·쇼츠 도구 <span style="font-size:11px;color:var(--muted);font-family:var(--mono);font-weight:600">DIMA Tools</span></h2>
+    <p style="margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.6">재생목록을 정리하다 자막·썸네일·오디오 구간이 필요할 때 브라우저에서 바로 쓰는 무료 도구예요. 가입·설치 없이 열리고, 영상 링크 하나만 넣으면 결과가 나와요. (화면은 영어예요)</p>
+    <div class="tools-grid">
+      <a class="tool-card" href="https://dima.tools/youtube_transcript/" target="_blank" rel="noopener noreferrer">
+        <b>📝 YouTube Transcript</b>
+        <span>영상·쇼츠 링크를 넣으면 자막을 타임스탬프 있이 또는 없이 뽑아 줘요. TXT·SRT로 내려받거나, 제목·채널·링크와 함께 복사해 챗GPT·클로드에 붙여 요약할 수 있어요.</span>
+        <i>도구 열기 ↗</i>
+      </a>
+      <a class="tool-card" href="https://dima.tools/youtube_thumbnail/en/" target="_blank" rel="noopener noreferrer">
+        <b>🖼️ YouTube Thumbnail Grabber</b>
+        <span>영상·쇼츠 링크를 최대 20개까지 한 번에 넣어 썸네일을 최대 1280×720 JPG·PNG로 받아요. 내 썸네일을 만들 땐 3840×2160(16:9)이 권장돼요.</span>
+        <i>도구 열기 ↗</i>
+      </a>
+      <a class="tool-card" href="https://dima.tools/audio_cutter/" target="_blank" rel="noopener noreferrer">
+        <b>✂️ Audio Cutter &amp; Volume Booster</b>
+        <span>MP3·WAV·M4A·MP4 오디오를 0.01초 단위로 잘라 내고, 볼륨을 최대 300%까지 올려요. 페이드 인·아웃과 음성 정리 필터도 있고, 파일은 브라우저 안에서만 처리돼요.</span>
+        <i>도구 열기 ↗</i>
+      </a>
+      <a class="tool-card" href="https://dima.tools/" target="_blank" rel="noopener noreferrer">
+        <b>🧰 DIMA Tools 전체 31종</b>
+        <span>유튜브 다운로더(1080p), 키워드 트렌드, SNS 이미지 리사이저(39종 규격), 컬러 코드 변환, 애플 이모지 PNG 3,979개까지 31종을 한 곳에서 봐요.</span>
+        <i>전체 보기 ↗</i>
+      </a>
+    </div>
   </section>
 
   <footer class="foot">

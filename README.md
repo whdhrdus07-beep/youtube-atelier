@@ -35,6 +35,7 @@
 2. **📊 통계** — 총 재생목록·수집 영상·전체 영상 수·총 재생시간·평균 길이, 채널 TOP 12, 키워드 TOP 18, 영상 많은 재생목록, 긴 영상 TOP 8, 내 활동(완료·메모·추가)
 3. **📝 내 메모·완료** — 메모가 있는 영상 / 완료 체크한 영상 모아보기
 4. **➕ 추가·백업** — 재생목록 URL 추가, 영상 URL 추가, JSON 내보내기·불러오기, 초벌 수집 현황
+5. **🧰 도구** — DIMA Tools(`dima.tools`) 무료 도구 4장: YouTube Transcript(자막 TXT·SRT) · YouTube Thumbnail Grabber(최대 1280×720) · Audio Cutter & Volume Booster(0.01초 컷·볼륨 300%, 브라우저 안 처리) · 전체 31종 허브
 
 ## 저장과 동기화
 
