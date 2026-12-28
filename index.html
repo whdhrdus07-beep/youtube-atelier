@@ -481,17 +481,30 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .rb-panel-list .pb-cur{font-size:10px;padding:3px 8px}
 .rb-panel-list .pb-unavail,.rb-panel-list .pb-age{font-size:10.5px;padding:3px 8px}
 .rb-panel-list .pb-btn{width:34px;height:34px;font-size:13px;border-radius:10px}
+/* 🖼️ v1.10 영상만 따로 크기 조절 — --rbs(영상 배율)로 영상 프레임만 늘고 줄어요 (16:9 유지) */
+.rb-vsize{position:absolute;right:0;bottom:0;z-index:6;width:18px;height:18px;padding:0;border:0;background:linear-gradient(135deg,transparent 0 44%,rgba(255,255,255,.62) 44% 52%,transparent 52% 100%),linear-gradient(135deg,transparent 0 66%,rgba(255,255,255,.62) 66% 74%,transparent 74% 100%);cursor:nwse-resize;touch-action:none;opacity:0;transition:opacity .15s}
+.rb-video:hover .rb-vsize,.rb-vsize:focus-visible,.relaybar.is-expanded .rb-vsize{opacity:.85}
+.rb-vsize:hover{opacity:1}
+.rb-video.rb-resizing .rb-vsize{opacity:1}
+.relaybar.is-expanded .rb-video{width:calc(168px * var(--rbs,1));max-width:calc(100vw - 120px)}
+.rb-size{display:inline-flex;align-items:center;gap:3px;flex:none;margin-left:auto;padding:2px 4px;border-radius:999px;border:1px solid var(--line);background:rgba(0,0,0,.28)}
+.rb-size-lb{font-size:10.5px;color:var(--muted);font-weight:700;padding:0 3px 0 4px;white-space:nowrap}
+.rb-size-btn{display:inline-flex;align-items:center;justify-content:center;height:24px;padding:0 8px;border-radius:999px;border:1px solid transparent;background:transparent;color:var(--text-2);font-size:10.5px;font-weight:750;cursor:pointer;line-height:1;white-space:nowrap}
+.rb-size-btn:hover{border-color:var(--accent-2);color:#fff}
+.rb-size-btn.on,.rb-size-btn[aria-pressed="true"]{border-color:transparent;background:linear-gradient(150deg,var(--accent),#c81e1e);color:#fff;box-shadow:0 6px 14px -8px rgba(255,59,59,.9)}
+.rb-panel-head .rb-size + .btn.sm{margin-left:0}
+@media (max-width:600px){ .rb-size-lb{display:none} .rb-size-btn{height:26px;padding:0 9px;font-size:11px} }
 /* 🎛️ v1.7 접힌 리모콘 — 아담한 가로 폭 + 제목 길이 반응형 (펼친 큰 창은 그대로) */
 .relaybar:not(.is-expanded){width:fit-content;min-width:min(280px,calc(100vw - 24px));max-width:min(440px,calc(100vw - 24px));gap:8px 10px;padding:8px 10px}
 .relaybar:not(.is-expanded) .rb-grip{order:1;align-self:center;width:18px;height:44px}
-.relaybar:not(.is-expanded) .rb-video{order:2;width:96px;border-radius:9px}
+.relaybar:not(.is-expanded) .rb-video{order:2;width:calc(96px * var(--rbs,1));max-width:calc(min(440px,100vw - 24px) - 132px);border-radius:9px}
 .relaybar:not(.is-expanded) .rb-info{order:3;flex:1 1 calc(100% - 136px);min-width:0}
 .relaybar:not(.is-expanded) .rb-ctrl{order:10;flex:0 0 auto;margin-left:0;gap:4px}
 .relaybar:not(.is-expanded) .rb-btn{width:34px;height:34px;font-size:14px;border-radius:9px}
 .relaybar:not(.is-expanded) .rb-modes{order:11;flex:1 1 200px;flex-wrap:wrap;overflow-x:visible;margin-top:0;gap:4px}
 .relaybar:not(.is-expanded) .mode-chip{height:23px;padding:0 7px;font-size:10px}
 @media (max-width:600px){
-  .relaybar.is-expanded .rb-video{width:112px}
+  .relaybar.is-expanded .rb-video{width:calc(112px * var(--rbs,1))}
   .relaybar.is-expanded .rb-ctrl{flex:1 1 100%;justify-content:flex-end}
   .rb-panel{max-height:min(48vh,360px)}
   .rb-panel-list .pb-row img{width:76px;height:43px}
@@ -518,7 +531,7 @@ body.has-relay .toast{bottom:180px}
   .pb-btn{width:32px;height:32px}
   .pb-sub{display:none}
   .relaybar{flex-wrap:wrap;gap:6px 7px;padding:6px 7px;border-radius:14px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
-  .rb-video{width:112px}
+  .rb-video{width:calc(112px * var(--rbs,1))}
   .rb-info{flex:1 1 0}
   .rb-title{font-size:11.5px}
   .rb-btn{width:32px;height:32px;font-size:13px}
@@ -528,7 +541,7 @@ body.has-relay .toast{bottom:180px}
   /* 접힌 리모콘 모바일 — 더 아담하게, 컨트롤과 모드 칩은 한 줄 스와이프 */
   .relaybar:not(.is-expanded){gap:6px 8px;padding:7px 8px}
   .relaybar:not(.is-expanded) .rb-grip{width:16px;height:36px}
-  .relaybar:not(.is-expanded) .rb-video{width:88px}
+  .relaybar:not(.is-expanded) .rb-video{width:calc(88px * var(--rbs,1));max-width:calc(min(440px,100vw - 24px) - 122px)}
   .relaybar:not(.is-expanded) .rb-info{flex:1 1 calc(100% - 122px)}
   .relaybar:not(.is-expanded) .rb-btn{width:32px;height:32px;font-size:13px}
   .relaybar:not(.is-expanded) .rb-ctrl{gap:3px}
@@ -874,7 +887,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   <footer class="foot">
     <div>내 메모와 완료 체크는 이 브라우저(localStorage)에만 저장돼요. 🔄 동기화로 다른 기기와 이어 쓰거나 JSON으로 백업할 수 있어요.</div>
-    <div class="stamp">YOUTUBE ATELIER · v1.9 · 2026-12-28 👎 별로 표시 3모드·별로만 보기·릴레이 건너뛰기 · 🪟 미니 팝업 창 · 접힌 리모콘 컴팩트 폭 · 재생목록 282 · 수집 영상 9,849</div>
+    <div class="stamp">YOUTUBE ATELIER · v1.10 · 2026-12-28 🖼️ 영상만 따로 크기 조절 · 👎 별로 표시 3모드 · 🪟 미니 팝업 창 · 접힌 리모콘 컴팩트 폭 · 재생목록 282 · 수집 영상 9,849</div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
@@ -958,6 +971,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     <div class="rb-panel-head">
       <span class="pb-title">📌 고정 목록 <b id="rbPanelCount">0</b>곡</span>
       <span class="rb-panel-hint">누르면 이 곡부터 릴레이 재생 · ▲▼ 순서 · ✕ 고정 해제</span>
+      <span class="rb-size" id="rbSize" role="group" aria-label="영상 크기 조절">
+        <span class="rb-size-lb">🖼️ 영상</span>
+        <button class="rb-size-btn" type="button" data-rbs="0.75" aria-pressed="false" title="영상 작게">작게</button>
+        <button class="rb-size-btn on" type="button" data-rbs="1" aria-pressed="true" title="영상 보통 크기">보통</button>
+        <button class="rb-size-btn" type="button" data-rbs="1.5" aria-pressed="false" title="영상 크게">크게</button>
+      </span>
       <button class="btn sm" id="rbPanelClose" type="button" title="큰 창 접기">접기 ▾</button>
     </div>
     <ol class="pb-list rb-panel-list" id="rbPanelList"></ol>
@@ -2428,6 +2447,14 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var fb = $('rbFollow'); if(fb) fb.addEventListener('click', toggleFollow);
     var rs = $('rbReset'); if(rs) rs.addEventListener('click', function(){ rbResetPos(false); });
     var ex = $('rbExpand'); if(ex) ex.addEventListener('click', function(){ rbSetExpanded(!rbExpanded); });
+    // 🖼️ 영상 크기 프리셋 (펼친 리모콘 영상 헤더)
+    var szg = $('rbSize');
+    if(szg) szg.addEventListener('click', function(e){
+      var b = e.target.closest ? e.target.closest('[data-rbs]') : null;
+      if(!b) return;
+      e.stopPropagation();
+      setVideoScale(parseFloat(b.getAttribute('data-rbs')), false);
+    });
     var pc = $('rbPanelClose'); if(pc) pc.addEventListener('click', function(){ rbSetExpanded(false); });
     document.addEventListener('pointermove', rbPointerMove);
     window.addEventListener('resize', function(){
@@ -2490,6 +2517,95 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       var ny = Math.max(0, Math.min(window.innerHeight - r.height, r.top));
       if(Math.abs(nx - r.left) > 0.5 || Math.abs(ny - r.top) > 0.5) rbPlace(nx, ny, false);
     }
+  }
+  /* ---------- 🖼️ v1.10 영상만 따로 크기 조절 — 프리셋(작게·보통·크게) + 우측 아래 리사이즈 핸들(16:9) ---------- */
+  var VIDEO_SCALE_K = 'yt.videoScale.v1';
+  var videoScale = 1;
+  var rbVRes = { active: false, sx: 0, sw: 0, base: 96 };
+  var RB_SIZE_PRESETS = { 0.75: '작게', 1: '보통', 1.5: '크게' };
+  function rbIsMobileNarrow(){ return !!(window.matchMedia && window.matchMedia('(max-width:520px)').matches); }
+  function rbVideoBasePx(){ return rbExpanded ? (rbIsMobileNarrow() ? 112 : 168) : (rbIsMobileNarrow() ? 88 : 96); }
+  function rbVideoMaxPx(){
+    var vw = window.innerWidth || document.documentElement.clientWidth;
+    if(rbExpanded) return Math.min(vw - 48, rbIsMobileNarrow() ? (vw - 120) : 460);
+    return Math.min(440, vw - 24) - (rbIsMobileNarrow() ? 122 : 132);
+  }
+  function rbVideoNowWidth(){ var v = $('rbVideo'); return v ? v.getBoundingClientRect().width : 0; }
+  function applyVideoScale(){
+    var bar = $('relayBar');
+    if(bar) bar.style.setProperty('--rbs', String(videoScale));
+    var btns = document.querySelectorAll('#rbSize [data-rbs]');
+    for(var i = 0; i < btns.length; i++){
+      var v = parseFloat(btns[i].getAttribute('data-rbs'));
+      var on = Math.abs(v - videoScale) < 0.02;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', String(on));
+    }
+  }
+  function loadVideoScale(){
+    var raw = parseFloat(lsGet(VIDEO_SCALE_K, '1'));
+    videoScale = (isFinite(raw) && raw >= 0.45 && raw <= 3) ? Math.round(raw * 100) / 100 : 1;
+    applyVideoScale();
+  }
+  function setVideoScale(s, silent){
+    s = Math.max(0.45, Math.min(3, s));
+    videoScale = Math.round(s * 100) / 100;
+    lsSet(VIDEO_SCALE_K, String(videoScale));
+    applyVideoScale();
+    var bar = $('relayBar');
+    if(bar && !bar.hidden){
+      if(!rbExpanded) rbFitRemoteWidth();
+      else document.body.style.setProperty('--rb-h', Math.round(bar.getBoundingClientRect().height) + 'px');
+    }
+    if(!silent){
+      var nm = RB_SIZE_PRESETS[videoScale] || (Math.round(videoScale * 100) + '%');
+      toast('🖼️ 영상 크기: ' + nm + ' — ' + Math.round(rbVideoNowWidth()) + 'px (16:9)');
+    }
+  }
+  function rbVSizeDown(e){
+    if(e.button !== undefined && e.button !== 0) return;
+    var v = $('rbVideo'); if(!v) return;
+    rbVRes.active = true; rbVRes.sx = e.clientX; rbVRes.sw = v.getBoundingClientRect().width; rbVRes.base = rbVideoBasePx() || 96;
+    v.classList.add('rb-resizing');
+    try{ e.currentTarget.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault(); e.stopPropagation();
+  }
+  function rbVSizeMove(e){
+    if(!rbVRes.active) return;
+    var minW = rbExpanded ? 140 : 70;
+    var maxW = Math.max(minW, rbVideoMaxPx());
+    var w = Math.max(minW, Math.min(maxW, rbVRes.sw + (e.clientX - rbVRes.sx)));
+    videoScale = Math.round(Math.max(0.45, Math.min(3, w / rbVRes.base)) * 100) / 100;
+    applyVideoScale();
+    if(!rbExpanded) rbFitRemoteWidth();
+    e.preventDefault();
+  }
+  function rbVSizeUp(e){
+    if(!rbVRes.active) return;
+    rbVRes.active = false;
+    var v = $('rbVideo'); if(v) v.classList.remove('rb-resizing');
+    try{ e.currentTarget.releasePointerCapture(e.pointerId); }catch(err){}
+    lsSet(VIDEO_SCALE_K, String(videoScale));
+    applyVideoScale();
+    var bar = $('relayBar');
+    if(bar && !bar.hidden){ if(!rbExpanded) rbFitRemoteWidth(); else document.body.style.setProperty('--rb-h', Math.round(bar.getBoundingClientRect().height) + 'px'); }
+    toast('🖼️ 영상 크기를 바꿨어요 — ' + Math.round(videoScale * 100) + '% · ' + Math.round(rbVideoNowWidth()) + 'px (16:9)');
+  }
+  function rbEnsureVideoHandle(){
+    var wrap = $('rbVideo'); if(!wrap) return;
+    var h = wrap.querySelector('.rb-vsize');
+    if(!h){
+      h = document.createElement('button');
+      h.type = 'button'; h.className = 'rb-vsize'; h.id = 'rbVSize';
+      h.title = '끌어서 영상 크기 조절 (16:9) · 두 번 누르면 보통 크기';
+      h.setAttribute('aria-label', '영상 크기 조절');
+      h.addEventListener('pointerdown', rbVSizeDown);
+      h.addEventListener('pointermove', rbVSizeMove);
+      h.addEventListener('pointerup', rbVSizeUp);
+      h.addEventListener('pointercancel', rbVSizeUp);
+      h.addEventListener('dblclick', function(){ setVideoScale(1, false); });
+    }
+    if(wrap.lastElementChild !== h) wrap.appendChild(h);
   }
   /* ---------- 🎛️ 리모콘 펼치기 — 고정 목록과 같은 카드(큰 창)를 리모콘 안에 펼쳐요 ---------- */
   function rbSyncExpandBtn(){
@@ -2558,6 +2674,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       $('rbPlay').title = rb.state === 'paused' ? '재생' : '일시정지';
       $('rbNow').textContent = rb.state === 'playing' ? '릴레이 재생 중' : (rb.state === 'paused' ? '릴레이 일시정지' : '릴레이 준비 중…');
       bar.classList.toggle('is-following', rbFollowOn && HV_CAN);
+      rbEnsureVideoHandle();
       if(!rbExpanded) rbFitRemoteWidth();
       if(!rb.wasShown){ rb.wasShown = true; rbOnShow(); }
     }
@@ -2587,6 +2704,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     }
     if(rb.player){ try{ rb.player.destroy(); }catch(e){} rb.player = null; }
     wrap.innerHTML = '<div id="rbHost"></div>';
+    rbEnsureVideoHandle();
     var host = $('rbHost');
     whenYT(function(ok){
       if(rb.id !== id || !host || !host.parentNode) return;
@@ -3124,7 +3242,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function init(){
     if(booted || !isOwnerOn()) return;
     booted = true;
-    loadPref(); loadCustom(); loadPinned(); loadBlockedMode(); loadDislikedMode();
+    loadPref(); loadCustom(); loadPinned(); loadBlockedMode(); loadDislikedMode(); loadVideoScale();
     hvLoadPref(); hvApplyBtn();
     loadRelayOpt(); rbLoadUI();
     if(pref.sort) state.sort = pref.sort; if(pref.pl) state.pl = pref.pl;
