@@ -40,7 +40,7 @@
 
 1. **📺 재생목록** — 히어로 요약(재생목록·영상·총 재생시간), 수집된 재생목록 칩(119개)·전체 재생목록 선택, 검색(제목·채널·키워드·설명·메모), 정렬(재생목록순·최신순·재생시간·조회수), 완료/안 본/메모/`🚫 검열된 영상만` 필터, 영상 카드 그리드(60개씩 더 보기), 상세 모달(썸네일·채널·길이·조회수·재생목록 배지·핵심 요약·키워드 태그·타임라인 링크(`?t=...s`)·내 메모·완료 체크·유튜브 바로 열기·링크 복사)
    - **🚫 검열된 영상 카드** — 삭제·비공개로 재생 불가한 영상은 반투명(dimmed, opacity 0.6 · 호버하면 0.86) 카드로 보여 주고, 자리 표시는 줄무늬 대신 반투명 그라데이션 + 오른쪽 위 `🚫 검열됨 · 재생 불가` 배지(삭제됨/비공개 구분). hover 미리보기·앰비언트·고정·재생을 시도하지 않고, 썸네일 클릭은 안내 토스트, 제목은 안내만 있는 상세 모달(열기 버튼 비활성).
-   - **🙈 검열된 영상 숨기기** — 필터 칩 `🚫 검열된 영상 숨기기`(`yt.hideBlocked.v1`, 새로고침·동기화 유지). 켜면 평소 재생목록·검색 결과에서 검열된 영상이 아예 안 보이고 결과 줄에 `검열 N개 숨김` + 안내 바(`검열된 영상 모아보기 →` · `다시 보기`)가 뜹니다. `🚫 검열된 영상만` 필터와는 서로 배타적이라 한쪽을 켜면 다른 쪽이 자동으로 꺼집니다. 06 모아보기 탭은 설정과 무관하게 항상 전부 보여 줍니다.
+   - **🚫 검열 표시 모드 (v1.6)** — 필터 바의 버튼 그룹 `🚫 검열 표시`: `👻 반투명`(기본 — 검열 카드를 제자리에 반투명으로) · `🙈 숨김`(재생목록·검색에서 숨김, 결과 줄에 `검열 N개 숨김` + 안내 바 `검열된 영상 모아보기 →` · `다시 보기`) · `⬇️ 맨 밑으로`(일반 영상의 원래 순서는 유지하되 검열 영상만 맨 끝으로 모아 반투명 표시, 결과 줄에 `검열 N개 맨 밑으로`). 설정은 `yt.blockedMode.v1`(`translucent` · `hide` · `bottom`)에 저장되고 새로고침·동기화 유지. v1.5의 `yt.hideBlocked.v1`과 양방향 호환(`hide`면 `'1'`, 아니면 `'0'`)이며, 기존 숨기기 설정은 자동으로 `🙈 숨김`으로 이어집니다. `🙈 숨김`과 `🚫 검열된 영상만` 필터는 서로 배타적이라 한쪽을 켜면 다른 쪽이 자동으로 꺼지거나 `👻 반투명`으로 바뀝니다.
    - **🔞 연령 제한(임베드 오류) 대응** — 유튜브 임베드에서 연령 제한 영상은 `onError 101/150` 오류가 나요(유튜브 본사이트는 성인 인증 계정으로 시청 가능). 오류를 잡으면 `yt.ageBlocked.v1`에 기억하고 상단 안내 바(`🔞 연령 제한 영상이에요 — 유튜브에서 열기`, 새 탭 링크)를 띄워요. 다음부터는 그 영상 카드에 `🔞 연령 제한` 배지 + `▶ 유튜브에서 열기` 링크만 보이고, 클릭 시 임베드 재생 없이 상세 모달(열기 버튼 활성)을 열어요. 앰비언트(썸네일 클릭)·릴레이에서 만나면 같은 안내를 띄우고, 릴레이는 잠시 뒤 다음 곡으로 넘어가요(다음 곡이 없으면 정지). 실제 예: `李在明 이재명 MAD` 재생목록의 `MC재명 - 뭘 찢었노`(fPfg5qGQM8g).
    - **🔞 연령 제한 대체 표시** — 썸네일이 실패하면 `hqdefault → sddefault → maxresdefault` 순으로 다시 시도하고, 다 실패하면 `🔞 성인 인증 필요` 배지 + `▶ 유튜브에서 열기` 링크를 표시해요(검열된 영상 목록에는 넣지 않음).
    - **📌 고정 목록(릴레이 재생)** — 카드의 빈칸을 누르면 고정 토글(빨간 테두리 + 빨간 `📌 고정 중` 배지, 다시 누르면 해제), 제목·배지는 상세 모달, 썸네일은 앰비언트 재생. 고정한 순서는 `yt.pinned.v1`에 저장되고, 그리드 위 `📌 고정 목록` 패널에서 ▲▼·드래그로 순서를 바꿔요(재생 중에도 즉시 반영). 고정 목록은 길어지면 목록 안에서 스크롤돼요(최대 화면 42%).
@@ -52,17 +52,17 @@
 3. **📝 내 메모·완료** — 메모가 있는 영상 / 완료 체크한 영상 모아보기
 4. **➕ 추가·백업** — 재생목록 URL 추가, 영상 URL 추가, JSON 내보내기·불러오기, 초벌 수집 현황
 5. **🧰 도구** — DIMA Tools(`dima.tools`) 무료 도구 4장: YouTube Transcript(자막 TXT·SRT) · YouTube Thumbnail Grabber(최대 1280×720) · Audio Cutter & Volume Booster(0.01초 컷·볼륨 300%, 브라우저 안 처리) · 전체 31종 허브
-6. **🚫 검열된 영상** — 삭제·비공개로 재생 불가한 영상만 한곳에 모아 보기(총 N개 · 삭제/비공개/연령 제한 추정 0 · 재생목록별 분포 칩 · 반투명 카드). 숨기기 설정과 상관없이 항상 전부 보이고 `📺 재생목록으로` · 숨기기 상태 칩이 있어요. 비어 있을 때 안내 문구 포함.
+6. **🚫 검열된 영상** — 삭제·비공개로 재생 불가한 영상만 한곳에 모아 보기(총 N개 · 삭제/비공개/연령 제한 추정 0 · 재생목록별 분포 칩 · 반투명 카드). 표시 모드와 상관없이 항상 전부 반투명으로 보이고 `📺 재생목록으로` · 현재 표시 모드 상태 칩(`👻 반투명` / `🙈 숨김` / `⬇️ 맨 밑으로`)이 있어요. 비어 있을 때 안내 문구 포함.
 
 ## 저장과 동기화
 
-- 브라우저 `localStorage` 키는 `yt.*` 계열을 씁니다: `yt.memo.<videoId>` · `yt.done.<videoId>` · `yt.custom.v1` · `yt.pref.v1` · `yt.hoverPlay.v1` · `yt.pinned.v1`(고정 목록·순서) · `yt.relayMode.v1`(한 바퀴만·이 곡 반복·셔플) · `yt.relayPos.v1`(리모콘 위치) · `yt.relayFollow.v1`(마우스 따라다니기) · `yt.hideBlocked.v1`(검열된 영상 숨기기) · `yt.ageBlocked.v1`(임베드 오류로 판명된 연령 제한 영상)
+- 브라우저 `localStorage` 키는 `yt.*` 계열을 씁니다: `yt.memo.<videoId>` · `yt.done.<videoId>` · `yt.custom.v1` · `yt.pref.v1` · `yt.hoverPlay.v1` · `yt.pinned.v1`(고정 목록·순서) · `yt.relayMode.v1`(한 바퀴만·이 곡 반복·셔플) · `yt.relayPos.v1`(리모콘 위치) · `yt.relayFollow.v1`(마우스 따라다니기) · `yt.blockedMode.v1`(검열 표시 모드: `translucent`·`hide`·`bottom`) · `yt.hideBlocked.v1`(v1.5 호환용 — `hide`면 `'1'`) · `yt.ageBlocked.v1`(임베드 오류로 판명된 연령 제한 영상)
 - **🔄 동기화** — 아틀리에 공용 구글 시트(`site_key: youtube-atelier`, prefix `yt.`), 방문자 랜덤 코드 동기화 + 운영자 PIN 동기화 + 패밀리 전체 마스터 동기화(`G_PREFIXES`·`MASTER_PREFIXES`에 `yt.` 포함), JSON 파일 백업·불러오기
 - **💬 피드백** — 의견·버그·업데이트 제안
 - **운영자 모드** — `?owner=1` 등으로 켜지며 `🔓 운영자 모드` 배지로 꺼집니다. 일러스트 아틀리에·포트폴리오 링크는 `data-owner-only`로 기본 숨김
 
 ## 재수집 메모 (다음 단계)
 
-- 원본 수집 스크립트: `_scratch/scrape_public.py`(공개 재생목록) · `_scratch/scrape_details.py`(설명·챕터) · `_scratch/build_data.py`(데이터 조립) · `_scratch/build_app.py`(공용 블록 주입 빌드) · `_scratch/verify.py`(Playwright 검증) · `_scratch/verify_pin_relay.py`(고정·빨간 테두리·릴레이·순서 변경 검증 71개) · `_scratch/scan_unavailable.py`(썸네일 9,849개 스캔, 동시성 5) · `_scratch/build_unavailable.py`(판별 결과를 `data/unavailable.json`·`playlists.*`에 반영) · `_scratch/verify_blocked_relay.py`(검열된 영상·연령 제한 대체·릴레이 모드·리모콘 검증 87개) · `_scratch/verify_v15_hide_remote_age.py`(v1.5 반투명·숨기기·모아보기·리모콘 펼치기·연령 제한 임베드 오류 실검증 75개, 스크린샷 `downloads/youtube-atelier/blocked-relay/v15-*.png`)
+- 원본 수집 스크립트: `_scratch/scrape_public.py`(공개 재생목록) · `_scratch/scrape_details.py`(설명·챕터) · `_scratch/build_data.py`(데이터 조립) · `_scratch/build_app.py`(공용 블록 주입 빌드) · `_scratch/verify.py`(Playwright 검증) · `_scratch/verify_pin_relay.py`(고정·빨간 테두리·릴레이·순서 변경 검증 71개) · `_scratch/scan_unavailable.py`(썸네일 9,849개 스캔, 동시성 5) · `_scratch/build_unavailable.py`(판별 결과를 `data/unavailable.json`·`playlists.*`에 반영) · `_scratch/verify_blocked_relay.py`(검열된 영상·연령 제한 대체·릴레이 모드·리모콘 검증 87개) · `_scratch/verify_v15_hide_remote_age.py`(v1.5 반투명·숨기기·모아보기·리모콘 펼치기·연령 제한 임베드 오류 실검증 75개, 스크린샷 `downloads/youtube-atelier/blocked-relay/v15-*.png`) · `_scratch/verify_v16_blocked_modes.py`(v1.6 검열 표시 모드 3버튼·마이그레이션·정렬·상호 배타·패밀리 바 검증 52개, 스크린샷 `downloads/youtube-atelier/v16-blocked-modes-*.png`)
 - 비공개 재생목록은 로그인된 브라우저 세션에서만 읽을 수 있어, 이번 초벌에서는 핵심 5개만 담았습니다. 남은 비공개 재생목록도 같은 방식(재생목록 페이지 → `ytd-playlist-video-renderer` → gzip+base64 전달)으로 이어서 채울 수 있습니다.
 - 설명란·챕터는 429 차단이 풀린 뒤 `scrape_details.py`를 다시 돌리면 `details_cache.json`에 쌓이고, `build_data.py`가 영상에 `desc`·`chapters`·`tags`를 붙입니다.

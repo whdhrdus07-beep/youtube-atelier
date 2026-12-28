@@ -129,6 +129,14 @@ select.inp,.inp{
 select.inp:focus,.inp:focus{border-color:var(--accent)}
 .fl-chip{display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 11px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text-2);font-size:12px;font-weight:650;cursor:pointer;white-space:nowrap}
 .fl-chip.on{border-color:var(--accent);background:var(--accent-soft);color:#fff}
+/* 🚫 검열 표시 모드 버튼 그룹 (👻 반투명 · 🙈 숨김 · ⬇️ 맨 밑으로) */
+.fl-group{display:inline-flex;flex-wrap:wrap;align-items:center;gap:3px;padding:3px 4px 3px 10px;border-radius:999px;border:1px solid rgba(248,113,113,.32);background:rgba(127,29,29,.14);max-width:100%}
+.fl-group-label{font-size:11px;font-weight:750;color:#fecaca;white-space:nowrap;padding-right:3px;letter-spacing:-.01em}
+.fl-group .fl-chip{height:28px;padding:0 10px;font-size:11.5px;border-color:transparent;background:transparent;color:var(--text-2)}
+.fl-group .fl-chip:hover{border-color:rgba(248,113,113,.45);color:#fff}
+.fl-group .fl-chip.on{border-color:var(--accent);background:var(--accent-soft);color:#fff}
+.fl-group .fl-chip[data-blocked-mode="bottom"].on{border-color:rgba(251,191,36,.65);background:rgba(120,53,15,.55);color:#fde68a}
+@media (max-width:600px){ .fl-group{width:100%;border-radius:16px;padding:4px 5px 4px 9px;gap:4px} .fl-group-label{flex:0 0 auto} .fl-group .fl-chip{flex:1 1 auto;justify-content:center;height:32px} }
 
 /* ---------- 재생목록 칩 ---------- */
 .chips{display:flex;gap:6px;overflow-x:auto;padding:2px 2px 8px;margin:0 -2px 4px;scrollbar-width:thin;scrollbar-color:#3a3a46 transparent}
@@ -606,6 +614,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <a href="https://whdhrdus07-beep.github.io/font-atelier/"><span class="e">🔤</span>폰트 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/cafe-atelier/"><span class="e">☕</span>카페 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/gifticon-atelier/"><span class="e">🎟️</span>기프티콘 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/review-atelier/"><span class="e">✍️</span>후기 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/cinema-atelier/"><span class="e">🎬</span>시네마 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/karaoke-atelier/"><span class="e">🎤</span>노래방 아틀리에</a>
       <a class="on" href="./" aria-current="page" data-owner-only hidden><span class="e">📺</span>유튜브 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/archive-atelier/" data-owner-only hidden><span class="e">🗄️</span>아카이브 아틀리에</a>
       <a class="fam-link" data-owner-only hidden href="https://whdhrdus07-beep.github.io/illustration-atelier/"><span class="e">🎨</span>일러스트 아틀리에</a>
@@ -671,7 +682,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <button class="fl-chip" id="fNotDone" type="button" aria-pressed="false">⬜ 안 본 영상만</button>
       <button class="fl-chip" id="fMemo" type="button" aria-pressed="false">📝 메모 있는 영상만</button>
       <button class="fl-chip" id="fUnavail" type="button" aria-pressed="false" title="삭제·비공개로 재생 불가한 영상만 보기">🚫 검열된 영상만</button>
-      <button class="fl-chip" id="fHideBlocked" type="button" aria-pressed="false" title="검열된 영상(삭제·비공개)을 재생목록·검색 결과에서 숨깁니다 — 모아보기 탭에서는 그대로 보여요">🚫 검열된 영상 숨기기</button>
+      <div class="fl-group" id="blockedModeGroup" role="group" aria-label="검열된 영상 표시 모드">
+        <span class="fl-group-label">🚫 검열 표시</span>
+        <button class="fl-chip on" id="fBlockedTranslucent" data-blocked-mode="translucent" type="button" aria-pressed="true" title="검열된 영상(삭제·비공개)을 제자리에 반투명하게 보여요 — 모아보기 탭에서는 항상 반투명">👻 반투명</button>
+        <button class="fl-chip" id="fHideBlocked" data-blocked-mode="hide" type="button" aria-pressed="false" title="검열된 영상(삭제·비공개)을 재생목록·검색 결과에서 숨겨요 — 모아보기 탭에서는 그대로 보여요">🙈 숨김</button>
+        <button class="fl-chip" id="fBlockedBottom" data-blocked-mode="bottom" type="button" aria-pressed="false" title="검열된 영상을 일반 영상 아래 맨 밑으로 모아 반투명으로 보여요 (일반 영상의 원래 순서는 그대로)">⬇️ 맨 밑으로</button>
+      </div>
       <button class="fl-chip on" id="fHover" type="button" aria-pressed="true" title="썸네일 위에 마우스를 올리면 미리 재생합니다">▶️ 호버 재생</button>
     </div>
     <div class="chips" id="chips" aria-label="수집된 재생목록 빠른 필터"></div>
@@ -801,11 +817,11 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   <section class="panel" id="panel-blocked" role="tabpanel" aria-label="검열된 영상">
     <div class="blocked-head">
       <h2>🚫 검열된 영상 <span class="blocked-count" id="blockedCount">총 0개</span></h2>
-      <p>재생목록에는 남아 있지만 유튜브에서 삭제·비공개·차단돼 재생할 수 없는 영상만 한곳에 모았어요. 카드는 반투명으로 보이고, 여기서는 <code>숨기기</code> 설정과 상관없이 항상 전부 보여요. 썸네일 응답(<code>i.ytimg.com</code> 404·회색 기본 이미지)으로 판별했고, 여기서는 재생을 시도하지 않아요.</p>
+      <p>재생목록에는 남아 있지만 유튜브에서 삭제·비공개·차단돼 재생할 수 없는 영상만 한곳에 모았어요. 카드는 반투명으로 보이고, 여기서는 표시 모드(<code>👻 반투명</code>·<code>🙈 숨김</code>·<code>⬇️ 맨 밑으로</code>)와 상관없이 항상 전부 보여요. 썸네일 응답(<code>i.ytimg.com</code> 404·회색 기본 이미지)으로 판별했고, 여기서는 재생을 시도하지 않아요.</p>
       <div class="blocked-meta" id="blockedMeta"></div>
       <div class="blocked-actions">
         <button class="fl-chip" id="blockedGoLib" type="button" title="재생목록 탭으로 돌아가기">📺 재생목록으로</button>
-        <span class="bm-chip" id="blockedHideState">📺 재생목록 숨기기: 꺼짐</span>
+        <span class="bm-chip" id="blockedHideState" data-blocked-mode="translucent">📺 재생목록 표시 모드: 👻 반투명 (여기서는 항상 표시)</span>
       </div>
     </div>
     <div class="grid" id="blockedGrid"></div>
@@ -814,7 +830,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   <footer class="foot">
     <div>내 메모와 완료 체크는 이 브라우저(localStorage)에만 저장돼요. 🔄 동기화로 다른 기기와 이어 쓰거나 JSON으로 백업할 수 있어요.</div>
-    <div class="stamp">YOUTUBE ATELIER · v1.5 · 2026-12-28 검열된 영상 반투명·숨기기·모아보기 · 리모콘 펼치기 · 재생목록 282 · 수집 영상 9,849</div>
+    <div class="stamp">YOUTUBE ATELIER · v1.6 · 2026-12-28 검열 표시 모드(반투명·숨김·맨 밑으로) · 모아보기 · 리모콘 펼치기 · 재생목록 282 · 수집 영상 9,849</div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
@@ -825,6 +841,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <a href="https://whdhrdus07-beep.github.io/font-atelier/">폰트 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/cafe-atelier/">카페 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/gifticon-atelier/">기프티콘 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/review-atelier/">후기 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/cinema-atelier/">시네마 아틀리에</a>
+      <a href="https://whdhrdus07-beep.github.io/karaoke-atelier/">노래방 아틀리에</a>
       <span class="here" aria-current="page" data-owner-only hidden>유튜브 아틀리에</span>
       <a href="https://whdhrdus07-beep.github.io/archive-atelier/" data-owner-only hidden>아카이브 아틀리에</a>
       <a href="https://whdhrdus07-beep.github.io/kkoma-promptkit/">꼬마 프롬프트 제조기</a>
@@ -940,7 +959,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   /* ---------- 내 상태 ---------- */
-  var MEMO_P = 'yt.memo.', DONE_P = 'yt.done.', CUSTOM_K = 'yt.custom.v1', PREF_K = 'yt.pref.v1', HOVER_K = 'yt.hoverPlay.v1', PINNED_K = 'yt.pinned.v1', HIDE_BLOCKED_K = 'yt.hideBlocked.v1';
+  var MEMO_P = 'yt.memo.', DONE_P = 'yt.done.', CUSTOM_K = 'yt.custom.v1', PREF_K = 'yt.pref.v1', HOVER_K = 'yt.hoverPlay.v1', PINNED_K = 'yt.pinned.v1', HIDE_BLOCKED_K = 'yt.hideBlocked.v1', BLOCKED_MODE_K = 'yt.blockedMode.v1';
   var memoCache = {}, doneCache = {}, custom = null, pref = null;
 
   function loadCustom(){
@@ -1221,37 +1240,58 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function mmss(sec){ sec = Math.max(0, Math.floor(sec || 0)); var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60; return (h ? h + ':' + (m<10?'0':'') + m : m) + ':' + (s<10?'0':'') + s; }
 
   /* ---------- 필터 상태 ---------- */
-  var state = { q: '', pl: '__all__', sort: 'pl', fDone: false, fNotDone: false, fMemo: false, fUnavail: false, hideBlocked: false, limit: 60 };
+  var state = { q: '', pl: '__all__', sort: 'pl', fDone: false, fNotDone: false, fMemo: false, fUnavail: false, blockedMode: 'translucent', limit: 60 };
   var filtered = [];
   var hiddenCount = 0; // 지금 조건에서 숨김 처리된 검열 영상 수
+  var blockedInResult = 0; // 지금 결과에 남아 있는 검열 영상 수 (맨 밑으로 안내용)
 
-  function applyHideChip(){
-    var b = $('fHideBlocked');
-    if(!b) return;
-    b.classList.toggle('on', !!state.hideBlocked);
-    b.setAttribute('aria-pressed', String(!!state.hideBlocked));
-    b.title = state.hideBlocked ? '검열된 영상 숨기기 켜짐 — 평소 재생목록·검색에서 숨겨요 (06 모아보기 탭에서는 그대로 보임)' : '검열된 영상을 재생목록·검색 결과에서 숨깁니다';
+  /* ---------- 🚫 검열 표시 모드 (yt.blockedMode.v1) — 👻 반투명 | 🙈 숨김 | ⬇️ 맨 밑으로
+     기존 yt.hideBlocked.v1 과 양방향 호환: hide ↔ '1', 그 외 ↔ '0' ---------- */
+  function normBlockedMode(m){ return (m === 'hide' || m === 'bottom') ? m : 'translucent'; }
+  function applyBlockedModeChip(){
+    var btns = document.querySelectorAll('#blockedModeGroup [data-blocked-mode]');
+    for(var i = 0; i < btns.length; i++){
+      var on = btns[i].getAttribute('data-blocked-mode') === state.blockedMode;
+      btns[i].classList.toggle('on', on);
+      btns[i].setAttribute('aria-pressed', String(on));
+    }
+    var hs = $('blockedHideState');
+    if(hs){
+      hs.setAttribute('data-blocked-mode', state.blockedMode);
+      hs.textContent = state.blockedMode === 'hide' ? '📺 재생목록 표시 모드: 🙈 숨김 켜짐 (여기서는 항상 표시)'
+        : state.blockedMode === 'bottom' ? '📺 재생목록 표시 모드: ⬇️ 맨 밑으로 (여기서는 항상 표시)'
+        : '📺 재생목록 표시 모드: 👻 반투명 (여기서는 항상 표시)';
+    }
   }
-  function loadHideBlocked(){
-    state.hideBlocked = lsGet(HIDE_BLOCKED_K, '') === '1';
-    applyHideChip();
+  function loadBlockedMode(){
+    var m = lsGet(BLOCKED_MODE_K, '');
+    if(!m){
+      m = lsGet(HIDE_BLOCKED_K, '') === '1' ? 'hide' : 'translucent'; // v1.5 숨기기 설정 자동 마이그레이션
+      lsSet(BLOCKED_MODE_K, m);
+    }
+    state.blockedMode = normBlockedMode(m);
+    lsSet(HIDE_BLOCKED_K, state.blockedMode === 'hide' ? '1' : '0');
+    applyBlockedModeChip();
   }
-  function setHideBlocked(on, silent){
-    state.hideBlocked = !!on;
-    lsSet(HIDE_BLOCKED_K, state.hideBlocked ? '1' : '0');
+  function setBlockedMode(mode, silent){
+    var prev = state.blockedMode;
+    state.blockedMode = normBlockedMode(mode);
+    lsSet(BLOCKED_MODE_K, state.blockedMode);
+    lsSet(HIDE_BLOCKED_K, state.blockedMode === 'hide' ? '1' : '0');
     var turnedOff = false;
-    if(state.hideBlocked && state.fUnavail){
+    if(state.blockedMode === 'hide' && state.fUnavail){
       state.fUnavail = false; turnedOff = true;
       var fu = $('fUnavail'); if(fu){ fu.classList.remove('on'); fu.setAttribute('aria-pressed', 'false'); }
     }
-    applyHideChip();
+    applyBlockedModeChip();
     state.limit = 60;
     refresh();
     renderBlocked();
     if(!silent){
-      if(turnedOff) toast('🚫 검열된 영상 숨기기 켜짐 — "검열된 영상만" 필터는 껐어요');
-      else if(state.hideBlocked) toast('🚫 검열된 영상 숨기기 켜짐 — 재생목록·검색에서 숨겨요 (모아보기는 06 탭)');
-      else toast('🚫 검열된 영상 숨기기 꺼짐 — 다시 보여요');
+      if(turnedOff) toast('🚫 검열 표시 모드: 🙈 숨김 — "검열된 영상만" 필터는 껐어요');
+      else if(state.blockedMode === 'hide') toast('🚫 검열 표시 모드: 🙈 숨김 — 재생목록·검색에서 숨겨요 (모아보기는 06 탭)');
+      else if(state.blockedMode === 'bottom') toast('🚫 검열 표시 모드: ⬇️ 맨 밑으로 — 검열된 영상을 일반 영상 아래 맨 끝에 반투명으로 모아요');
+      else toast('🚫 검열 표시 모드: 👻 반투명 — 검열된 영상을 제자리에 반투명으로 보여요' + (prev === 'hide' ? ' (다시 보기)' : ''));
     }
   }
 
@@ -1259,7 +1299,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var q = state.q.trim().toLowerCase();
     var qs = q ? q.split(/\s+/).filter(Boolean) : [];
     var out = [], hiddenN = 0;
-    var hideOn = state.hideBlocked && !state.fUnavail; // 숨기기와 '검열된 영상만'은 서로 배타적
+    var hideOn = state.blockedMode === 'hide' && !state.fUnavail; // 숨김과 '검열된 영상만'은 서로 배타적
     for(var i = 0; i < VIDEOS.length; i++){
       var v = VIDEOS[i];
       if(state.pl !== '__all__'){
@@ -1288,8 +1328,19 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       var pb = b.pl && b.pl.length ? (PL[b.pl[0]] ? PL[b.pl[0]]._i : 999) : 999;
       return pa - pb;
     });
+    // ⬇️ 맨 밑으로 — 원래 정렬 순서는 유지하되 검열 영상만 뒤로 묶어요
+    var blockedShown = 0;
+    if(state.blockedMode === 'bottom' && !state.fUnavail){
+      var normal = [], blockedList = [];
+      for(var j = 0; j < out.length; j++){ if(isUnavail(out[j])) blockedList.push(out[j]); else normal.push(out[j]); }
+      out = normal.concat(blockedList);
+      blockedShown = blockedList.length;
+    } else {
+      for(var j2 = 0; j2 < out.length; j2++){ if(isUnavail(out[j2])) blockedShown++; }
+    }
     filtered = out;
     hiddenCount = hiddenN;
+    blockedInResult = blockedShown;
   }
 
   function cardHtml(v){
@@ -1355,8 +1406,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var hint = '';
     if(state.pl !== '__all__'){ var p = PL[state.pl]; hint = '재생목록: ' + esc(p ? p.title : state.pl) + (p && p.count ? ' (' + fmtNum(p.fetched || 0) + '/' + fmtNum(p.count) + ')' : ''); }
     else hint = '전체 재생목록 ' + fmtNum(PLAYLISTS.length) + '개';
-    var hiddenHere = state.hideBlocked && !state.fUnavail && hiddenCount > 0;
-    $('resHint').textContent = hint + (state.fUnavail ? ' · 🚫 검열된 영상만' : (hiddenHere ? ' · 🚫 검열 ' + fmtNum(hiddenCount) + '개 숨김' : ''));
+    var hiddenHere = state.blockedMode === 'hide' && !state.fUnavail && hiddenCount > 0;
+    var bottomHere = state.blockedMode === 'bottom' && !state.fUnavail && blockedInResult > 0;
+    $('resHint').textContent = hint + (state.fUnavail ? ' · 🚫 검열된 영상만' : (hiddenHere ? ' · 🚫 검열 ' + fmtNum(hiddenCount) + '개 숨김' : (bottomHere ? ' · 🚫 검열 ' + fmtNum(blockedInResult) + '개 맨 밑으로' : '')));
     var hn = $('hideBlockedNote'), hnN = $('hideBlockedN');
     if(hnN) hnN.textContent = fmtNum(hiddenCount);
     if(hn) hn.hidden = !hiddenHere;
@@ -1386,8 +1438,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       mh += '<span class="bm-chip">📺 ' + esc(plTitle(pair[0])) + ' <b>' + fmtNum(pair[1]) + '</b></span>';
     });
     if(meta) meta.innerHTML = mh;
-    var hs = $('blockedHideState');
-    if(hs) hs.textContent = state.hideBlocked ? '📺 재생목록에서 숨기기: 켜짐 (여기서는 항상 표시)' : '📺 재생목록에서 숨기기: 꺼짐';
+    applyBlockedModeChip();
     if(!list.length){
       grid.innerHTML = ''; if(empty) empty.hidden = false;
       return;
@@ -2404,19 +2455,21 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         state[key] = !state[key]; $(id).classList.toggle('on', state[key]); $(id).setAttribute('aria-pressed', String(state[key]));
         if(key === 'fDone' && state.fDone && state.fNotDone){ state.fNotDone = false; $('fNotDone').classList.remove('on'); $('fNotDone').setAttribute('aria-pressed', 'false'); }
         if(key === 'fNotDone' && state.fNotDone && state.fDone){ state.fDone = false; $('fDone').classList.remove('on'); $('fDone').setAttribute('aria-pressed', 'false'); }
-        // '검열된 영상만'을 켜면 숨기기와 모순이라 숨기기를 꺼요
-        if(key === 'fUnavail' && state.fUnavail && state.hideBlocked){
-          state.hideBlocked = false; lsSet(HIDE_BLOCKED_K, '0'); applyHideChip();
-          toast('🚫 "검열된 영상만" 필터를 켜서 숨기기를 껐어요');
+        // '검열된 영상만'을 켜면 숨김 모드와 모순이라 반투명으로 전환해요
+        if(key === 'fUnavail' && state.fUnavail && state.blockedMode === 'hide'){
+          state.blockedMode = 'translucent'; lsSet(BLOCKED_MODE_K, 'translucent'); lsSet(HIDE_BLOCKED_K, '0'); applyBlockedModeChip();
+          toast('🚫 "검열된 영상만" 필터를 켜서 숨김 모드를 껐어요 (👻 반투명)');
         }
         state.limit = 60; refresh();
         if(key === 'fUnavail') renderBlocked();
       });
     }
     toggleChip('fDone', 'fDone'); toggleChip('fNotDone', 'fNotDone'); toggleChip('fMemo', 'fMemo'); toggleChip('fUnavail', 'fUnavail');
-    // 🚫 검열된 영상 숨기기 토글 (yt.hideBlocked.v1)
-    $('fHideBlocked').addEventListener('click', function(){ setHideBlocked(!state.hideBlocked); });
-    $('unhideBlocked').addEventListener('click', function(){ setHideBlocked(false); });
+    // 🚫 검열 표시 모드 (yt.blockedMode.v1) — 👻 반투명 · 🙈 숨김 · ⬇️ 맨 밑으로
+    $('fBlockedTranslucent').addEventListener('click', function(){ setBlockedMode('translucent'); });
+    $('fHideBlocked').addEventListener('click', function(){ setBlockedMode(state.blockedMode === 'hide' ? 'translucent' : 'hide'); });
+    $('fBlockedBottom').addEventListener('click', function(){ setBlockedMode(state.blockedMode === 'bottom' ? 'translucent' : 'bottom'); });
+    $('unhideBlocked').addEventListener('click', function(){ setBlockedMode('translucent'); });
     $('goBlockedTab').addEventListener('click', function(){ document.querySelector('.tab[data-tab="blocked"]').click(); });
     $('blockedGoLib').addEventListener('click', function(){ document.querySelector('.tab[data-tab="lib"]').click(); });
     // ▶️ 호버 재생 켜기/끄기
@@ -2684,7 +2737,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function init(){
     if(booted || !isOwnerOn()) return;
     booted = true;
-    loadPref(); loadCustom(); loadPinned(); loadHideBlocked();
+    loadPref(); loadCustom(); loadPinned(); loadBlockedMode();
     hvLoadPref(); hvApplyBtn();
     loadRelayOpt(); rbLoadUI();
     if(pref.sort) state.sort = pref.sort; if(pref.pl) state.pl = pref.pl;
