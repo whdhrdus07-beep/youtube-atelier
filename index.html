@@ -274,7 +274,15 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .age-bar-txt small{font-size:11px;color:#d6c39a;line-height:1.45}
 .age-bar .btn.sm{height:32px;padding:0 11px;font-size:12px}
 .age-bar .btn.primary{background:linear-gradient(150deg,#d97706,#b45309);border-color:transparent;color:#fff}
-@media (max-width:600px){ .age-bar{top:8px;padding:9px 10px} .age-bar .btn.sm{flex:1 1 auto} .age-bar #ageBarClose{flex:0 0 auto} }
+/* 🪟 v1.8 연령 제한 미니 팝업 창(재사용) + 릴레이 영상 길이 카운트다운 */
+.age-bar-acts{display:flex;flex-wrap:wrap;align-items:center;gap:6px;flex:0 0 auto}
+.age-bar .btn.sm:disabled{opacity:.42;cursor:not-allowed}
+.age-bar .btn.sm[aria-pressed="true"]#ageBarAuto{border-color:rgba(251,191,36,.75);color:#fff;background:rgba(180,83,9,.45)}
+.age-bar-count{flex:1 1 100%;display:flex;align-items:center;gap:6px;margin-top:2px;padding:5px 9px;border-radius:9px;background:rgba(180,83,9,.35);border:1px solid rgba(251,191,36,.45);color:#fff;font-size:11.5px;font-weight:750;line-height:1.35}
+.age-bar-count[hidden]{display:none}
+.age-bar-count .t{font-family:var(--mono);font-size:13px;font-weight:800;color:#fde68a;letter-spacing:.02em}
+.age-bar-count.warn{background:rgba(127,29,29,.5);border-color:rgba(248,113,113,.55);color:#fecaca;font-weight:700}
+@media (max-width:600px){ .age-bar{top:8px;padding:9px 10px} .age-bar .btn.sm{flex:1 1 auto} .age-bar #ageBarClose{flex:0 0 auto} .age-bar-acts{flex:1 1 100%} .age-bar-acts .btn.sm{flex:1 1 auto} }
 .vthumb-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;text-align:center;color:#fde68a;font-size:10.5px;font-weight:700;line-height:1.35;background:repeating-linear-gradient(135deg,#1d1913 0 10px,#15120d 10px 20px)}
 .vthumb-fail .ic{font-size:22px;line-height:1}
 .vage-link{display:inline-flex;align-items:center;gap:3px;margin-top:2px;padding:3px 9px;border-radius:999px;background:rgba(255,59,59,.92);color:#fff;font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap;position:relative;z-index:4}
@@ -848,7 +856,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   <footer class="foot">
     <div>내 메모와 완료 체크는 이 브라우저(localStorage)에만 저장돼요. 🔄 동기화로 다른 기기와 이어 쓰거나 JSON으로 백업할 수 있어요.</div>
-    <div class="stamp">YOUTUBE ATELIER · v1.7 · 2026-12-28 접힌 리모콘 컴팩트 폭·제목 길이 반응형 · 검열 표시 모드 · 모아보기 · 리모콘 펼치기 · 재생목록 282 · 수집 영상 9,849</div>
+    <div class="stamp">YOUTUBE ATELIER · v1.8 · 2026-12-28 🪟 연령 제한 미니 팝업 창·영상 길이 카운트다운 · 접힌 리모콘 컴팩트 폭 · 검열 표시 모드 · 재생목록 282 · 수집 영상 9,849</div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
@@ -942,10 +950,17 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   <div class="age-bar-txt">
     <b>🔞 연령 제한 영상이에요 — 유튜브에서 열기</b>
     <span id="ageBarTitle"></span>
-    <small>임베드 플레이어에서는 재생할 수 없어요. 유튜브 본사이트(성인 인증된 계정)에서 바로 볼 수 있고, 다음 곡은 이어서 재생할게요.</small>
+    <small>임베드 플레이어에서는 재생할 수 없어요. 미니 창이나 새 탭의 유튜브에서 열기로 본사이트(성인 인증된 계정)에서 볼 수 있고, 다음 곡은 이어서 재생할게요.</small>
   </div>
-  <a class="btn primary sm" id="ageBarOpen" href="#" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기</a>
-  <button class="btn sm" id="ageBarClose" type="button" aria-label="안내 닫기">✕</button>
+  <div class="age-bar-acts">
+    <button class="btn sm" id="ageBarMini" type="button" title="같은 미니 창(youtube.com/watch)에서 열기 — 다음 곡도 같은 창에 갈아 끼워요">🪟 미니 창으로 보기</button>
+    <button class="btn sm" id="ageBarAuto" type="button" aria-pressed="true" title="릴레이 중 연령 제한 영상을 만나면 미니 창으로 자동으로 열고, 영상 길이가 지나면 다음 곡으로 넘어가요">🪟 자동 팝업 ON</button>
+    <a class="btn primary sm" id="ageBarOpen" href="#" target="_blank" rel="noopener noreferrer">▶ 새 탭으로 열기</a>
+    <button class="btn sm" id="ageBarNext" type="button" title="지금 연령 제한 곡을 넘기고 다음 곡으로">⏭ 다음 곡</button>
+    <button class="btn sm" id="ageBarWinClose" type="button" title="열려 있는 미니 창 닫기" disabled>✕ 창 닫기</button>
+    <button class="btn sm" id="ageBarClose" type="button" aria-label="안내 닫기">✕</button>
+  </div>
+  <div class="age-bar-count" id="ageBarCount" hidden></div>
 </div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1773,14 +1788,145 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
      유튜브 임베드에서는 연령 제한 영상을 재생할 수 없어요(본사이트는 성인 인증 계정으로 시청 가능).
      한 번 판명된 영상은 yt.ageBlocked.v1 에 기억해 다음부터는 카드에 🔞 연령 제한 배지 + 유튜브에서 열기 링크만 보여요. */
   var AGE_RELAY_DELAY = 1300;
+  /* 🪟 v1.8 연령 제한 재사용 미니 팝업 창 (같은 창 이름 ytAtelierAgePopup) + 릴레이 영상 길이 카운트다운 */
+  var AGE_POPUP_AUTO_K = 'yt.agePopupAuto.v1', AGE_POPUP_NAME = 'ytAtelierAgePopup', AGE_POPUP_FEAT = 'width=860,height=560,resizable=yes,scrollbars=yes';
+  var agePopupAuto = lsGet(AGE_POPUP_AUTO_K, '1') !== '0'; // 기본 ON
+  var agePopupWin = null, agePopupId = '';
+  var agePopupTimer = 0, agePopupEndAt = 0, agePopupDur = 0;
+  var ageRelayNextTimer = 0;
+  var ageBarId = '', ageBarRelay = false;
   function isAgeErrorCode(code){ return code === 101 || code === 150 || code === 151 || code === 152; }
+  function ageFmt(sec){
+    sec = Math.max(0, Math.floor(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? '0' : '') + m + ':' + (s < 10 ? '0' : '') + s;
+  }
+  function agePopupMsg(text, warn){
+    var el = $('ageBarCount'); if(!el) return;
+    if(!text){ el.hidden = true; el.textContent = ''; el.classList.remove('warn'); return; }
+    el.hidden = false; el.classList.toggle('warn', !!warn);
+    el.innerHTML = '';
+    var ic = document.createElement('span'); ic.textContent = warn ? '⚠️' : '🪟';
+    var tx = document.createElement('span'); tx.textContent = text;
+    el.appendChild(ic); el.appendChild(tx);
+  }
+  function agePopupPaintCountdown(){
+    var el = $('ageBarCount'); if(!el) return;
+    var remain = Math.max(0, Math.ceil((agePopupEndAt - Date.now()) / 1000));
+    el.hidden = false; el.classList.remove('warn');
+    el.innerHTML = '';
+    var ic = document.createElement('span'); ic.textContent = '🪟';
+    var tx = document.createElement('span'); tx.textContent = (agePopupDur ? '미니 창에서 재생 중 · 영상 길이 지나면 다음 곡까지 ' : '미니 창에서 재생 중 · 다음 곡까지 ');
+    var tm = document.createElement('span'); tm.className = 't'; tm.id = 'ageBarCountTime'; tm.textContent = ageFmt(remain);
+    var tail = document.createElement('span'); tail.textContent = ' (' + ageFmt(agePopupDur) + ' 영상) — ✕ 창 닫기·⏭ 다음 곡으로 바로 넘길 수 있어요';
+    el.appendChild(ic); el.appendChild(tx); el.appendChild(tm); el.appendChild(tail);
+  }
+  function agePopupPaintUI(){
+    var autoBtn = $('ageBarAuto');
+    if(autoBtn){
+      autoBtn.setAttribute('aria-pressed', String(!!agePopupAuto));
+      autoBtn.textContent = agePopupAuto ? '🪟 자동 팝업 ON' : '🪟 자동 팝업 OFF';
+    }
+    var wc = $('ageBarWinClose'); if(wc) wc.disabled = !agePopupWin;
+    var nx = $('ageBarNext');
+    if(nx) nx.disabled = !(rb.id || ageBarRelay);
+  }
+  function agePopupStopTimer(){
+    if(agePopupTimer){ clearInterval(agePopupTimer); agePopupTimer = 0; }
+    agePopupEndAt = 0;
+  }
+  function ageRelayClearNext(){
+    if(ageRelayNextTimer){ clearTimeout(ageRelayNextTimer); ageRelayNextTimer = 0; }
+  }
+  // 미니 창 닫기(조용히) — 참조가 있으면 agePopupWin.close() 시도
+  function agePopupDropWindow(){
+    agePopupStopTimer();
+    var w = agePopupWin;
+    agePopupWin = null; agePopupId = '';
+    if(w){ try{ w.close(); }catch(e){} }
+    agePopupPaintUI();
+    return !!w;
+  }
+  function agePopupOpen(id, fromRelay){
+    if(!id) return false;
+    var url = 'https://www.youtube.com/watch?v=' + encodeURIComponent(id) + '&autoplay=1';
+    var w = null;
+    try{ w = window.open(url, AGE_POPUP_NAME, AGE_POPUP_FEAT); }catch(e){ w = null; }
+    if(!w){
+      var msg = "팝업이 차단됐어요 — 브라우저에서 허용하거나 '▶ 새 탭으로 열기'를 눌러 주세요";
+      agePopupMsg(msg, true);
+      toast('🪟 ' + msg);
+      agePopupPaintUI();
+      return false;
+    }
+    agePopupStopTimer();
+    agePopupWin = w; agePopupId = id;
+    try{ if(typeof w.focus === 'function') w.focus(); }catch(e){}
+    agePopupPaintUI();
+    if(fromRelay) agePopupStartTimer(id);
+    else agePopupMsg('', false);
+    return true;
+  }
+  function agePopupStartTimer(id){
+    agePopupStopTimer();
+    var v = VBYID[id];
+    var sec = (v && isFinite(v.sec) && v.sec > 0) ? Math.round(v.sec) : 180; // 데이터에 길이가 없으면 안전값 180초
+    agePopupDur = sec; agePopupEndAt = Date.now() + sec * 1000;
+    agePopupPaintCountdown();
+    agePopupTimer = setInterval(function(){
+      if(!agePopupEndAt) return;
+      if(Date.now() >= agePopupEndAt){ agePopupFinish(); return; }
+      agePopupPaintCountdown();
+    }, 250);
+  }
+  function agePopupFinish(){
+    agePopupStopTimer();
+    ageRelayClearNext();
+    var id = agePopupId || ageBarId || rb.id;
+    agePopupDropWindow();
+    agePopupMsg('', false);
+    toast('⏳ 영상 길이가 지나 미니 창을 닫았어요' + (rb.id && rb.id === id ? ' · 다음 곡으로 넘어가요' : ''));
+    if(rb.id && rb.id === id){
+      var next = nextPlayableAfter(id);
+      if(next && next !== id) relayStart(next, false);
+      else relayStop();
+    }
+  }
+  function agePopupManualClose(){
+    ageRelayClearNext();
+    var had = agePopupDropWindow();
+    agePopupMsg('', false);
+    if(had) toast('🪟 미니 창을 닫았어요' + (rb.id && isAgeBlockedId(rb.id) ? ' · 다음 곡은 ⏭ 다음 곡으로 넘겨요' : ''));
+    return had;
+  }
+  function agePopupNextSong(){
+    ageRelayClearNext();
+    agePopupStopTimer();
+    var id = ageBarId || agePopupId || rb.id;
+    agePopupDropWindow();
+    agePopupMsg('', false);
+    if(!rb.id){ toast('⏭ 릴레이 중이 아니에요 — 고정 목록에서 재생할 곡을 눌러 주세요'); return; }
+    var from = rb.id;
+    var next = nextPlayableAfter(from);
+    if(next && next !== rb.id && next !== from){ relayStart(next, false); toast('⏭ 다음 곡으로 넘겼어요'); }
+    else if(next && next === from && relayOpt.repeatOne){ relayStart(next, false); }
+    else { relayStop(); toast('⏭ 다음 곡이 없어서 릴레이를 멈췄어요'); }
+  }
+  function setAgePopupAuto(on, silent){
+    agePopupAuto = !!on;
+    lsSet(AGE_POPUP_AUTO_K, agePopupAuto ? '1' : '0');
+    agePopupPaintUI();
+    if(!silent) toast(agePopupAuto ? '🪟 연령 제한 자동 팝업 ON — 릴레이 중 연령 제한 영상을 미니 창으로 열어요' : '🪟 연령 제한 자동 팝업 OFF — 릴레이에서는 잠시 뒤 다음 곡으로 넘어가요');
+  }
   function showAgeBar(id, title, relay){
     var bar = $('ageBar'); if(!bar) return;
     var v = VBYID[id] || {id: id, title: title || ('유튜브 영상 ' + id)};
+    ageBarId = id || ''; ageBarRelay = !!relay;
     $('ageBarTitle').textContent = v.title || ('유튜브 영상 ' + id);
     $('ageBarOpen').href = ytUrl(v);
     bar.classList.toggle('is-relay', !!relay);
     bar.hidden = false;
+    agePopupPaintUI();
   }
   function hideAgeBar(){ var bar = $('ageBar'); if(bar) bar.hidden = true; }
   function repaintCardsFor(id){
@@ -1826,13 +1972,23 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       toast('🔞 연령 제한 영상이에요 — 유튜브에서 열기로 볼 수 있어요');
       return;
     }
-    // 릴레이(하단 플레이어): 기억 + 안내 바 → 잠시 뒤 다음 곡으로
+    // 릴레이(하단 플레이어): 기억 + 안내 바 → (자동 팝업 ON이면) 같은 미니 창에서 재생 + 영상 길이 카운트다운 → 다음 곡
     var next = nextPlayableAfter(vid);
     repaintCardsFor(vid); renderPinbar(); paintRelay();
     showAgeBar(vid, v.title, true);
     toast('🔞 연령 제한 — 유튜브에서 볼 수 있어요' + (next ? ' · 다음 곡으로 넘어갈게요' : ''));
     if(source !== 'bar') return;
-    setTimeout(function(){
+    ageRelayClearNext();
+    if(agePopupAuto){
+      if(agePopupOpen(vid, true)){
+        toast('🪟 🔞 연령 제한 — 같은 미니 창에서 재생 중 · 영상 길이가 지나면 창을 닫고 다음 곡으로 넘어가요');
+        return;
+      }
+      // 팝업이 차단됐어요 → 안내 문구는 agePopupOpen이 띄움, 잠시 뒤 다음 곡으로
+      next = nextPlayableAfter(vid);
+    }
+    ageRelayNextTimer = setTimeout(function(){
+      ageRelayNextTimer = 0;
       if(rb.id !== vid) return;
       if(next && next !== vid) relayStart(next, false);
       else relayStop();
@@ -2332,6 +2488,10 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       return;
     }
     if(!id || ids.indexOf(id) < 0) id = ids[0];
+    // 🪟 곡이 바뀌면 연령 제한 자동 다음 타이머·미니 창 카운트다운 정리 (새 연령 제한 곡이면 오류 때 같은 창을 다시 열어요)
+    ageRelayClearNext();
+    agePopupStopTimer();
+    if(agePopupWin) agePopupDropWindow();
     if(ambCard) ambStop();
     hvStop();
     if(fresh || !rb.id){ rb.played = {}; rb.hist = []; rb.wasShown = false; }
@@ -2346,6 +2506,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var wrap = $('rbVideo');
     if(wrap) wrap.innerHTML = '';
     rb.id = ''; rb.state = '';
+    ageRelayClearNext();
+    agePopupDropWindow();
+    agePopupMsg('', false);
     rbDock();
     paintRelay(); renderPinbar();
   }
@@ -2693,6 +2856,20 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     $('mClose').addEventListener('click', closeModal);
     $('mOpen').addEventListener('click', function(e){ if(cur && isUnavail(cur)){ e.preventDefault(); toast('🚫 삭제·비공개로 재생할 수 없는 영상이에요 — 유튜브에서도 열리지 않아요'); } });
     $('ageBarClose').addEventListener('click', hideAgeBar);
+    // 🪟 연령 제한 미니 팝업 창 — 미니 창으로 보기 · 자동 팝업 토글 · 창 닫기 · 다음 곡
+    $('ageBarMini').addEventListener('click', function(){
+      var id = ageBarId || rb.id || '';
+      if(!id){ toast('🪟 먼저 연령 제한 영상을 만나야 미니 창으로 열 수 있어요'); return; }
+      var wasAuto = agePopupAuto;
+      if(agePopupOpen(id, !!rb.id && rb.id === id)){
+        if(rb.id && rb.id === id && !wasAuto) agePopupMsg('미니 창에서 재생 중이에요 · 영상 길이 카운트다운은 자동 팝업 ON일 때 다음 곡으로 넘겨요', false);
+        else toast('🪟 미니 창으로 열었어요 — 다음 연령 제한 곡도 같은 창에 갈아 끼워요');
+      }
+    });
+    $('ageBarAuto').addEventListener('click', function(){ setAgePopupAuto(!agePopupAuto); });
+    $('ageBarWinClose').addEventListener('click', agePopupManualClose);
+    $('ageBarNext').addEventListener('click', agePopupNextSong);
+    agePopupPaintUI();
     $('vModal').addEventListener('click', function(e){ if(e.target === $('vModal')) closeModal(); });
     document.addEventListener('keydown', function(e){
       if(e.key !== 'Escape') return;
