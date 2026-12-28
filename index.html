@@ -212,6 +212,48 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .empty{padding:26px 18px;border-radius:16px;border:1px dashed var(--line);background:var(--card);text-align:center;color:var(--muted);font-size:13px}
 .empty b{display:block;color:var(--text);font-size:14px;margin-bottom:4px}
 
+/* ---------- 🚫 검열된 영상(삭제·비공개로 재생 불가) ---------- */
+.vcard.is-unavail{cursor:default}
+.vcard.is-unavail:hover{transform:none;border-color:var(--line);box-shadow:none}
+.vthumb.is-unavail{background:repeating-linear-gradient(135deg,#15151a 0 10px,#111115 10px 20px);display:flex;align-items:center;justify-content:center;cursor:default}
+.vunavail-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:100%;height:100%;padding:8px;text-align:center;color:#9a9aa6;font-size:10.5px;font-weight:700;line-height:1.35;letter-spacing:-.01em}
+.vunavail-ph .ic{font-size:24px;line-height:1;opacity:.92}
+.vbadge{position:absolute;left:8px;top:8px;z-index:3;display:inline-flex;align-items:center;gap:3px;padding:2px 8px;border-radius:999px;background:rgba(127,29,29,.94);color:#fecaca;font-size:10px;font-weight:800;border:1px solid rgba(248,113,113,.6);letter-spacing:-.01em;white-space:nowrap}
+.vcard.is-unavail .vdone{left:auto;right:8px;top:8px;z-index:4}
+.vcard.is-unavail .vtitle{color:var(--text-2)}
+.vcard.is-unavail .vbody{cursor:pointer}
+.mrow.is-unavail img{display:none}
+.mrow-ph{width:84px;height:48px;border-radius:8px;flex:none;display:grid;place-items:center;background:repeating-linear-gradient(135deg,#15151a 0 8px,#111115 8px 16px);font-size:18px}
+/* 🚫 검열된 영상 탭 */
+.blocked-head{margin:4px 0 12px;padding:14px 16px;border-radius:18px;background:linear-gradient(150deg,rgba(127,29,29,.3),rgba(28,28,34,.9) 62%);border:1px solid rgba(248,113,113,.35)}
+.blocked-head h2{margin:0 0 4px;font-size:16px;display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.blocked-head p{margin:0;font-size:12px;color:var(--text-2);line-height:1.6}
+.blocked-head code{font-family:var(--mono);font-size:11px;padding:1px 5px;border-radius:5px;background:rgba(255,255,255,.07);color:var(--accent-2)}
+.blocked-count{font-family:var(--mono);font-size:12px;color:#fecaca;padding:2px 9px;border-radius:999px;background:rgba(127,29,29,.6);border:1px solid rgba(248,113,113,.4)}
+.blocked-meta{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.bm-chip{display:inline-flex;align-items:center;gap:4px;padding:3px 9px;border-radius:999px;background:rgba(0,0,0,.28);border:1px solid var(--line);font-size:11px;color:var(--text-2);font-weight:650}
+.bm-chip b{font-family:var(--mono);color:#fecaca}
+.tab .cnt{font-family:var(--mono);font-size:9.5px;padding:1px 5px;border-radius:999px;background:rgba(127,29,29,.75);color:#fecaca;border:1px solid rgba(248,113,113,.4);line-height:1.3}
+.tab[aria-selected="true"] .cnt{background:rgba(0,0,0,.3);border-color:rgba(255,255,255,.3);color:#fff}
+.munavail{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:rgba(127,29,29,.28);border:1px solid rgba(248,113,113,.45);color:#fecaca;font-size:12.5px;line-height:1.55}
+.munavail[hidden]{display:none}
+.mhero.is-unavail{display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(135deg,#15151a 0 12px,#111115 12px 24px)}
+.mhero.is-unavail img{display:none}
+.mhero .munavail-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#b9b9c4;font-size:12px;font-weight:700;text-align:center;padding:10px}
+.mhero .munavail-ph[hidden]{display:none}
+.mhero .munavail-ph .ic{font-size:34px;line-height:1}
+.btn.is-disabled{opacity:.55;cursor:not-allowed;filter:grayscale(.4)}
+/* 🔞 연령 제한(성인 인증 필요) — 썸네일 대체 → 자리 표시 + 유튜브에서 열기 */
+.vbadge-age{background:rgba(120,53,15,.94);color:#fde68a;border-color:rgba(251,191,36,.55)}
+.vthumb-fail{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:8px;text-align:center;color:#fde68a;font-size:10.5px;font-weight:700;line-height:1.35;background:repeating-linear-gradient(135deg,#1d1913 0 10px,#15120d 10px 20px)}
+.vthumb-fail .ic{font-size:22px;line-height:1}
+.vage-link{display:inline-flex;align-items:center;gap:3px;margin-top:2px;padding:3px 9px;border-radius:999px;background:rgba(255,59,59,.92);color:#fff;font-size:10px;font-weight:800;text-decoration:none;white-space:nowrap;position:relative;z-index:4}
+.vage-link:hover{filter:brightness(1.1)}
+.vthumb > .vage-link{position:absolute;right:8px;bottom:8px;z-index:4;margin:0}
+.vcard.is-agerisk .vthumb{cursor:pointer}
+.vcard.is-agerisk .vamb-close,.vcard.is-agerisk .vamb-mask,.vcard.is-agerisk .vpin{display:none}
+.mhero .munavail-ph.age{color:#fde68a}
+
 /* ---------- 통계 ---------- */
 .stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin:6px 0 14px}
 .tile{padding:14px 14px 12px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
@@ -317,8 +359,12 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .pb-sub{flex:1 1 100%;font-size:11px;color:var(--muted);line-height:1.45}
 .pb-actions{display:flex;gap:6px;margin-left:auto}
 .pb-actions .btn.sm{height:30px;padding:0 10px;font-size:11.5px}
-.pb-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
-.pb-row{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:11px;background:rgba(0,0,0,.28);border:1px solid var(--line-soft);cursor:pointer;min-width:0;user-select:none;-webkit-user-select:none}
+.pb-list{list-style:none;margin:0;padding:0 2px 0 0;display:flex;flex-direction:column;gap:6px;max-height:min(42vh,360px);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#3a3a46 transparent}
+.pb-list::-webkit-scrollbar{width:6px}
+.pb-list::-webkit-scrollbar-thumb{background:#34343f;border-radius:999px}
+.pb-row{display:flex;align-items:center;gap:7px;padding:5px 6px;border-radius:11px;background:rgba(0,0,0,.28);border:1px solid var(--line-soft);cursor:pointer;min-width:0;user-select:none;-webkit-user-select:none;flex:0 0 auto}
+.pb-row[data-unavail="1"]{opacity:.72;cursor:not-allowed}
+.pb-row .pb-unavail{flex:none;font-size:9.5px;font-weight:800;padding:2px 6px;border-radius:999px;background:#3f2323;color:#fecaca;border:1px solid rgba(248,113,113,.45);white-space:nowrap}
 .pb-row.is-cur{border-color:#ff3b3b;background:rgba(255,59,59,.16);box-shadow:0 0 0 1px rgba(255,59,59,.45)}
 .pb-row.dragging{opacity:.45}
 .pb-row.drop-before{box-shadow:0 -2px 0 0 #ff6b6b}
@@ -334,7 +380,7 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .pb-btn:disabled{opacity:.32;cursor:default}
 .pb-btn.pb-x:hover{border-color:#ff6b6b;color:#ffb3ab}
 /* ---------- 릴레이 플레이어 (하단 고정) ---------- */
-.relaybar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 16px));display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:16px;background:rgba(18,18,24,.97);border:1px solid rgba(255,59,59,.55);box-shadow:0 18px 50px -16px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04);color:var(--text);box-sizing:border-box}
+.relaybar{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:80;width:min(760px,calc(100% - 16px));display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px 10px;border-radius:16px;background:rgba(18,18,24,.97);border:1px solid rgba(255,59,59,.55);box-shadow:0 18px 50px -16px rgba(0,0,0,.95),0 0 0 1px rgba(255,255,255,.04);color:var(--text);box-sizing:border-box}
 .relaybar[hidden]{display:none}
 .rb-video{flex:none;width:168px;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#000;position:relative}
 .rb-video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -349,25 +395,44 @@ body.has-ambient .vcell.is-ambient-cell{position:relative;z-index:40}
 .rb-btn:hover{border-color:var(--accent);background:var(--accent-soft)}
 .rb-btn.rb-main{background:linear-gradient(160deg,var(--accent),#c81e1e);border-color:transparent}
 #rbClose{font-size:12px;color:var(--text-2)}
-body.has-relay .wrap{padding-bottom:112px}
-body.has-relay .toast{bottom:96px}
+/* 🎛️ 리모콘 — 끌어서 옮기기 · 마우스 따라다니기 · 반복 모드 칩 */
+.relaybar.is-floating{left:0;bottom:auto;transform:none}
+.relaybar.is-following{border-color:rgba(255,120,120,.9);box-shadow:0 22px 60px -18px rgba(0,0,0,.98),0 0 0 2px rgba(255,59,59,.28)}
+.relaybar.is-dragging{opacity:.94;box-shadow:0 26px 70px -16px rgba(0,0,0,1)}
+.rb-grip{flex:none;align-self:stretch;display:inline-flex;align-items:center;justify-content:center;width:20px;padding:0;border:1px solid transparent;border-radius:8px;background:transparent;color:var(--muted);font-size:14px;line-height:1;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
+.rb-grip:hover,.rb-grip:focus-visible{border-color:var(--line);color:#fff;background:rgba(255,255,255,.05);outline:none}
+.relaybar.is-dragging .rb-grip{cursor:grabbing}
+.rb-modes{order:20;flex:1 1 100%;display:flex;flex-wrap:nowrap;gap:4px;align-items:center;margin-top:-2px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.rb-modes::-webkit-scrollbar{display:none}
+.mode-chip{flex:none;display:inline-flex;align-items:center;gap:3px;height:24px;padding:0 8px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.035);color:var(--text-2);font-size:10.5px;font-weight:700;letter-spacing:-.01em;cursor:pointer;white-space:nowrap;line-height:1}
+.mode-chip:hover{border-color:var(--accent-2);color:#fff}
+.mode-chip[aria-pressed="true"],.mode-chip.on{border-color:transparent;background:linear-gradient(150deg,var(--accent),#c81e1e);color:#fff;box-shadow:0 6px 14px -8px rgba(255,59,59,.9)}
+.mode-chip[hidden]{display:none}
+.pb-modes{display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin:0 0 8px;flex:1 1 100%}
+.pb-modes .mode-chip{height:27px;padding:0 10px;font-size:11px}
+.pb-modes .mode-note{font-size:10.5px;color:var(--muted);margin-left:2px}
+body.has-relay .wrap{padding-bottom:156px}
+body.has-relay .toast{bottom:140px}
 /* 좁은 화면에서는 릴레이 바가 떠 있으면 오른쪽 아래 버튼들을 바 위로 올려요 */
 @media (max-width:900px){
-  body.has-relay #atelierSyncBtn{bottom:calc(98px + env(safe-area-inset-bottom,0px))}
-  body.has-relay #hwaniFeedbackBtn{bottom:calc(146px + env(safe-area-inset-bottom,0px))}
-  body.has-relay #hwaniOwnerBadge{bottom:calc(186px + env(safe-area-inset-bottom,0px))}
+  body.has-relay #atelierSyncBtn{bottom:calc(128px + env(safe-area-inset-bottom,0px))}
+  body.has-relay #hwaniFeedbackBtn{bottom:calc(176px + env(safe-area-inset-bottom,0px))}
+  body.has-relay #hwaniOwnerBadge{bottom:calc(216px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:520px){
   .pb-row img{display:none}
   .pb-btn{width:32px;height:32px}
   .pb-sub{display:none}
-  .relaybar{gap:7px;padding:6px 7px;border-radius:14px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
+  .relaybar{flex-wrap:wrap;gap:6px 7px;padding:6px 7px;border-radius:14px;bottom:calc(6px + env(safe-area-inset-bottom,0px))}
   .rb-video{width:112px}
+  .rb-info{flex:1 1 0}
   .rb-title{font-size:11.5px}
   .rb-btn{width:32px;height:32px;font-size:13px}
   .rb-ctrl{gap:3px}
-  body.has-relay .wrap{padding-bottom:96px}
-  body.has-relay .toast{bottom:84px}
+  .rb-grip{width:16px;align-self:center;min-height:36px}
+  .rb-modes{margin-top:0}
+  body.has-relay .wrap{padding-bottom:130px}
+  body.has-relay .toast{bottom:116px}
 }
 
 @media (max-width:820px){
@@ -390,6 +455,7 @@ body.has-relay .toast{bottom:96px}
   .mbody{padding:13px 13px 15px}
   .mtitle{font-size:15px}
   .mrow img{width:64px;height:38px}
+  .mrow-ph{width:64px;height:38px;font-size:15px}
   .modal{padding:10px 8px}
   .row2{grid-template-columns:1fr}
 }
@@ -528,6 +594,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     <button class="tab" role="tab" id="tab-mine" aria-selected="false" aria-controls="panel-mine" data-tab="mine"><span class="n">03</span>📝 내 메모·완료</button>
     <button class="tab" role="tab" id="tab-add" aria-selected="false" aria-controls="panel-add" data-tab="add"><span class="n">04</span>➕ 추가·백업</button>
     <button class="tab" role="tab" id="tab-tools" aria-selected="false" aria-controls="panel-tools" data-tab="tools"><span class="n">05</span>🧰 도구</button>
+    <button class="tab" role="tab" id="tab-blocked" aria-selected="false" aria-controls="panel-blocked" data-tab="blocked"><span class="n">06</span>🚫 검열된 영상 <span class="cnt" id="tabBlockedCnt">0</span></button>
   </div>
 
   <!-- 01 재생목록 -->
@@ -545,6 +612,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       <button class="fl-chip" id="fDone" type="button" aria-pressed="false">✅ 완료한 영상만</button>
       <button class="fl-chip" id="fNotDone" type="button" aria-pressed="false">⬜ 안 본 영상만</button>
       <button class="fl-chip" id="fMemo" type="button" aria-pressed="false">📝 메모 있는 영상만</button>
+      <button class="fl-chip" id="fUnavail" type="button" aria-pressed="false" title="삭제·비공개로 재생 불가한 영상만 보기">🚫 검열된 영상만</button>
       <button class="fl-chip on" id="fHover" type="button" aria-pressed="true" title="썸네일 위에 마우스를 올리면 미리 재생합니다">▶️ 호버 재생</button>
     </div>
     <div class="chips" id="chips" aria-label="수집된 재생목록 빠른 필터"></div>
@@ -556,6 +624,12 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
           <button class="btn sm" id="pbClear" type="button" title="고정 목록을 모두 비웁니다">전체 해제</button>
         </span>
         <span class="pb-sub">한 곡이 끝나면 다음 고정 곡으로 이어서 재생돼요 · 순서는 ▲▼ 또는 끌어서 바꿔요 (재생 중에도 바로 반영) · 행을 누르면 그 곡부터 재생</span>
+        <div class="pb-modes" id="pbModes" aria-label="릴레이 재생 방식">
+          <button class="mode-chip" data-mode="once" type="button" aria-pressed="false" title="목록 끝까지 한 번 재생하고 멈춰요">➡️ 한 바퀴만</button>
+          <button class="mode-chip" data-mode="repeatOne" type="button" aria-pressed="false" title="지금 재생 중인 곡만 계속 반복해요">🔁 이 곡 반복</button>
+          <button class="mode-chip" data-mode="shuffle" type="button" aria-pressed="false" title="고정 목록을 무작위 순서로 섞어서 재생해요">🔀 셔플</button>
+          <span class="mode-note" id="pbModeNote">기본: 다음 곡으로 이어서</span>
+        </div>
       </div>
       <ol class="pb-list" id="pbList"></ol>
     </div>
@@ -663,9 +737,20 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     </div>
   </section>
 
+  <!-- 06 검열된 영상 -->
+  <section class="panel" id="panel-blocked" role="tabpanel" aria-label="검열된 영상">
+    <div class="blocked-head">
+      <h2>🚫 검열된 영상 <span class="blocked-count" id="blockedCount">총 0개</span></h2>
+      <p>재생목록에는 남아 있지만 유튜브에서 삭제·비공개·차단돼 재생할 수 없는 영상만 따로 모았어요. 썸네일 응답(<code>i.ytimg.com</code> 404·회색 기본 이미지)으로 판별했고, 여기서는 재생을 시도하지 않아요.</p>
+      <div class="blocked-meta" id="blockedMeta"></div>
+    </div>
+    <div class="grid" id="blockedGrid"></div>
+    <div class="empty" id="blockedEmpty" hidden><b>검열된 영상이 없어요</b>지금은 재생목록의 모든 영상이 재생 가능한 상태예요.</div>
+  </section>
+
   <footer class="foot">
     <div>내 메모와 완료 체크는 이 브라우저(localStorage)에만 저장돼요. 🔄 동기화로 다른 기기와 이어 쓰거나 JSON으로 백업할 수 있어요.</div>
-    <div class="stamp">YOUTUBE ATELIER · v1.0 · 2026-12-19 초벌 · 재생목록 282 · 수집 영상 9,849</div>
+    <div class="stamp">YOUTUBE ATELIER · v1.4 · 2026-12-28 검열된 영상 7 · 릴레이 모드 · 리모콘 · 재생목록 282 · 수집 영상 9,849</div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
@@ -689,13 +774,15 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 <!-- 영상 상세 모달 -->
 <div class="modal" id="vModal" role="dialog" aria-modal="true" aria-label="영상 상세">
   <div class="mcard" id="mcard">
-    <div class="mhero">
+    <div class="mhero" id="mHero">
       <img id="mThumb" alt="" loading="lazy">
+      <div class="munavail-ph" id="mUnavailPh" hidden><span class="ic">🚫</span><span>삭제·비공개로 재생 불가</span></div>
       <span class="mdur" id="mDur"></span>
       <button class="mclose" id="mClose" type="button" aria-label="닫기">✕</button>
     </div>
     <div class="mbody">
       <h3 class="mtitle" id="mTitle"></h3>
+      <div class="munavail" id="mUnavailNote" hidden>🚫 이 영상은 삭제·비공개·차단돼 유튜브에서 재생할 수 없어요. 재생목록에 기록만 남아 있어 여기서는 정보와 메모만 볼 수 있어요.</div>
       <div class="mmeta" id="mMeta"></div>
       <div class="msec" id="mPlSec"><h4>재생목록</h4><div id="mPls"></div></div>
       <div class="msec" id="mSumSec"><h4>핵심 요약</h4><div id="mSummary"></div></div>
@@ -717,6 +804,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
 <!-- 릴레이 플레이어 (하단 고정) — 고정 목록 순서대로 한 곡이 끝나면 다음 곡으로 이어서 재생 -->
 <div class="relaybar" id="relayBar" role="region" aria-label="릴레이 플레이어" hidden>
+  <button class="rb-grip" id="rbGrip" type="button" title="끌어서 옮기기 · 두 번 누르면 하단 가운데로" aria-label="리모콘 옮기기">⠿</button>
   <div class="rb-video" id="rbVideo"></div>
   <div class="rb-info">
     <div class="rb-now"><span class="rb-dot" aria-hidden="true"></span><span id="rbNow">릴레이 재생 중</span> · <span id="rbPos"></span></div>
@@ -728,6 +816,13 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     <button class="rb-btn rb-main" id="rbPlay" type="button" title="일시정지" aria-label="일시정지">⏸</button>
     <button class="rb-btn" id="rbNextBtn" type="button" title="다음 곡" aria-label="다음 곡">⏭</button>
     <button class="rb-btn" id="rbClose" type="button" title="릴레이 종료" aria-label="릴레이 종료">✕</button>
+  </div>
+  <div class="rb-modes" id="rbModes" aria-label="릴레이 재생 방식">
+    <button class="mode-chip" data-mode="once" type="button" aria-pressed="false" title="목록 끝까지 한 번 재생하고 멈춰요">➡️ 한 바퀴만</button>
+    <button class="mode-chip" data-mode="repeatOne" type="button" aria-pressed="false" title="지금 재생 중인 곡만 계속 반복해요">🔁 이 곡 반복</button>
+    <button class="mode-chip" data-mode="shuffle" type="button" aria-pressed="false" title="고정 목록을 무작위 순서로 섞어서 재생해요">🔀 셔플</button>
+    <button class="mode-chip" id="rbFollow" type="button" aria-pressed="false" title="마우스를 따라다니는 리모콘 (끄면 놓아둔 자리에 머물러요)">🧲 따라다니기</button>
+    <button class="mode-chip" id="rbReset" type="button" title="하단 가운데로 되돌리기">↺ 자리</button>
   </div>
 </div>
 
@@ -818,6 +913,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     toast('고정을 풀었어요');
   }
   function pinToggle(id){
+    if(isUnavailId(id)){ toast('🚫 삭제·비공개로 재생 불가한 영상은 고정할 수 없어요'); return false; }
     var on = !isPinned(id);
     if(on) pinAdd(id); else pinRemove(id);
     paintPins(); renderPinbar(); paintRelay();
@@ -875,10 +971,11 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var cur = rb.id || ambId || '';
     $('pbList').innerHTML = pinned.map(function(p, i){
       var inf = pinInfo(p.id);
-      var on = (p.id === cur);
-      return '<li class="pb-row' + (on ? ' is-cur' : '') + '" data-id="' + esc(p.id) + '" data-i="' + i + '" draggable="true" title="누르면 이 곡부터 릴레이 재생">'
+      var bad = isUnavailId(p.id);
+      var on = (p.id === cur) && !bad;
+      return '<li class="pb-row' + (on ? ' is-cur' : '') + '" data-id="' + esc(p.id) + '" data-i="' + i + '"' + (bad ? ' data-unavail="1"' : '') + ' draggable="true" title="' + (bad ? '재생 불가 영상 — 릴레이에서 자동으로 건너뜀' : '누르면 이 곡부터 릴레이 재생') + '">'
         + '<span class="pb-n">' + (i + 1) + '</span>'
-        + '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(p.id) + '/mqdefault.jpg" alt="" loading="lazy">'
+        + (bad ? '<span class="pb-unavail">🚫 재생 불가</span>' : '<img src="https://i.ytimg.com/vi/' + encodeURIComponent(p.id) + '/mqdefault.jpg" alt="" loading="lazy">')
         + '<span class="pb-name">' + esc(inf.t) + '<small>' + esc(inf.c || '') + '</small></span>'
         + (on ? '<span class="pb-cur">▶ 재생 중</span>' : '')
         + '<span class="pb-btns">'
@@ -914,6 +1011,62 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function ytUrlAt(v, sec){ return ytUrl(v) + (sec ? '&t=' + Math.floor(sec) + 's' : ''); }
   function thumb(v){ return 'https://i.ytimg.com/vi/' + v.id + '/mqdefault.jpg'; }
   function thumbBig(v){ return 'https://i.ytimg.com/vi/' + v.id + '/hqdefault.jpg'; }
+  function thumbAt(id, q){ return 'https://i.ytimg.com/vi/' + encodeURIComponent(id) + '/' + q + '.jpg'; }
+  /* 🚫 검열된 영상(삭제·비공개) · 🔞 연령 제한(성인 인증 필요)
+     - avail:false + blockReason('deleted'|'private') → 재생 불가(검열된 영상)
+     - ageRestricted:true → 연령 제한 (검열 목록에 넣지 않고 성인 인증 배지 + 유튜브에서 열기) */
+  function isUnavail(v){ return !!(v && v.avail === false); }
+  function isUnavailId(id){ var v = VBYID[id]; return !!(v && v.avail === false); }
+  function isAge(v){ return !!(v && v.ageRestricted === true && v.avail !== false); }
+  function blockLabel(v){ return (v && v.blockReason === 'private') ? '🔒 비공개' : '🚫 삭제됨'; }
+  function unavailVideos(){ return VIDEOS.filter(isUnavail); }
+  function ageVideos(){ return VIDEOS.filter(isAge); }
+  /* 썸네일 대체 시도: mqdefault → hqdefault → sddefault → maxresdefault → 자리 표시(성인 인증 필요)
+     ※ 삭제·비공개·못 찾는 영상은 404여도 120x90 회색 기본 이미지가 내려와서(png 본문 있음)
+        error 대신 load 가 일어나요 → naturalWidth 가 120(자리 표시)이면 실패로 보고 다음 크기를 시도해요. */
+  function advanceThumb(img){
+    if(!img || img.getAttribute('data-failed') === '1') return;
+    var chain = (img.getAttribute('data-fb') || '').split('|').filter(Boolean);
+    if(chain.length){
+      img.setAttribute('data-fb', chain.slice(1).join('|'));
+      var fvid = img.getAttribute('data-vid') || '';
+      if(!fvid){ var fcard = img.closest ? img.closest('.vcard') : null; if(fcard) fvid = fcard.getAttribute('data-id'); }
+      if(!fvid && img.id === 'mThumb' && cur) fvid = cur.id;
+      img.src = thumbAt(fvid || img.getAttribute('data-vid') || '', chain[0]);
+      return;
+    }
+    img.setAttribute('data-failed', '1');
+    img.style.display = 'none';
+    var card = img.closest ? img.closest('.vcard') : null;
+    if(img.id === 'mThumb'){
+      var ph = $('mUnavailPh'), nt = $('mUnavailNote'), her = $('mHero');
+      if(ph){ ph.hidden = false; ph.classList.add('age'); ph.innerHTML = '<span class="ic">🔞</span><span>성인 인증이 필요하거나 볼 수 없는 영상</span>'; }
+      if(her) her.classList.add('is-unavail');
+      if(nt){ nt.hidden = false; nt.innerHTML = '🔞 썸네일이 표시지 않아요. 성인 인증이 필요한 영상이거나 비공개·삭제된 경우일 수 있어요. <b>유튜브에서 열기</b>로 본사이트에서 확인해 보세요.'; }
+      return;
+    }
+    if(card){
+      var th = img.closest('.vthumb');
+      card.classList.add('is-agerisk');
+      if(th && !th.querySelector('.vthumb-fail')){
+        var hasLink = !!th.querySelector('.vage-link');
+        var linkHtml = hasLink ? '' : '<a class="vage-link" href="' + ytUrl({id: card.getAttribute('data-id')}) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기</a>';
+        th.insertAdjacentHTML('beforeend', '<div class="vthumb-fail"><span class="ic">🔞</span><span>성인 인증이 필요하거나<br>볼 수 없는 영상</span>' + linkHtml + '</div>');
+        if(!th.querySelector('.vbadge-age')) th.insertAdjacentHTML('beforeend', '<span class="vbadge vbadge-age">🔞 성인 인증 필요</span>');
+      }
+      var v = VBYID[card.getAttribute('data-id')];
+      if(v){ v._thumbFail = true; }
+    }
+  }
+  document.addEventListener('error', function(e){
+    var img = e && e.target;
+    if(img && img.tagName === 'IMG' && img.hasAttribute('data-fb')) advanceThumb(img);
+  }, true);
+  document.addEventListener('load', function(e){
+    var img = e && e.target;
+    if(!img || img.tagName !== 'IMG' || !img.hasAttribute('data-fb')) return;
+    if(img.naturalWidth && img.naturalWidth <= 120 && img.naturalHeight <= 90) advanceThumb(img);
+  }, true);
 
   function parseAge(age){
     if(!age) return 1e9;
@@ -951,7 +1104,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   function mmss(sec){ sec = Math.max(0, Math.floor(sec || 0)); var h = Math.floor(sec/3600), m = Math.floor((sec%3600)/60), s = sec%60; return (h ? h + ':' + (m<10?'0':'') + m : m) + ':' + (s<10?'0':'') + s; }
 
   /* ---------- 필터 상태 ---------- */
-  var state = { q: '', pl: '__all__', sort: 'pl', fDone: false, fNotDone: false, fMemo: false, limit: 60 };
+  var state = { q: '', pl: '__all__', sort: 'pl', fDone: false, fNotDone: false, fMemo: false, fUnavail: false, limit: 60 };
   var filtered = [];
 
   function computeFiltered(){
@@ -967,6 +1120,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       if(state.fNotDone && isDone(v.id)) continue;
       var mm = getMemo(v.id);
       if(state.fMemo && !(mm && mm.trim())) continue;
+      if(state.fUnavail && !isUnavail(v)) continue;
       if(qs.length){
         var hay = ((v.title || '') + ' ' + (v.ch || '') + ' ' + (v.kw || []).join(' ') + ' ' + (v.desc || '') + ' ' + (v.pl || []).map(plTitle).join(' ') + ' ' + mm).toLowerCase();
         var ok = true;
@@ -988,15 +1142,35 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
 
   function cardHtml(v){
-    var done = isDone(v.id), memo = getMemo(v.id), pinOn = isPinned(v.id);
+    var done = isDone(v.id), memo = getMemo(v.id), pinOn = isPinned(v.id), blocked = isUnavail(v), age = isAge(v);
     var pls = (v.pl || []).map(function(id){ return '<span class="vplbadge">' + esc(plTitle(id)) + '</span>'; }).join('');
     var kws = (v.kw || []).slice(0, 3).map(function(k){ return '<span class="vtag">#' + esc(k) + '</span>'; }).join('');
-    return '<div class="vcell"><article class="vcard' + (pinOn ? ' is-pinned' : '') + '" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="' + esc(v.title) + '">'
-      + '<div class="vthumb"><img src="' + thumb(v) + '" alt="" loading="lazy" onerror="this.style.opacity=0">'
+    if(blocked){
+      var bl = blockLabel(v);
+      return '<div class="vcell"><article class="vcard is-unavail" data-id="' + esc(v.id) + '" data-unavail="1" tabindex="0" role="button" aria-label="' + esc(v.title) + ' (' + esc(bl.replace(/^\S+\s/, '')) + ' · 재생 불가)">'
+        + '<div class="vthumb is-unavail"><div class="vunavail-ph"><span class="ic">🚫</span><span>' + esc(bl) + '<br>재생 불가</span></div>'
+        + '<span class="vbadge">🚫 검열됨 · 재생 불가</span>'
+        + (done ? '<span class="vdone">✅ 완료</span>' : '')
+        + (memo ? '<span class="vmemo">📝 메모</span>' : '')
+        + '</div><div class="vbody">'
+        + '<div class="vtitle">' + esc(v.title) + '</div>'
+        + '<div class="vmeta">' + (v.ch ? '<span class="vch">' + esc(v.ch) + '</span>' : '') + (v.views ? '<span>' + esc(v.views) + '</span>' : '') + (v.age ? '<span>' + esc(v.age) + '</span>' : '') + '</div>'
+        + '<div>' + pls + '</div>'
+        + (kws ? '<div class="vtagrow">' + kws + '</div>' : '')
+        + '</div></article></div>';
+    }
+    var fb = 'hqdefault|sddefault|maxresdefault';
+    if(v._thumbFail) fb = '';
+    var ageExtra = age ? '<span class="vbadge vbadge-age">🔞 성인 인증 필요</span><a class="vage-link" href="' + ytUrl(v) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기</a>' : '';
+    return '<div class="vcell"><article class="vcard' + (pinOn ? ' is-pinned' : '') + (age ? ' is-agerisk is-age' : '') + '" data-id="' + esc(v.id) + '" tabindex="0" role="button" aria-label="' + esc(v.title) + '">'
+      + '<div class="vthumb' + (age ? ' is-age' : '') + '">'
+      + (v._thumbFail && !age ? '<div class="vthumb-fail"><span class="ic">🔞</span><span>성인 인증이 필요하거나<br>볼 수 없는 영상</span><a class="vage-link" href="' + ytUrl(v) + '" target="_blank" rel="noopener noreferrer">▶ 유튜브에서 열기</a></div>' : '<img src="' + thumb(v) + '" alt="" loading="lazy" data-fb="' + fb + '">')
+      + ageExtra
+      + (v._thumbFail ? '<span class="vbadge vbadge-age">🔞 성인 인증 필요</span>' : '')
       + '<button class="vpin" type="button" aria-pressed="' + (pinOn ? 'true' : 'false') + '" aria-label="고정" title="' + (pinOn ? '누르면 고정 해제 (릴레이 목록에서 빠짐)' : '고정하면 한 곡이 끝날 때 다음 고정 곡으로 이어서 재생') + '">' + (pinOn ? '📌 고정 중' : '📌 고정') + '</button>'
       + '<button class="vamb-close" type="button" aria-label="앰비언트 재생 닫기" title="닫기 (ESC)">✕</button>'
       + '<div class="vamb-mask" aria-hidden="true" title="누르면 앰비언트 닫기"></div>'
-      + (v.dur ? '<span class="vdur">' + esc(v.dur) + '</span>' : '')
+      + (v.dur && !age ? '<span class="vdur">' + esc(v.dur) + '</span>' : '')
       + (done ? '<span class="vdone">✅ 완료</span>' : '')
       + (memo ? '<span class="vmemo">📝 메모</span>' : '')
       + '</div><div class="vbody">'
@@ -1005,7 +1179,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       + '<div>' + pls + '</div>'
       + (kws ? '<div class="vtagrow">' + kws + '</div>' : '')
       + '</div></article>'
-      + '<div class="vcard-ambient" aria-hidden="true"><img src="' + thumbBig(v) + '" alt="" loading="lazy"></div></div>';
+      + (age ? '' : '<div class="vcard-ambient" aria-hidden="true"><img src="' + thumbBig(v) + '" alt="" loading="lazy"></div>') + '</div>';
   }
 
   function renderGrid(append){
@@ -1030,10 +1204,40 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var hint = '';
     if(state.pl !== '__all__'){ var p = PL[state.pl]; hint = '재생목록: ' + esc(p ? p.title : state.pl) + (p && p.count ? ' (' + fmtNum(p.fetched || 0) + '/' + fmtNum(p.count) + ')' : ''); }
     else hint = '전체 재생목록 ' + fmtNum(PLAYLISTS.length) + '개';
-    $('resHint').textContent = hint;
+    $('resHint').textContent = hint + (state.fUnavail ? ' · 🚫 검열된 영상만' : '');
   }
 
   function refresh(){ computeFiltered(); renderGrid(false); }
+
+  /* ---------- 🚫 검열된 영상(삭제·비공개로 재생 불가) 모아보기 ---------- */
+  function renderBlocked(){
+    var list = unavailVideos();
+    var ages = ageVideos();
+    var cnt = $('tabBlockedCnt'); if(cnt) cnt.textContent = fmtNum(list.length);
+    var bc = $('blockedCount'); if(bc) bc.textContent = '총 ' + fmtNum(list.length) + '개';
+    var grid = $('blockedGrid'), empty = $('blockedEmpty'), meta = $('blockedMeta');
+    if(!grid) return;
+    var mu = META.unavailable || {};
+    var dist = {};
+    list.forEach(function(v){ (v.pl || []).forEach(function(pid){ dist[pid] = (dist[pid] || 0) + 1; }); });
+    var distArr = Object.keys(dist).map(function(k){ return [k, dist[k]]; }).sort(function(a, b){ return b[1] - a[1]; });
+    var mh = '';
+    if(mu.checkedTotal) mh += '<span class="bm-chip">🕵️ 썸네일 확인 ' + fmtNum(mu.checkedTotal) + '개 중 ' + fmtNum(list.length) + '개 불가</span>';
+    if(mu.scannedAt) mh += '<span class="bm-chip">🗓️ ' + esc(mu.scannedAt) + ' 기준</span>';
+    if(mu.deleted != null) mh += '<span class="bm-chip">🚫 삭제됨 <b>' + fmtNum(mu.deleted) + '</b></span>';
+    if(mu.private != null) mh += '<span class="bm-chip">🔒 비공개 <b>' + fmtNum(mu.private) + '</b></span>';
+    mh += '<span class="bm-chip">🔞 연령 제한 추정 <b>' + fmtNum(mu.ageRestrictedSuspected != null ? mu.ageRestrictedSuspected : ages.length) + '</b> · 이 목록에서 제외</span>';
+    distArr.forEach(function(pair){
+      mh += '<span class="bm-chip">📺 ' + esc(plTitle(pair[0])) + ' <b>' + fmtNum(pair[1]) + '</b></span>';
+    });
+    if(meta) meta.innerHTML = mh;
+    if(!list.length){
+      grid.innerHTML = ''; if(empty) empty.hidden = false;
+      return;
+    }
+    if(empty) empty.hidden = true;
+    grid.innerHTML = list.map(cardHtml).join('');
+  }
 
   /* ---------- 재생목록 셀렉트·칩 ---------- */
   function buildPlaylistSelectors(){
@@ -1084,7 +1288,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       '<div class="tile"><div class="lb">PLAYLISTS</div><b>' + fmtNum(PLAYLISTS.length) + '</b><span class="sub">내 것 ' + fmtNum(own) + ' · 저장 ' + fmtNum(saved) + '</span></div>'
       + '<div class="tile"><div class="lb">COLLECTED</div><b>' + fmtNum(collectedPl) + '</b><span class="sub">영상 목록까지 담은 재생목록</span></div>'
       + '<div class="tile"><div class="lb">VIDEOS</div><b>' + fmtNum(BASE_VIDEOS.length) + '</b><span class="sub">전체 영상 수 ' + fmtNum(META.countedVideos || 0) + ' 중</span></div>'
-      + '<div class="tile"><div class="lb">RUNTIME</div><b>' + fmtNum(Math.round(ts / 3600)) + '시간</b><span class="sub">평균 ' + fmtDur(avg) + '</span></div>';
+      + '<div class="tile"><div class="lb">RUNTIME</div><b>' + fmtNum(Math.round(ts / 3600)) + '시간</b><span class="sub">평균 ' + fmtDur(avg) + '</span></div>'
+      + '<div class="tile"><div class="lb">🚫 BLOCKED</div><b>' + fmtNum(unavailVideos().length) + '</b><span class="sub">삭제·비공개로 재생 불가 (연령 제한 추정 ' + fmtNum(ageVideos().length) + ')</span></div>';
     $('statNote').innerHTML = '<b>초벌 수집 범위</b> — ' + esc(META.note || '전체 재생목록 목록을 먼저 담았고, 공개 재생목록과 핵심 재생목록의 영상 목록을 수집했어요.');
 
     // 채널
@@ -1144,7 +1349,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       if(isDone(v.id)) dones.push(v);
     });
     function row(v, extra){
-      return '<div class="mrow" data-id="' + esc(v.id) + '"><img src="' + thumb(v) + '" alt="" loading="lazy"><div class="mtxt"><div class="mt">' + esc(v.title) + '</div><div class="mm">' + esc(v.ch || '') + (v.dur ? ' · ' + esc(v.dur) : '') + '</div>' + (extra ? '<div class="memo">' + esc(extra) + '</div>' : '') + '</div></div>';
+      var bad = isUnavail(v), age = isAge(v);
+      var im = bad ? '<span class="mrow-ph" aria-hidden="true">🚫</span>' : (age ? '<span class="mrow-ph" aria-hidden="true">🔞</span>' : '<img src="' + thumb(v) + '" alt="" loading="lazy">');
+      return '<div class="mrow' + (bad ? ' is-unavail' : '') + '" data-id="' + esc(v.id) + '">' + im + '<div class="mtxt"><div class="mt">' + esc(v.title) + '</div><div class="mm">' + (bad ? '🚫 ' + blockLabel(v) + ' · 재생 불가 · ' : '') + (age ? '🔞 성인 인증 필요 · ' : '') + esc(v.ch || '') + (v.dur ? ' · ' + esc(v.dur) : '') + '</div>' + (extra ? '<div class="memo">' + esc(extra) + '</div>' : '') + '</div></div>';
     }
     $('memoCount').innerHTML = '<b>' + fmtNum(memos.length) + '</b>개';
     $('doneCount').innerHTML = '<b>' + fmtNum(dones.length) + '</b>개';
@@ -1159,8 +1366,32 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     if(!v) return;
     hvStop(); ambStop();
     cur = v;
-    $('mThumb').src = thumbBig(v);
-    $('mDur').textContent = v.dur || '';
+    var blocked = isUnavail(v), age = isAge(v) || !!v._thumbFail;
+    var hero = $('mHero'), ph = $('mUnavailPh'), note = $('mUnavailNote'), th = $('mThumb');
+    th.removeAttribute('data-failed');
+    if(blocked){
+      th.removeAttribute('src'); th.style.display = 'none'; th.removeAttribute('data-fb');
+      hero.classList.add('is-unavail');
+      ph.hidden = false; ph.classList.remove('age');
+      ph.innerHTML = '<span class="ic">🚫</span><span>' + blockLabel(v) + ' · 재생 불가</span>';
+      note.hidden = false;
+      note.innerHTML = '🚫 이 영상은 ' + (v.blockReason === 'private' ? '비공개' : '삭제') + '돼 유튜브에서 재생할 수 없어요. 재생목록에 기록만 남아 있어 여기서는 정보와 메모만 볼 수 있어요.';
+    } else if(age){
+      th.style.display = 'none'; th.removeAttribute('src'); th.removeAttribute('data-fb');
+      hero.classList.add('is-unavail');
+      ph.hidden = false; ph.classList.add('age');
+      ph.innerHTML = '<span class="ic">🔞</span><span>성인 인증이 필요하거나 볼 수 없는 영상</span>';
+      note.hidden = false;
+      note.innerHTML = '🔞 성인 인증이 필요한 영상일 수 있어요. 유튜브 본사이트에서 성인 인증을 마친 계정으로 <b>유튜브에서 열기</b>를 누르면 볼 수 있어요.';
+    } else {
+      hero.classList.remove('is-unavail');
+      ph.hidden = true; note.hidden = true;
+      th.style.display = '';
+      th.setAttribute('data-vid', v.id);
+      th.setAttribute('data-fb', 'sddefault|maxresdefault|mqdefault');
+      th.src = thumbBig(v);
+    }
+    $('mDur').textContent = blocked ? '' : (v.dur || '');
     $('mTitle').textContent = v.title;
     var meta = [];
     if(v.ch) meta.push('<span class="ch">' + esc(v.ch) + '</span>');
@@ -1193,6 +1424,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     }
     // 태그
     $('mTags').innerHTML = (v.kw || []).map(function(k){ return '<button class="tagbtn" type="button" data-tag="' + esc(k) + '">#' + esc(k) + '</button>'; }).join('') || '<span style="font-size:12px;color:var(--muted)">키워드 없음</span>';
+    if(blocked) $('mChapSec').style.display = 'none';
     // 메모
     $('mMemo').value = getMemo(v.id);
     $('mMemoStatus').textContent = getMemo(v.id) ? '저장됨 ✓' : '';
@@ -1201,6 +1433,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     $('mDoneBtn').textContent = d ? '✅ 완료됨 (다시 누르면 해제)' : '⬜ 완료 체크';
     $('mDoneBtn').classList.toggle('green', d);
     $('mOpen').href = ytUrl(v);
+    $('mOpen').textContent = blocked ? '🚫 재생 불가' : (age ? '▶ 유튜브에서 열기 (성인 인증)' : '▶ 유튜브에서 열기');
+    $('mOpen').classList.toggle('is-disabled', blocked);
+    $('mOpen').setAttribute('aria-disabled', blocked ? 'true' : 'false');
     $('vModal').classList.add('open');
     document.body.style.overflow = 'hidden';
   }
@@ -1251,6 +1486,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
   function hvStart(card){
     if(!HV_CAN || !card || !hvEnabled || ambCard === card) return;
+    if(card.classList.contains('is-unavail') || card.classList.contains('is-agerisk')) return;
     hvStop();
     var vid = card.getAttribute('data-id');
     var th = card.querySelector('.vthumb');
@@ -1309,7 +1545,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   }
   function onPlayerError(source, vid, code){
     errStreak++;
-    var ids = pinIds();
+    var ids = playablePinIds();
     toast('이 영상은 여기서 재생할 수 없어요 (오류 ' + code + ')');
     if(errStreak > Math.max(ids.length, 1)){ // 고정 곡이 모두 실패하면 멈춤
       errStreak = 0;
@@ -1317,7 +1553,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       return;
     }
     if(ids.indexOf(vid) < 0 || ids.length <= 1) return; // 고정 목록 밖이거나 한 곡뿐이면 넘기지 않아요
-    var next = relayNextId(vid);
+    var next = nextRelayId(vid, false);
     if(!next || next === vid) return;
     if(source === 'bar') relayStart(next);
     else if(source === 'amb') ambGo(next, vid);
@@ -1332,18 +1568,67 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     relayAdvance(d.source, d.id);
   });
 
-  /* ---------- 📌 고정 목록 릴레이 계산 — 저장된 순서를 매번 새로 읽어서 '재생 중 순서 변경'도 바로 반영 ---------- */
-  function relayNextId(id){
-    var ids = pinIds();
+  /* ---------- 📌 고정 목록 릴레이 계산 — 저장된 순서를 매번 새로 읽어서 '재생 중 순서 변경'도 바로 반영
+     · 기본: 다음 곡으로 이어서 (끝나면 처음 곡으로 한 바퀴)
+     · ➡️ 한 바퀴만: 목록 끝까지 한 번 재생하고 정지
+     · 🔁 이 곡 반복: 곡이 끝나면 같은 곡만 반복
+     · 🔀 셔플: 한 바퀴 안에서 겹치지 않게 무작위 순서
+     · 🚫 재생 불가(avail:false) 영상은 고정 목록에 있어도 건너뜀 ---------- */
+  var RELAY_MODE_K = 'yt.relayMode.v1', RELAY_POS_K = 'yt.relayPos.v1', RELAY_FOLLOW_K = 'yt.relayFollow.v1';
+  var relayOpt = { once: false, repeatOne: false, shuffle: false };
+  function loadRelayOpt(){
+    try{
+      var o = JSON.parse(lsGet(RELAY_MODE_K, 'null')) || {};
+      relayOpt = { once: !!o.once, repeatOne: !!o.repeatOne, shuffle: !!o.shuffle };
+    }catch(e){ relayOpt = { once: false, repeatOne: false, shuffle: false }; }
+    if(relayOpt.once && relayOpt.repeatOne) relayOpt.repeatOne = false;
+  }
+  function saveRelayOpt(){ lsSet(RELAY_MODE_K, JSON.stringify(relayOpt)); }
+  function playablePinIds(){
+    var out = [];
+    for(var i = 0; i < pinned.length; i++){ if(!isUnavailId(pinned[i].id)) out.push(pinned[i].id); }
+    return out;
+  }
+  function relayEligible(id){ return playablePinIds().indexOf(id) >= 0; }
+  function relayLeftCount(id){
+    var ids = playablePinIds(), n = 0;
+    for(var i = 0; i < ids.length; i++){ if(ids[i] !== id && !rb.played[ids[i]]) n++; }
+    return n;
+  }
+  function nextRelayId(id, natural){
+    var ids = playablePinIds();
     if(!ids.length) return '';
+    if(ids.length === 1){
+      if(relayOpt.repeatOne) return id;
+      if(relayOpt.once) return '';       // 한 곡뿐이어도 '한 바퀴만'이면 끝나고 멈춤
+      return id;                          // 기본: 한 곡 반복 재생
+    }
+    if(relayOpt.repeatOne && natural) return id; // 곡이 끝났을 때만 같은 곡 반복 (⏭ 수동은 다음 곡)
+    if(relayOpt.shuffle){
+      var cand = ids.filter(function(x){ return x !== id && !rb.played[x]; });
+      if(!cand.length){
+        if(relayOpt.once) return '';              // 셔플 한 바퀴 다 돎 → 끝
+        rb.played = {}; rb.played[id] = 1;         // 새 바퀴 시작
+        cand = ids.filter(function(x){ return x !== id; });
+      }
+      if(!cand.length) return id;
+      return cand[Math.floor(Math.random() * cand.length)];
+    }
     var i = ids.indexOf(id);
-    if(i < 0) return ids[0];
-    if(ids.length === 1) return ids[0];
+    if(i < 0) return relayOpt.once ? (ids[0] || '') : ids[0];
+    if(relayOpt.once) return (i + 1 < ids.length) ? ids[i + 1] : '';
     return ids[(i + 1) % ids.length];
   }
-  function relayPrevId(id){
-    var ids = pinIds();
+  function prevRelayId(id){
+    var ids = playablePinIds();
     if(!ids.length) return '';
+    if(ids.length === 1) return ids[0];
+    if(relayOpt.shuffle){
+      var h = rb.hist || [];
+      for(var k = h.length - 2; k >= 0; k--){ if(h[k] !== id && ids.indexOf(h[k]) >= 0) return h[k]; }
+      var others = ids.filter(function(x){ return x !== id; });
+      return others[Math.floor(Math.random() * others.length)];
+    }
     var i = ids.indexOf(id);
     if(i <= 0) return ids[ids.length - 1];
     return ids[i - 1];
@@ -1359,27 +1644,225 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
   // 앰비언트(카드 위) 다음 곡으로 — 카드가 지금 화면에 있으면 앰비언트로 이어가고, 없으면 하단 릴레이 플레이어로 넘어가요
   function ambGo(next, from){
     var c = cardFor(next);
-    if(c){ ambStart(c); if(next !== from) revealCard(c); return; }
-    relayStart(next);
+    if(c){ ambStart(c, false); if(next !== from) revealCard(c); return; }
+    relayStart(next, false);
   }
   function relayAdvance(source, id){
-    var ids = pinIds();
+    var ids = playablePinIds();
     if(!ids.length) return;
-    if(ids.indexOf(id) < 0) return; // 고정하지 않은 곡이 끝나면 그냥 멈춰요
-    var next = relayNextId(id);
-    if(!next) return;
-    if(source === 'amb'){ ambGo(next, id); return; }
-    if(source === 'bar'){
-      if(next === id){ // 한 곡만 고정 → 처음부터 반복
-        try{ if(rb.player && rb.player.seekTo){ rb.player.seekTo(0, true); rb.player.playVideo(); return; } }catch(e){}
-        relayStart(next); return;
-      }
-      relayStart(next);
+    if(ids.indexOf(id) < 0) return; // 고정하지 않은 곡(또는 재생 불가)이 끝나면 그냥 멈춰요
+    var next = nextRelayId(id, true);
+    if(!next){
+      // ➡️ 한 바퀴만 — 목록 끝까지 다 돌아 마침
+      if(source === 'amb') ambStop(); else relayStop();
+      toast('➡️ 한 바퀴 다 돌았어요 — 릴레이를 마쳤어요');
+      return;
     }
+    if(next === id){
+      // 🔁 이 곡 반복 (또는 한 곡만 고정했을 때 기본 반복)
+      if(source === 'bar'){
+        if(rb.player && rb.player.seekTo && rb.player.playVideo){
+          try{ rb.player.seekTo(0, true); rb.player.playVideo(); return; }catch(e){}
+        }
+        relayStart(id, false);
+        return;
+      }
+      if(source === 'amb'){ ambGo(next, id); return; }
+      return;
+    }
+    if(source === 'amb'){ ambGo(next, id); return; }
+    if(source === 'bar'){ relayStart(next, false); }
   }
 
-  /* ---------- 하단 고정 릴레이 플레이어 ---------- */
-  var rb = { id: '', state: '', player: null }; // state: '' 없음 · 'loading' 준비 중 · 'playing' 재생 중 · 'paused' 일시정지
+  /* ---------- 하단 고정 릴레이 플레이어 · 리모콘(끌기·커서 따라다니기) + 반복/셔플 모드 ---------- */
+  var rb = { id: '', state: '', player: null, played: {}, hist: [], wasShown: false }; // state: '' 없음 · 'loading' 준비 중 · 'playing' 재생 중 · 'paused' 일시정지
+  var RB_OFF = 24, RB_LOCK = 18;
+  var rbDrag = { active: false, dx: 0, dy: 0, sx: 0, sy: 0, moved: false };
+  var rbFollowOn = false, rbMoveRaf = 0, rbMovePending = null;
+  function noteRelayCurrent(id){
+    if(!id || !relayEligible(id)) return;
+    rb.played[id] = 1;
+    if(rb.hist[rb.hist.length - 1] !== id) rb.hist.push(id);
+    if(rb.hist.length > 200) rb.hist = rb.hist.slice(-100);
+  }
+  function rbNextLabel(id, ids){
+    if(!ids.length) return '다음 곡 없음';
+    if(ids.length === 1){
+      if(relayOpt.repeatOne) return '🔁 이 곡 반복 — 한 곡 반복 재생';
+      if(relayOpt.once) return '➡️ 한 곡만 재생 — 끝나면 멈춰요';
+      return '한 곡 반복 재생';
+    }
+    if(relayOpt.repeatOne) return '🔁 이 곡 반복 — 이 곡만 계속 반복';
+    if(relayOpt.shuffle){
+      var left = relayLeftCount(id);
+      if(relayOpt.once) return left ? ('다음 곡 ▸ 🔀 셔플 · 한 바퀴 중 ' + left + '곡 남음') : '➡️ 마지막 곡 — 끝나면 멈춰요';
+      return '다음 곡 ▸ 🔀 셔플 · 안 들은 ' + left + '곡';
+    }
+    if(relayOpt.once){
+      var i = ids.indexOf(id), nxt = (i >= 0 && i + 1 < ids.length) ? ids[i + 1] : '';
+      return nxt ? ('다음 곡 ▸ ' + pinInfo(nxt).t + ' · ➡️ 한 바퀴만') : '➡️ 마지막 곡 — 끝나면 멈춰요';
+    }
+    var nx = nextRelayId(id, false);
+    return nx ? ('다음 곡 ▸ ' + pinInfo(nx).t) : '다음 곡 없음';
+  }
+  function paintRelayModes(){
+    document.querySelectorAll('.mode-chip[data-mode]').forEach(function(b){
+      var key = b.getAttribute('data-mode');
+      var on = !!relayOpt[key];
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on));
+    });
+    var note = $('pbModeNote');
+    if(note){
+      var parts = [];
+      if(relayOpt.once) parts.push('➡️ 한 바퀴만');
+      if(relayOpt.repeatOne) parts.push('🔁 이 곡 반복');
+      if(relayOpt.shuffle) parts.push('🔀 셔플');
+      note.textContent = parts.length ? (parts.join(' · ') + ' 모드') : '기본: 다음 곡으로 이어서';
+    }
+    var fb = $('rbFollow');
+    if(fb){
+      fb.hidden = !HV_CAN;
+      fb.classList.toggle('on', rbFollowOn && HV_CAN);
+      fb.setAttribute('aria-pressed', String(rbFollowOn && HV_CAN));
+      fb.title = rbFollowOn ? '마우스를 따라다니는 리모콘 (누르면 끔 — 놓아둔 자리에 머물러요)' : '마우스를 따라다니기 켜기';
+    }
+  }
+  function setRelayMode(mode){
+    if(mode === 'once'){
+      relayOpt.once = !relayOpt.once;
+      if(relayOpt.once) relayOpt.repeatOne = false;
+    } else if(mode === 'repeatOne'){
+      relayOpt.repeatOne = !relayOpt.repeatOne;
+      if(relayOpt.repeatOne) relayOpt.once = false;
+    } else if(mode === 'shuffle'){
+      relayOpt.shuffle = !relayOpt.shuffle;
+    } else return;
+    if(mode === 'once' || mode === 'shuffle'){
+      rb.played = {}; if(rb.id) rb.played[rb.id] = 1;
+      rb.hist = rb.id ? [rb.id] : [];
+    }
+    saveRelayOpt(); paintRelayModes(); paintRelay();
+    if(mode === 'once') toast(relayOpt.once ? '➡️ 한 바퀴만 — 목록 끝까지 한 번 돌고 멈춰요' : '➡️ 한 바퀴만 해제 — 끝나면 처음으로 이어져요');
+    else if(mode === 'repeatOne') toast(relayOpt.repeatOne ? '🔁 이 곡 반복 — 지금 곡만 계속 반복해요' : '🔁 이 곡 반복 해제');
+    else if(mode === 'shuffle') toast(relayOpt.shuffle ? '🔀 셔플 켜짐 — 무작위 순서로 한 곡씩 불러요' : '🔀 셔플 꺼짐 — 고정 목록 순서대로 이어져요');
+  }
+  function rbDock(){
+    var bar = $('relayBar'); if(!bar) return;
+    bar.style.left = ''; bar.style.top = ''; bar.style.bottom = ''; bar.style.right = ''; bar.style.transform = '';
+    bar.classList.remove('is-floating');
+  }
+  function rbPlace(x, y, save){
+    var bar = $('relayBar'); if(!bar || bar.hidden) return null;
+    var r = bar.getBoundingClientRect();
+    var maxX = Math.max(0, window.innerWidth - r.width), maxY = Math.max(0, window.innerHeight - r.height);
+    x = Math.max(0, Math.min(maxX, x)); y = Math.max(0, Math.min(maxY, y));
+    bar.style.left = x + 'px'; bar.style.top = y + 'px'; bar.style.bottom = 'auto'; bar.style.right = 'auto'; bar.style.transform = 'none';
+    bar.classList.add('is-floating');
+    if(save) lsSet(RELAY_POS_K, JSON.stringify({ x: Math.round(x), y: Math.round(y) }));
+    return { x: x, y: y };
+  }
+  function rbOnShow(){
+    if(rbFollowOn && HV_CAN){ rbDock(); return; }
+    try{
+      var p = JSON.parse(lsGet(RELAY_POS_K, 'null'));
+      if(p && isFinite(p.x) && isFinite(p.y)){ rbPlace(p.x, p.y, false); return; }
+    }catch(e){}
+    rbDock();
+  }
+  function rbResetPos(silent){
+    rbDock();
+    lsDel(RELAY_POS_K);
+    rbFollowOn = false; lsSet(RELAY_FOLLOW_K, '0');
+    paintRelayModes();
+    if(!silent) toast('↺ 리모콘을 하단 가운데로 되뒼렸어요');
+  }
+  function rbSavePos(){
+    var bar = $('relayBar'); if(!bar || bar.hidden) return;
+    if(!bar.classList.contains('is-floating')) return;
+    var r = bar.getBoundingClientRect();
+    lsSet(RELAY_POS_K, JSON.stringify({ x: Math.round(r.left), y: Math.round(r.top) }));
+  }
+  function toggleFollow(){
+    if(!HV_CAN) return;
+    rbFollowOn = !rbFollowOn;
+    lsSet(RELAY_FOLLOW_K, rbFollowOn ? '1' : '0');
+    if(!rbFollowOn) rbSavePos();
+    paintRelayModes();
+    toast(rbFollowOn ? '🧲 따라다니기 켜짐 — 리모콘이 마우스를 따라다녀요' : '🧲 따라다니기 꺼짐 — 지금 자리에 머물러요 (⠿ 끌어서 옮기기)');
+  }
+  function rbPointerMove(e){
+    if(!rbFollowOn || !HV_CAN || !rb.id) return;
+    if(e.pointerType === 'touch') return;
+    if(rbDrag.active) return;
+    var bar = $('relayBar'); if(!bar || bar.hidden) return;
+    rbMovePending = { x: e.clientX, y: e.clientY };
+    if(rbMoveRaf) return;
+    rbMoveRaf = requestAnimationFrame(function(){
+      rbMoveRaf = 0;
+      var p = rbMovePending; rbMovePending = null;
+      if(!p || !rbFollowOn || rbDrag.active || !rb.id) return;
+      var b = $('relayBar'); if(!b || b.hidden) return;
+      var r = b.getBoundingClientRect();
+      var inside = p.x >= r.left - RB_LOCK && p.x <= r.right + RB_LOCK && p.y >= r.top - RB_LOCK && p.y <= r.bottom + RB_LOCK;
+      if(inside) return; // 버튼을 누르려고 가까이 오면 그 자리에 멈춰요
+      rbPlace(p.x + RB_OFF, p.y + RB_OFF, false);
+    });
+  }
+  function bindRelayRemote(){
+    var grip = $('rbGrip'), bar = $('relayBar');
+    if(!grip || !bar) return;
+    grip.addEventListener('pointerdown', function(e){
+      if(e.button !== undefined && e.button !== 0) return;
+      var r = bar.getBoundingClientRect();
+      rbDrag.active = true; rbDrag.moved = false;
+      rbDrag.dx = e.clientX - r.left; rbDrag.dy = e.clientY - r.top;
+      rbDrag.sx = e.clientX; rbDrag.sy = e.clientY;
+      bar.classList.add('is-dragging');
+      try{ grip.setPointerCapture(e.pointerId); }catch(err){}
+      e.preventDefault();
+    });
+    grip.addEventListener('pointermove', function(e){
+      if(!rbDrag.active) return;
+      if(!rbDrag.moved && Math.abs(e.clientX - rbDrag.sx) + Math.abs(e.clientY - rbDrag.sy) < 4) return;
+      rbDrag.moved = true;
+      rbPlace(e.clientX - rbDrag.dx, e.clientY - rbDrag.dy, false);
+    });
+    function endDrag(){
+      if(!rbDrag.active) return;
+      rbDrag.active = false;
+      bar.classList.remove('is-dragging');
+      if(rbDrag.moved){
+        rbFollowOn = false; lsSet(RELAY_FOLLOW_K, '0');
+        rbSavePos(); paintRelayModes();
+        toast('🎛️ 리모콘 자리를 옮겼어요 · 두 번 누르면 하단 가운데로');
+      }
+    }
+    grip.addEventListener('pointerup', endDrag);
+    grip.addEventListener('pointercancel', endDrag);
+    grip.addEventListener('dblclick', function(){ rbResetPos(false); });
+    var fb = $('rbFollow'); if(fb) fb.addEventListener('click', toggleFollow);
+    var rs = $('rbReset'); if(rs) rs.addEventListener('click', function(){ rbResetPos(false); });
+    document.addEventListener('pointermove', rbPointerMove);
+    window.addEventListener('resize', function(){
+      if(!bar.hidden && bar.classList.contains('is-floating')){
+        var r = bar.getBoundingClientRect();
+        rbPlace(r.left, r.top, false);
+      }
+    });
+  }
+  function bindModeChips(){
+    ['pbModes', 'rbModes'].forEach(function(id){
+      var el = $(id); if(!el) return;
+      el.addEventListener('click', function(e){
+        var b = e.target.closest ? e.target.closest('.mode-chip[data-mode]') : null;
+        if(b) setRelayMode(b.getAttribute('data-mode'));
+      });
+    });
+  }
+  function rbLoadUI(){
+    var f = lsGet(RELAY_FOLLOW_K, '');
+    rbFollowOn = HV_CAN ? !(f === '0') : false;
+  }
   function paintRelay(){
     var bar = $('relayBar');
     if(!bar) return;
@@ -1387,24 +1870,28 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       bar.hidden = true;
       bar.removeAttribute('data-id');
       document.body.classList.remove('has-relay');
+      bar.classList.remove('is-following');
+      rb.wasShown = false;
     } else {
       bar.hidden = false;
       bar.setAttribute('data-id', rb.id);
       document.body.classList.add('has-relay');
-      var ids = pinIds();
+      var ids = playablePinIds();
       var i = ids.indexOf(rb.id);
       var inf = pinInfo(rb.id);
       $('rbPos').textContent = ids.length ? ((i < 0 ? '–' : String(i + 1)) + ' / ' + ids.length) : '고정 목록에 없음';
       $('rbTitle').textContent = inf.t;
-      var nx = ids.length > 1 ? relayNextId(rb.id) : '';
-      $('rbNext').textContent = nx ? ('다음 곡 ▸ ' + pinInfo(nx).t) : (ids.length === 1 ? '한 곡 반복 재생' : '다음 곡 없음');
+      $('rbNext').textContent = rbNextLabel(rb.id, ids);
       $('rbPlay').textContent = rb.state === 'paused' ? '▶' : '⏸';
       $('rbPlay').title = rb.state === 'paused' ? '재생' : '일시정지';
       $('rbNow').textContent = rb.state === 'playing' ? '릴레이 재생 중' : (rb.state === 'paused' ? '릴레이 일시정지' : '릴레이 준비 중…');
+      bar.classList.toggle('is-following', rbFollowOn && HV_CAN);
+      if(!rb.wasShown){ rb.wasShown = true; rbOnShow(); }
     }
     var cur = rb.id || ambId || '';
     var rows = document.querySelectorAll('#pbList .pb-row');
-    for(var k = 0; k < rows.length; k++){ rows[k].classList.toggle('is-cur', rows[k].getAttribute('data-id') === cur); }
+    for(var k = 0; k < rows.length; k++){ rows[k].classList.toggle('is-cur', !rows[k].getAttribute('data-unavail') && rows[k].getAttribute('data-id') === cur); }
+    paintRelayModes();
   }
   function rbFallback(host, id){
     // IFrame API를 못 불러온 환경에서는 일반 임베드로라도 재생 (이 경우 종료 자동 감지는 안 돼요)
@@ -1444,13 +1931,18 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       }catch(e){ rbFallback(host, id); }
     });
   }
-  function relayStart(id){
-    var ids = pinIds();
-    if(!ids.length){ toast('📌 고정한 영상이 없어요 — 카드 빈칸을 눌러 먼저 고정해 주세요'); return; }
+  function relayStart(id, fresh){
+    var ids = playablePinIds();
+    if(!ids.length){
+      toast(pinned.length ? '🚫 고정한 영상이 모두 재생 불가라서 재생할 곡이 없어요' : '📌 고정한 영상이 없어요 — 카드 빈칸을 눌러 먼저 고정해 주세요');
+      return;
+    }
     if(!id || ids.indexOf(id) < 0) id = ids[0];
     if(ambCard) ambStop();
     hvStop();
+    if(fresh || !rb.id){ rb.played = {}; rb.hist = []; rb.wasShown = false; }
     rb.id = id; rb.state = 'loading';
+    noteRelayCurrent(id);
     document.body.classList.add('has-relay');
     paintRelay(); renderPinbar();
     buildRbPlayer(id);
@@ -1460,13 +1952,23 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var wrap = $('rbVideo');
     if(wrap) wrap.innerHTML = '';
     rb.id = ''; rb.state = '';
+    rbDock();
     paintRelay(); renderPinbar();
   }
   function relayGo(delta){
-    var ids = pinIds();
+    var ids = playablePinIds();
     if(!ids.length || !rb.id) return;
-    var nx = delta > 0 ? relayNextId(rb.id) : relayPrevId(rb.id);
-    if(nx) relayStart(nx);
+    var nx = '';
+    if(delta > 0){
+      nx = nextRelayId(rb.id, false);
+      if(!nx){ // 한 바퀴만에서 마지막 곡일 때 수동 ⏭ → 처음부터 새 바퀴
+        nx = ids[0] || '';
+        if(relayOpt.shuffle){ rb.played = {}; rb.hist = []; }
+      }
+    } else {
+      nx = prevRelayId(rb.id);
+    }
+    if(nx) relayStart(nx, false);
   }
 
   /* ---------- 썸네일 클릭 — 앰비언트(Ambient) 재생 ---------- */
@@ -1499,12 +2001,15 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     host.appendChild(f);
     ambFrame = f; ambHost = null;
   }
-  function ambStart(card){
+  function ambStart(card, fresh){
     if(!card) return;
+    if(card.classList.contains('is-unavail') || card.classList.contains('is-agerisk')) return;
     var th = card.querySelector('.vthumb');
     var vid = card.getAttribute('data-id');
     if(!th || !vid) return;
     ambStop(); hvStop(); relayStop();
+    if(fresh !== false){ rb.played = {}; rb.hist = []; }
+    noteRelayCurrent(vid);
     ambCard = card; ambThumb = th; ambId = vid;
     var host = document.createElement('div');
     host.className = 'amb-host';
@@ -1578,7 +2083,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
       + c.playlists.map(function(p){ return '<option value="' + esc(p.id) + '">' + esc(p.title || p.id) + ' (추가)</option>'; }).join('');
     sel.innerHTML = h;
   }
-  function refreshAll(){ rebuildIndex(); buildPlaylistSelectors(); renderHero(); computeFiltered(); renderGrid(false); renderPinbar(); paintRelay(); renderStats(); renderMine(); renderCustomLists(); renderCollectNote(); }
+  function refreshAll(){ rebuildIndex(); buildPlaylistSelectors(); renderHero(); computeFiltered(); renderGrid(false); renderPinbar(); paintRelay(); renderStats(); renderMine(); renderCustomLists(); renderCollectNote(); renderBlocked(); }
 
   function renderCollectNote(){
     var missing = PLAYLISTS.filter(function(p){ return !p.custom && p.kind === 'own' && !(p.fetched > 0); }).length;
@@ -1602,6 +2107,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         if(tb.getAttribute('data-tab') === 'stats') renderStats();
         if(tb.getAttribute('data-tab') === 'mine') renderMine();
         if(tb.getAttribute('data-tab') === 'add') renderCustomLists();
+        if(tb.getAttribute('data-tab') === 'blocked') renderBlocked();
         window.scrollTo({ top: 0, behavior: 'smooth' });
       });
     });
@@ -1622,18 +2128,19 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         state.limit = 60; refresh();
       });
     }
-    toggleChip('fDone', 'fDone'); toggleChip('fNotDone', 'fNotDone'); toggleChip('fMemo', 'fMemo');
+    toggleChip('fDone', 'fDone'); toggleChip('fNotDone', 'fNotDone'); toggleChip('fMemo', 'fMemo'); toggleChip('fUnavail', 'fUnavail');
     // ▶️ 호버 재생 켜기/끄기
     $('fHover').addEventListener('click', function(){ hvSetEnabled(!hvEnabled); });
     $('moreWrap').addEventListener('click', function(e){ if(e.target && e.target.id === 'moreBtn') renderGrid(true); });
     // 📌 고정 목록 — ▶ 릴레이 재생 / 전체 해제 / 행 클릭(그 곡부터 재생) / ▲▼ 순서 변경 / ✕ 해제 / 끌어서 순서 변경
     $('pbPlay').addEventListener('click', function(){
-      var ids = pinIds(); if(!ids.length) return;
+      var ids = playablePinIds();
+      if(!ids.length){ toast(pinned.length ? '🚫 고정한 영상이 모두 재생 불가라서 재생할 곡이 없어요' : '📌 고정한 영상이 없어요'); return; }
       if(rb.id && ids.indexOf(rb.id) >= 0 && rb.player){
         try{ if(rb.state === 'playing') rb.player.pauseVideo(); else rb.player.playVideo(); }catch(e){}
         return;
       }
-      relayStart(ids[0]);
+      relayStart(ids[0], true);
     });
     $('pbClear').addEventListener('click', function(){
       if(!pinned.length) return;
@@ -1653,7 +2160,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         else if(act === 'remove') pinUnpin(id);
         return;
       }
-      relayStart(id); // 행을 누르면 그 곡부터 릴레이 재생
+      if(row.getAttribute('data-unavail') === '1'){ toast('🚫 삭제·비공개로 재생 불가한 영상이에요 — 재생은 건너뗄게요'); return; }
+      relayStart(id, true); // 행을 누르면 그 곡부터 릴레이 재생
     });
     // 고정 목록 끌어서 순서 바꾸기 (데스크톱)
     var pbDragId = '', pbDrop = null;
@@ -1703,45 +2211,68 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     });
     $('rbClose').addEventListener('click', function(){ relayStop(); toast('릴레이 재생을 멈췄어요'); });
     // 카드 클릭 — 📌 고정 배지 / ✕ 닫기 / 썸네일(앰비언트 재생) / 제목·배지(상세 모달) / 빈칸(📌 고정 토글)
-    $('grid').addEventListener('click', function(e){
+    //  🚫 검열된 영상: 재생 시도 없이 안내만 · 🔞 연령 제한: 유튜브에서 열기 링크/안내 모달
+    function gridClick(e){
+      var al = e.target.closest ? e.target.closest('.vage-link') : null;
+      if(al){ e.stopPropagation(); return; }
       var pin = e.target.closest ? e.target.closest('.vpin') : null;
       if(pin){ e.stopPropagation(); var pc = pin.closest('.vcard'); if(pc) pinToggle(pc.getAttribute('data-id')); return; }
       var xb = e.target.closest ? e.target.closest('.vamb-close') : null;
       if(xb){ e.stopPropagation(); ambStop(); return; }
-      var th = e.target.closest ? e.target.closest('.vthumb') : null;
-      if(th){ e.stopPropagation(); var tc = th.closest('.vcard'); if(tc){ if(ambCard === tc) ambStop(); else ambStart(tc); } return; }
       var c = e.target.closest ? e.target.closest('.vcard') : null;
       if(!c) return;
+      var id = c.getAttribute('data-id');
+      if(c.classList.contains('is-unavail')){
+        var thb = e.target.closest ? e.target.closest('.vthumb') : null;
+        if(thb){ e.stopPropagation(); toast('🚫 삭제·비공개로 재생할 수 없는 영상이에요 — 재생을 시도하지 않았어요'); return; }
+        var vbb = e.target.closest ? e.target.closest('.vbody') : null;
+        if(vbb && pointOnText(vbb, e.clientX, e.clientY)) openVideo(id);
+        else toast('🚫 재생 불가 영상은 고정 목록에 넣을 수 없어요');
+        return;
+      }
+      if(c.classList.contains('is-agerisk')){
+        openVideo(id); // 성인 인증 안내 모달 (재생 시도 안 함)
+        return;
+      }
+      var th = e.target.closest ? e.target.closest('.vthumb') : null;
+      if(th){ e.stopPropagation(); var tc = th.closest('.vcard'); if(tc){ if(ambCard === tc) ambStop(); else ambStart(tc, true); } return; }
       var vb = e.target.closest ? e.target.closest('.vbody') : null;
-      if(vb && pointOnText(vb, e.clientX, e.clientY)) openVideo(c.getAttribute('data-id'));
-      else pinToggle(c.getAttribute('data-id'));
-    });
-    $('grid').addEventListener('keydown', function(e){ if(e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('vcard')) openVideo(e.target.getAttribute('data-id')); });
-    // 썸네일 호버 미리보기 (데스크톱 호버 기기에서만)
-    $('grid').addEventListener('mouseover', function(e){
+      if(vb && pointOnText(vb, e.clientX, e.clientY)) openVideo(id);
+      else pinToggle(id);
+    }
+    function gridKey(e){ if(e.key === 'Enter' && e.target && e.target.classList && e.target.classList.contains('vcard')) openVideo(e.target.getAttribute('data-id')); }
+    function gridOver(e){
       if(!HV_CAN) return;
       var th = e.target.closest ? e.target.closest('.vthumb') : null;
       if(!th || (e.relatedTarget && th.contains(e.relatedTarget))) return;
       hvStart(th.closest('.vcard'));
-    });
-    $('grid').addEventListener('mouseout', function(e){
+    }
+    function gridOut(e){
       var th = e.target.closest ? e.target.closest('.vthumb') : null;
       if(!th) return;
       if(e.relatedTarget && th.contains(e.relatedTarget)) return;
       hvStop();
+    }
+    [$('grid'), $('blockedGrid')].forEach(function(g){
+      if(!g) return;
+      g.addEventListener('click', gridClick);
+      g.addEventListener('keydown', gridKey);
+      g.addEventListener('mouseover', gridOver);
+      g.addEventListener('mouseout', gridOut);
     });
     // iframe 위에 있다가 썸네일 밖으로 빠져나온 경우도 정리 (iframe 내부 이벤트는 부모로 올라오지 않음)
     document.addEventListener('mouseover', function(e){
       if(!hvThumb && !hvTimer) return;
       var th = e.target && e.target.closest ? e.target.closest('.vthumb') : null;
       if(th === hvThumb) return;
-      if(th && th.closest && th.closest('#grid')) return;
+      if(th && th.closest && th.closest('#grid, #blockedGrid')) return;
       hvStop();
     });
     // 내 메모·완료 리스트 클릭
     ['memoList', 'doneList'].forEach(function(id){ $(id).addEventListener('click', function(e){ var r = e.target.closest ? e.target.closest('.mrow') : null; if(r) openVideo(r.getAttribute('data-id')); }); });
     // 모달
     $('mClose').addEventListener('click', closeModal);
+    $('mOpen').addEventListener('click', function(e){ if(cur && isUnavail(cur)){ e.preventDefault(); toast('🚫 삭제·비공개로 재생할 수 없는 영상이에요 — 유튜브에서도 열리지 않아요'); } });
     $('vModal').addEventListener('click', function(e){ if(e.target === $('vModal')) closeModal(); });
     document.addEventListener('keydown', function(e){
       if(e.key !== 'Escape') return;
@@ -1800,6 +2331,9 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     $('expBtn').addEventListener('click', function(){ if(window.ytExportJson) window.ytExportJson(); });
     $('impBtn').addEventListener('click', function(){ $('impFile').click(); });
     $('impFile').addEventListener('change', function(e){ var f = e.target.files && e.target.files[0]; if(f && window.ytImportJson) window.ytImportJson(f); e.target.value = ''; });
+    // 🎛️ 릴레이 모드 칩 · 리모콘(끌기·따라다니기·자리 되돌리기)
+    bindModeChips();
+    bindRelayRemote();
   }
 
   /* ---------- JSON 백업 (동기화 위젯 버튼에서도 호출) ---------- */
@@ -1849,6 +2383,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     booted = true;
     loadPref(); loadCustom(); loadPinned();
     hvLoadPref(); hvApplyBtn();
+    loadRelayOpt(); rbLoadUI();
     if(pref.sort) state.sort = pref.sort; if(pref.pl) state.pl = pref.pl;
     $('sortSel').value = state.sort;
     buildPlaylistSelectors();
@@ -1856,7 +2391,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     bind();
     computeFiltered(); renderGrid(false);
     renderPinbar(); paintRelay();
-    renderStats(); renderMine(); renderCustomLists(); renderCollectNote();
+    renderStats(); renderMine(); renderCustomLists(); renderCollectNote(); renderBlocked();
   }
   /* 운영자 모드로 바뀌면 새로고침 없이 바로 렌더 (hwaniowner 이벤트 · html.hwani-owner 변화 감지) */
   window.addEventListener('hwaniowner', init);

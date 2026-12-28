@@ -1,0 +1,117 @@
+{
+ "meta": {
+  "count": 7,
+  "deleted": 6,
+  "private": 1,
+  "ageRestrictedSuspected": 0,
+  "checkedTotal": 9849,
+  "scannedAt": "2026-12-28 21:25 KST",
+  "checkedAt": "2026-12-28 21:35 KST",
+  "criteria": "i.ytimg.com mqdefault.jpg HTTP 404/410(120x90 회색 기본 이미지) → oembed 404(삭제)·403(비공개) · watch 페이지 ERROR/비공개 확인. 썸네일 실패 + oembed 200/401 은 연령 제한 추정(검열 목록에서 제외)",
+  "crossCheck": "7건 모두 oembed·watch 페이지 확인 — 삭제 6(oembed 404 · 동영상을 재생할 수 없음) · 비공개 1(oembed 403 · 비공개 동영상) · 연령 제한 추정 0",
+  "ageRestrictedNote": "실제 연령 제한 영상 3건(otfd2UTrP_Q · rIqCiJKWx9I · Qxx14RCxblg)은 mqdefault·hqdefault·sddefault·maxresdefault 모두 200 정상 썸네일 + oembed 200, watch 페이지만 LOGIN_REQUIRED/성인 인증하려면 로그인하세요. 이 데이터의 썸네일 실패 7건은 전부 삭제·비공개로 확인돼 연령 제한 추정 0건.",
+  "note": "320x180 저용량 썸네일(2,000B 미만 8건)은 실제 단색 썸네일(oembed 200)이라 정상으로 분류했어요."
+ },
+ "criteria": "i.ytimg.com mqdefault.jpg HTTP 404/410(120x90 회색 기본 이미지) → oembed 404(삭제)·403(비공개) · watch 페이지 ERROR/비공개 확인. 썸네일 실패 + oembed 200/401 은 연령 제한 추정(검열 목록에서 제외)",
+ "videos": [
+  {
+   "id": "KGSvIYeUKo8",
+   "title": "MC재명 - 버스안에서 (복원)",
+   "ch": "국정원레코드팬계정",
+   "playlists": [
+    "李在明 이재명 MAD"
+   ],
+   "kind": "deleted",
+   "reason": "삭제됨",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 404,
+   "playability": "ERROR / 동영상을 재생할 수 없음"
+  },
+  {
+   "id": "4PzyUKHB9w0",
+   "title": "[M/V] MC무현 - 비호감송 (feat. MC재명, MC발년) (복원)",
+   "ch": "국정원레코드팬계정",
+   "playlists": [
+    "李在明 이재명 MAD"
+   ],
+   "kind": "deleted",
+   "reason": "삭제됨",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 404,
+   "playability": "ERROR / 동영상을 재생할 수 없음"
+  },
+  {
+   "id": "TnE3uuhbXSc",
+   "title": "MC재명 - 꿈빛 파티시엘 (복원)",
+   "ch": "국정원레코드팬계정",
+   "playlists": [
+    "李在明 이재명 MAD"
+   ],
+   "kind": "deleted",
+   "reason": "삭제됨",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 404,
+   "playability": "ERROR / 동영상을 재생할 수 없음"
+  },
+  {
+   "id": "jyvGq5icUoY",
+   "title": "MC재명ㅣBling Bang Bang Born / 찢슐 2기 OP (복원)",
+   "ch": "국정원레코드팬계정",
+   "playlists": [
+    "李在明 이재명 MAD"
+   ],
+   "kind": "deleted",
+   "reason": "삭제됨",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 404,
+   "playability": "ERROR / 동영상을 재생할 수 없음"
+  },
+  {
+   "id": "OceINIawBso",
+   "title": "[MV] MC재명 - 풍문으로 들었소 (복원)",
+   "ch": "국정원레코드팬계정",
+   "playlists": [
+    "李在明 이재명 MAD"
+   ],
+   "kind": "deleted",
+   "reason": "삭제됨",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 404,
+   "playability": "ERROR / 동영상을 재생할 수 없음"
+  },
+  {
+   "id": "tDnUESD2uLY",
+   "title": "【비서의 아이】 MC발년 & MC재명 - 아이돌 (복원)",
+   "ch": "국정원레코드팬계정",
+   "playlists": [
+    "李在明 이재명 MAD"
+   ],
+   "kind": "deleted",
+   "reason": "삭제됨",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 404,
+   "playability": "ERROR / 동영상을 재생할 수 없음"
+  },
+  {
+   "id": "uHCZRn3BFhQ",
+   "title": "피카트릭스 2차시 - 실전편",
+   "ch": "선타로sun_tarotist",
+   "playlists": [
+    "타로"
+   ],
+   "kind": "private",
+   "reason": "비공개",
+   "thumbStatus": 404,
+   "thumbBytes": 1097,
+   "oembed": 403,
+   "playability": "LOGIN_REQUIRED / 비공개 동영상"
+  }
+ ],
+ "ageRestrictedSuspected": []
+}
