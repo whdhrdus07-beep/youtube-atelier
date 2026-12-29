@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>📺 유튜브 아틀리에 · 재생목록 수집함</title>
-<meta name="description" content="유튜브 재생목록을 쏙쏙 뽑아 모은 김경환 님의 유튜브 아틀리에. 282개 재생목록의 영상 목록을 검색하고, 키워드와 타임라인으로 정리하고, 내 메모와 완료 체크를 남기는 재생목록 수집함.">
+<meta name="description" content="유튜브 재생목록을 쏙쏙 뽑아 모은 김경환 님의 유튜브 아틀리에. 재생목록의 영상 목록을 검색하고, 키워드와 타임라인으로 정리하고, 내 메모와 완료 체크를 남기는 재생목록 수집함.">
 <meta name="theme-color" content="#0f0f12">
 <meta property="og:title" content="📺 유튜브 아틀리에 · 재생목록 수집함">
-<meta property="og:description" content="282개 재생목록에서 쏙쏙 뽑은 영상과 키워드, 내 메모와 완료 체크까지 한 곳에서.">
+<meta property="og:description" content="재생목록에서 쏙쏙 뽑은 영상과 키워드, 내 메모와 완료 체크까지 한 곳에서.">
 <meta property="og:type" content="website">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23ff2b2b'/%3E%3Crect x='10' y='17' width='44' height='30' rx='7' fill='none' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M28 25l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
@@ -680,7 +680,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     <div class="owner-lock-card">
       <div class="ol-ic" aria-hidden="true">🔒</div>
       <h2 class="ol-title">🔒 운영자 전용 아카이브입니다</h2>
-      <p class="ol-lead">운영자 모드(<code>?owner=1</code> 또는 동기화 PIN 인증)를 켜면 바로 열립니다.</p>
+      <p class="ol-lead">운영자 모드(<code>?owner=1</code>)로는 공개 목록만 열리고, <b>🔄 동기화 → 🔐 운영자 PIN 인증</b>까지 하면 비공개 재생목록까지 열립니다.</p>
       <div class="ol-steps">
         <span>① 주소 뒤에 <code>?owner=1</code> 을 붙여 열기</span>
         <span>② 오른쪽 아래 <b>🔄 동기화</b> → 🔐 운영자 PIN 인증</span>
@@ -697,14 +697,15 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
         <div class="t2">재생목록을 쏙쏙 뽑아 모은 · 나만의 유튜브 수집함</div>
       </div>
     </div>
-    <div class="top-note">내 계정 <b>whdhrdus07@gmail.com</b><br>초벌 데이터 · 2026-12-19</div>
+    <div class="top-note">내 계정 <b>비공개</b><br>공개 데이터 · 2026-12-29</div>
   </header>
 
   <section class="hero" aria-label="요약">
     <div class="hero-eyebrow">YOUTUBE ATELIER · PLAYLIST LIBRARY</div>
-    <h1>재생목록 282개의 영상을 한 곳에서</h1>
-    <p id="heroDesc">유튜브 재생목록 전체 목록을 먼저 담고, 공개 재생목록과 핵심 재생목록의 영상 목록을 쏙쏙 뽑았어요. 검색 · 키워드 · 타임라인 · 내 메모로 정리해 보세요.</p>
+    <h1 id="heroTitle">재생목록을 한 곳에서</h1>
+    <p id="heroDesc">유튜브 재생목록 목록과 공개 재생목록의 영상 목록을 쏙쏙 뽑았어요. 🔒 비공개 재생목록은 서버 PIN 인증 후에 불러와요. 검색 · 키워드 · 타임라인 · 내 메모로 정리해 보세요.</p>
     <div class="hero-stats" id="heroStats"></div>
+    <div class="notice" id="privNote" hidden></div>
   </section>
 
   <div class="tabs" role="tablist" aria-label="아틀리에 탭">
@@ -887,7 +888,7 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
 
   <footer class="foot">
     <div>내 메모와 완료 체크는 이 브라우저(localStorage)에만 저장돼요. 🔄 동기화로 다른 기기와 이어 쓰거나 JSON으로 백업할 수 있어요.</div>
-    <div class="stamp">YOUTUBE ATELIER · v1.10 · 2026-12-28 🖼️ 영상만 따로 크기 조절 · 👎 별로 표시 3모드 · 🪟 미니 팝업 창 · 접힌 리모콘 컴팩트 폭 · 재생목록 282 · 수집 영상 9,849</div>
+    <div class="stamp">YOUTUBE ATELIER · v1.10 · 2026-12-28 🖼️ 영상만 따로 크기 조절 · 👎 별로 표시 3모드 · 🪟 미니 팝업 창 · 접힌 리모콘 컴팩트 폭 · <span id="stampNums">재생목록 · 수집 영상</span></div>
     <nav class="fnav" aria-label="패밀리 사이트">
       <span>FAMILY</span>
       <a href="https://whdhrdus07-beep.github.io/free-hub/">무료 정보 허브</a>
@@ -1194,6 +1195,73 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     VIDEOS.forEach(function(v){ VBYID[v.id] = v; });
   }
   rebuildIndex();
+
+  /* ---------- 🔒 서버 PIN 인증 비공개 재생목록 (atelier-sync private_data) ----------
+     공개 data/playlists.js 에는 비공개 재생목록이 없어요. 운영자 모드(?owner=1)만으로는 공개 목록만 보이고,
+     서버 PIN 검증(private_data key=youtube_private)을 통과했을 때만 비공개 재생목록·영상을 받아 합쳐요. */
+  var PRIV_EXEC = "https://script.google.com/macros/s/AKfycbycBeEfuSastU5Vj52OqKh-ULce6eHFr_Aq9lsMn8lDj_z2cUk8NkFyg3CGiO5yFIjjcg/exec";
+  var PRIV_KEY = "youtube_private";
+  var PRIV = { state: "idle", err: "", triedPin: null, promise: null, ok: false, addedPl: 0, addedVid: 0 };
+  function privSyncPin(){ try{ return String(localStorage.getItem("atelier.syncPin") || "").trim(); }catch(e){ return ""; } }
+  function applyPrivatePlaylists(d){
+    if(!d || typeof d !== "object") return;
+    var pls = d.playlists || [], vids = d.videos || [];
+    var beforePl = PLAYLISTS.length, beforeVid = BASE_VIDEOS.length;
+    pls.forEach(function(p){
+      if(PL[p.id]) return;
+      p._i = PLAYLISTS.length; PLAYLISTS.push(p); PL[p.id] = p;
+    });
+    var pidSet = {}; pls.forEach(function(p){ pidSet[p.id] = 1; });
+    vids.forEach(function(pv){
+      var cur = VBYID[pv.id];
+      if(cur){
+        (pv.pl || []).forEach(function(id){ if(cur.pl.indexOf(id) < 0) cur.pl.push(id); });
+        return;
+      }
+      BASE_VIDEOS.push({ id: pv.id, title: pv.title || ("유튜브 영상 " + pv.id), ch: pv.ch || "", dur: pv.dur || "", sec: pv.sec || 0, views: pv.views || "", age: pv.age || "", pl: (pv.pl || []).filter(function(id){ return pidSet[id]; }), kw: pv.kw || [], privateOnly: true });
+    });
+    if(d.meta){
+      if(d.meta.totalPlaylists != null) META.privateTotalPlaylists = d.meta.totalPlaylists;
+      if(d.meta.countedVideos != null) META.countedVideos = (Number(META.countedVideos) || 0) + (Number(d.meta.countedVideos) || 0);
+      if(d.meta.collectedPlaylists != null) META.privateCollectedPlaylists = d.meta.collectedPlaylists;
+    }
+    PRIV.ok = true; PRIV.state = "ok"; PRIV.err = "";
+    PRIV.addedPl = PLAYLISTS.length - beforePl;
+    PRIV.addedVid = BASE_VIDEOS.length - beforeVid;
+    rebuildIndex();
+    if(booted) refreshAll();
+    renderPrivateNote();
+  }
+  function loadPrivatePlaylists(force){
+    if(PRIV.ok) return Promise.resolve(true);
+    var pin = privSyncPin();
+    if(!pin){ PRIV.state = "nopin"; PRIV.err = ""; renderPrivateNote(); return Promise.resolve(false); }
+    if(!force && PRIV.triedPin === pin && PRIV.promise) return PRIV.promise;
+    PRIV.triedPin = pin; PRIV.state = "loading"; PRIV.err = ""; renderPrivateNote();
+    PRIV.promise = fetch(PRIV_EXEC + "?action=private_data&key=" + PRIV_KEY + "&pin=" + encodeURIComponent(pin), { cache: "no-store" })
+      .then(function(r){ return r.json(); })
+      .then(function(res){
+        if(res && res.ok === true && res.data){ applyPrivatePlaylists(res.data); return true; }
+        PRIV.state = "denied"; PRIV.err = (res && res.error) || "PIN 인증이 필요해요"; PRIV.promise = null; renderPrivateNote(); return false;
+      })
+      .catch(function(){ PRIV.state = "error"; PRIV.err = "네트워크 오류"; PRIV.promise = null; renderPrivateNote(); return false; });
+    return PRIV.promise;
+  }
+  function renderPrivateNote(){
+    var el = $('privNote');
+    if(!el) return;
+    el.hidden = false;
+    if(PRIV.ok){
+      el.innerHTML = '🔓 <b>서버 PIN 인증됨</b> — 비공개 재생목록 <b>' + fmtNum(PRIV.addedPl) + '개</b>를 합쳐서 보여 줘요.';
+      return;
+    }
+    var tail;
+    if(PRIV.state === "loading") tail = '지금 서버에서 비공개 재생목록을 불러오는 중...';
+    else if(PRIV.state === "denied") tail = '🔒 서버 PIN 인증에 실패해 비공개 재생목록을 표시하지 않았어요' + (PRIV.err ? ' (' + esc(PRIV.err) + ')' : '') + ' — 오른쪽 아래 🔄 동기화 → 🔐 운영자 PIN을 다시 인증해 주세요.';
+    else if(PRIV.state === "error") tail = '🔒 비공개 데이터를 불러오지 못했어요 (네트워크) — 잠시 뒤 다시 열어 주세요.';
+    else tail = '🔒 비공개 재생목록은 서버 PIN 인증 후에 표시돼요. 오른쪽 아래 🔄 동기화 → 🔐 운영자 PIN 인증을 한 번 해 주세요.';
+    el.innerHTML = '<b>비공개 재생목록 잠김</b> — ' + tail;
+  }
 
   function plTitle(id){ var p = PL[id]; return p ? p.title : id; }
   function ytUrl(v){ return 'https://www.youtube.com/watch?v=' + encodeURIComponent(v.id); }
@@ -1648,6 +1716,8 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     var collected = PLAYLISTS.filter(function(p){ return (p.fetched || 0) > 0; }).length;
     var ts = totalSec();
     var hrs = Math.round(ts / 3600);
+    var ht = $('heroTitle'); if(ht) ht.textContent = '재생목록 ' + fmtNum(PLAYLISTS.length) + '개의 영상을 한 곳에서';
+    var sn = $('stampNums'); if(sn) sn.textContent = '재생목록 ' + fmtNum(PLAYLISTS.length) + ' · 수집 영상 ' + fmtNum(BASE_VIDEOS.length);
     $('heroStats').innerHTML =
       '<div class="hero-stat"><b>' + fmtNum(PLAYLISTS.length) + '</b><span>재생목록</span></div>'
       + '<div class="hero-stat"><b>' + fmtNum(BASE_VIDEOS.length) + '</b><span>수집한 영상</span></div>'
@@ -3253,9 +3323,13 @@ html.hwani-owner-capable:not(.hwani-owner) #hwaniOwnerBadge:focus-visible{
     computeFiltered(); renderGrid(false);
     renderPinbar(); paintRelay();
     renderStats(); renderMine(); renderCustomLists(); renderCollectNote(); renderBlocked();
+    renderPrivateNote();
+    loadPrivatePlaylists(false);
   }
   /* 운영자 모드로 바뀌면 새로고침 없이 바로 렌더 (hwaniowner 이벤트 · html.hwani-owner 변화 감지) */
   window.addEventListener('hwaniowner', init);
+  /* PIN 인증이 새로 끝나 hwaniowner 가 다시 와도 비공개 재생목록을 다시 시도 */
+  window.addEventListener('hwaniowner', function(){ if(isOwnerOn() && PRIV.state !== 'ok') loadPrivatePlaylists(false); });
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function(){ setTimeout(init, 0); });
   else setTimeout(init, 0);
   if(window.MutationObserver){
